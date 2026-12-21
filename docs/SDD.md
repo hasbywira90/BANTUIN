@@ -121,18 +121,23 @@ bantuin/
 │     └─ src/__tests__/         # mengikuti modul: catetin/, cekin/, ramein/, siapin/, umum/ (tiap modul punya schemas.test.ts)
 ├─ apps/
 │  ├─ web/
-│  │  ├─ public/                # ikon PWA, aset maskot SVG (4 ekspresi)
+│  │  ├─ public/                # favicon.svg dan ikon PWA (ikon/, PNG hasil scripts/aset-cilin.mjs)
+│  │  ├─ scripts/               # aset-cilin.mjs: membangkitkan SVG Cilin (4 ekspresi) dan ikon PWA
+│  │  ├─ e2e/                   # skenario Playwright terhadap hasil build + API mode demo
 │  │  └─ src/
-│  │     ├─ main.tsx, App.tsx   # entri dan router
+│  │     ├─ main.tsx            # entri
+│  │     ├─ app/                # router.tsx, Shell (navigasi bawah / rail), GalatRute (lintas modul)
+│  │     ├─ aset/cilin/         # SVG Cilin per ekspresi (dibangkitkan, jangan diedit tangan)
+│  │     ├─ lib/                # format, waktu, teks antarmuka (DESIGN 9.2), deteksi data sensitif (lintas modul)
 │  │     ├─ routes/             # per modul: beranda/, cekin/, catetin/, ramein/, siapin/, cilin/, pengaturan/ (+ landing di landing/)
 │  │     ├─ components/         # umum/ (tombol, kartu, chip, bottom-nav, gelembung chat, sheet konfirmasi) + <modul>/ untuk komponen khusus modul
-│  │     ├─ hooks/              # umum/ (useAI, dst.) + <modul>/ bila khusus modul
+│  │     ├─ hooks/              # useAI, useDaring, useMediaQuery (lintas modul) + <modul>/ bila khusus modul
 │  │     ├─ ilustrasi/          # primitif.tsx, JalanCilin.tsx (hero), GelembungUsaha.tsx, ikon modul line-art
 │  │     ├─ landing/            # bagian-bagian landing page
 │  │     ├─ db/                 # skema Dexie, migrasi, ekspor/impor (lintas modul)
 │  │     ├─ api/                # klien fetch bertipe (lintas modul)
 │  │     ├─ styles/             # tokens.css, base.css
-│  │     └─ __tests__/          # per modul: umum/, catetin/, cekin/, ramein/, siapin/, …
+│  │     └─ __tests__/          # per modul: umum/, catetin/, pengaturan/, …; inti/ untuk klien API dan Dexie
 │  └─ api/
 │     └─ src/
 │        ├─ index.ts, app.ts    # app Express
