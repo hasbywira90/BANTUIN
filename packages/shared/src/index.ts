@@ -18,16 +18,20 @@ export * from './schemas/cekin/data.js';
 export * from './schemas/cekin/api.js';
 export * from './logic/cekin/cekin.js';
 export * from './logic/cekin/aksi.js';
+export * from './logic/cekin/kartu.js';
+export * from './logic/cekin/kemajuan.js';
 
 // Ramein
 export * from './schemas/ramein/data.js';
 export * from './schemas/ramein/api.js';
+export * from './logic/ramein/kanal.js';
 
 // Siapin
 export * from './schemas/siapin/data.js';
 export * from './schemas/siapin/api.js';
 export * from './schemas/siapin/kb.js';
 export * from './logic/siapin/kb.js';
+export * from './logic/siapin/ringkasan.js';
 
 // Fixture demo (API.md 6), dipakai server mode demo dan demo landing
 export * from './demo/jenis.js';
