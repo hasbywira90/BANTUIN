@@ -3,7 +3,7 @@
  * Teks penanda `[ ... ]` diabaikan agar entri yang belum diisi tidak ikut cocok.
  */
 import type { Tujuan } from '@bantuin/shared';
-import type { EntriKb } from './kb.js';
+import type { EntriKb } from '@bantuin/shared';
 
 /** Skor minimal agar konteks dianggap relevan. Di bawahnya server langsung menjawab `yakin=false`. */
 export const AMBANG_SKOR_KB = 3;

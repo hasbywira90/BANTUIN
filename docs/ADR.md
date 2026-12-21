@@ -22,6 +22,7 @@ Format: **Konteks** (masalahnya), **Keputusan** (yang dipilih), **Alternatif** (
 | 014 | Cekin 7 pertanyaan, rencana 4 × 3 aksi | Diterima | 21 Des 2026 |
 | 015 | Demo landing interaktif tanpa AI | Diterima | 21 Des 2026 |
 | 016 | Lenis untuk gulir halus di landing | Diterima | 21 Des 2026 |
+| 017 | Basis pengetahuan Siapin di `packages/shared` | Diterima | 21 Des 2026 |
 
 ---
 
@@ -157,3 +158,13 @@ Format: **Konteks** (masalahnya), **Keputusan** (yang dipilih), **Alternatif** (
 **Alternatif.** Gulir bawaan + `IntersectionObserver` saja: lebih ringan, tetapi gerak terasa kurang halus di desktop dan progres antarbagian harus dihitung terpisah.
 
 **Konsekuensi.** Satu dependensi baru (± 4 KB gzip). Lenis wajib dimatikan saat `prefers-reduced-motion`, tidak dipakai di `/app`, dan tidak boleh mengganggu sentuhan di HP (`syncTouch: false`). Wadah yang menggulir sendiri harus diberi `data-lenis-prevent`.
+
+## ADR-017. Basis pengetahuan Siapin di `packages/shared`
+
+**Konteks.** Klien Siapin butuh isi basis pengetahuan untuk checklist dokumen, panduan langkah, tautan sumber, dan tanggal verifikasi, termasuk saat offline. Sebelumnya KB hanya ada di `apps/api/src/kb/` dan tidak ada endpoint untuk mengambilnya.
+
+**Keputusan.** Berkas JSON KB dipindah ke `packages/shared/src/kb/siapin/`, dengan skema `EntriKb` dan fungsi `muatKb`, `entriTerverifikasi`, `entriTampil`, `persenKesiapan` di `packages/shared`. Server memakainya untuk `siapin/ask` (pencari tetap di `apps/api/src/kb/cari.ts`); klien memakainya untuk checklist dan panduan. Entri yang masih memuat penanda `[...]` hanya tampil di mode pengembangan dengan label "Contoh, belum diverifikasi".
+
+**Alternatif.** (1) Endpoint `GET /api/siapin/kb`: menambah kontrak dan bergantung pada cache service worker untuk offline. (2) Klien mengimpor JSON dari `apps/api` lewat alias: impor lintas workspace yang rapuh.
+
+**Konsekuensi.** Satu sumber isi untuk server dan klien, dan Siapin jalan offline. KB ikut ke bundel klien (beberapa KB, dimuat *lazy* bersama rute Siapin). Aturan "Siapin hanya menjawab dari KB" tetap berlaku; lokasinya kini `packages/shared/src/kb/siapin/`.

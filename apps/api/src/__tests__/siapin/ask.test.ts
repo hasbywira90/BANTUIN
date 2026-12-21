@@ -1,7 +1,7 @@
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
 import { cariKb, token } from '../../kb/cari.js';
-import { muatKb, type EntriKb } from '../../kb/kb.js';
+import { muatKb, type EntriKb } from '@bantuin/shared';
 import { JAWABAN_TIDAK_YAKIN } from '../../routes/siapin/ask.js';
 import { PenyediaTiruan, appUji } from '../bantu.js';
 
