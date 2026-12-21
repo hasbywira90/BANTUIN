@@ -3,13 +3,6 @@ import { createBrowserRouter, type RouteObject } from 'react-router';
 import { GalatRute } from './GalatRute.js';
 import { Shell } from './Shell.js';
 
-const segera =
-  (judul: string): RouteObject['lazy'] =>
-  async () => {
-    const { Segera } = await import('../routes/umum/Segera.js');
-    return { Component: () => <Segera judul={judul} /> };
-  };
-
 export const rute: RouteObject[] = [
   {
     path: '/',
@@ -66,10 +59,56 @@ export const rute: RouteObject[] = [
           },
         ],
       },
-      { path: 'cekin', ErrorBoundary: GalatRute, lazy: segera('Cekin') },
-      { path: 'ramein', ErrorBoundary: GalatRute, lazy: segera('Ramein') },
-      { path: 'siapin', ErrorBoundary: GalatRute, lazy: segera('Siapin') },
-      { path: 'cilin', ErrorBoundary: GalatRute, lazy: segera('Chat Cilin') },
+      {
+        path: 'cekin',
+        ErrorBoundary: GalatRute,
+        lazy: async () => ({ Component: (await import('../routes/cekin/Cekin.js')).Cekin }),
+      },
+      {
+        path: 'ramein',
+        ErrorBoundary: GalatRute,
+        lazy: async () => ({ Component: (await import('../routes/ramein/Ramein.js')).Ramein }),
+      },
+      {
+        path: 'ramein/produk/:id',
+        ErrorBoundary: GalatRute,
+        lazy: async () => ({
+          Component: (await import('../routes/ramein/RiwayatKonten.js')).RiwayatKonten,
+        }),
+      },
+      {
+        path: 'siapin',
+        ErrorBoundary: GalatRute,
+        lazy: async () => ({ Component: (await import('../routes/siapin/Siapin.js')).Siapin }),
+        children: [
+          {
+            index: true,
+            ErrorBoundary: GalatRute,
+            lazy: async () => ({
+              Component: (await import('../routes/siapin/DaftarTujuan.js')).DaftarTujuan,
+            }),
+          },
+          {
+            path: 'ringkasan',
+            ErrorBoundary: GalatRute,
+            lazy: async () => ({
+              Component: (await import('../routes/siapin/RingkasanUsaha.js')).RingkasanUsaha,
+            }),
+          },
+          {
+            path: ':tujuan',
+            ErrorBoundary: GalatRute,
+            lazy: async () => ({
+              Component: (await import('../routes/siapin/Checklist.js')).Checklist,
+            }),
+          },
+        ],
+      },
+      {
+        path: 'cilin',
+        ErrorBoundary: GalatRute,
+        lazy: async () => ({ Component: (await import('../routes/cilin/ChatCilin.js')).ChatCilin }),
+      },
       {
         path: 'pengaturan',
         ErrorBoundary: GalatRute,
