@@ -1,0 +1,5 @@
+# Selalu LF di salinan kerja (Prettier memakai endOfLine "lf"), juga di Windows dengan core.autocrlf=true.
+* text=auto eol=lf
+*.png binary
+*.woff binary
+*.woff2 binary
