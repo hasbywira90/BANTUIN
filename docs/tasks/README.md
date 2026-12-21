@@ -23,6 +23,7 @@ PR-006: CI dipasang segera setelah PR-001, sisanya di akhir
 ## Aturan bersama untuk semua PR
 
 - Ikuti [`AGENTS.md`](../../AGENTS.md). Jangan menambah fitur di luar berkas PR tanpa persetujuan tim.
+- **Struktur folder per modul** (AGENTS.md, bagian Struktur folder): di setiap workspace, berkas dikelompokkan ke subfolder `umum/`, `catetin/`, `cekin/`, `ramein/`, `siapin/` (web: + `beranda/`, `cilin/`, `pengaturan/`), termasuk uji. Jangan menumpuk berkas beda modul di satu folder datar.
 - Satu branch per PR: `feature/pr-00n-<ringkas>`. Commit kecil, Conventional Commits berbahasa Inggris.
 - **Definisi selesai (berlaku untuk tiap PR):** semua kriteria penerimaan di berkas PR lolos; `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` hijau; tidak ada galat konsol pada alur yang disentuh; tidak ada rahasia di diff; dokumen di `docs/` diperbarui bila implementasi berbeda dari rancangan.
 - Bila waktu menipis, potong dari prioritas **Could**, lalu **Should**. Jangan memotong uji untuk logika angka.

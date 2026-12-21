@@ -115,31 +115,35 @@ bantuin/
 ├─ .github/workflows/ci.yml
 ├─ packages/
 │  └─ shared/                   # skema zod, tipe, fungsi murni (dipakai klien dan server)
-│     ├─ src/schemas/           # ai.ts, transaksi.ts, produk.ts, cekin.ts
-│     ├─ src/logic/             # rupiah.ts, laporan.ts, hpp.ts, cekin.ts, aksi.ts
-│     └─ src/__tests__/
+│     ├─ src/schemas/           # per modul: umum/ (dasar, data, api), catetin/, cekin/, ramein/, siapin/ (data.ts + api.ts)
+│     ├─ src/logic/             # per modul: catetin/ (rupiah, transaksi, laporan, hpp), cekin/ (cekin, aksi), umum/ (tanggal, ekspor)
+│     └─ src/__tests__/         # mengikuti modul: catetin/, cekin/, ramein/, siapin/, umum/ (tiap modul punya schemas.test.ts)
 ├─ apps/
 │  ├─ web/
 │  │  ├─ public/                # ikon PWA, aset maskot SVG (4 ekspresi)
 │  │  └─ src/
-│  │     ├─ routes/             # landing, app/beranda, cekin, ramein, catetin, siapin, cilin, pengaturan
-│  │     ├─ components/         # tombol, kartu, chip, bottom-nav, gelembung chat, sheet konfirmasi, dst.
+│  │     ├─ main.tsx, App.tsx   # entri dan router
+│  │     ├─ routes/             # per modul: beranda/, cekin/, catetin/, ramein/, siapin/, cilin/, pengaturan/ (+ landing di landing/)
+│  │     ├─ components/         # umum/ (tombol, kartu, chip, bottom-nav, gelembung chat, sheet konfirmasi) + <modul>/ untuk komponen khusus modul
+│  │     ├─ hooks/              # umum/ (useAI, dst.) + <modul>/ bila khusus modul
 │  │     ├─ ilustrasi/          # primitif.tsx, JalanCilin.tsx (hero), GelembungUsaha.tsx, ikon modul line-art
 │  │     ├─ landing/            # bagian-bagian landing page
-│  │     ├─ db/                 # skema Dexie, migrasi, ekspor/impor
-│  │     ├─ api/                # klien fetch bertipe
+│  │     ├─ db/                 # skema Dexie, migrasi, ekspor/impor (lintas modul)
+│  │     ├─ api/                # klien fetch bertipe (lintas modul)
 │  │     ├─ styles/             # tokens.css, base.css
-│  │     └─ main.tsx
+│  │     └─ __tests__/          # per modul: umum/, catetin/, cekin/, ramein/, siapin/, …
 │  └─ api/
 │     └─ src/
-│        ├─ index.ts            # app Express
-│        ├─ routes/             # parse, content, cekin, siapin, chat, health
+│        ├─ index.ts, app.ts    # app Express
+│        ├─ routes/             # per modul: umum/ (health, chat), catetin/ (parse, explain), cekin/ (interpret, plan), ramein/ (content), siapin/ (ask, summary)
 │        ├─ ai/
-│        │  ├─ provider.ts      # antarmuka AIProvider + implementasi
-│        │  ├─ prompts/         # prompt berversi
-│        │  └─ demo.ts          # jawaban mode demo
-│        ├─ kb/                 # basis pengetahuan Siapin (JSON) dan pencari
-│        └─ middleware/         # batas laju, galat, anggaran harian
+│        │  ├─ provider.ts      # antarmuka AIProvider + implementasi (lintas modul)
+│        │  ├─ persona.ts       # blok persona Cilin (lintas modul)
+│        │  ├─ prompts/         # prompt berversi, per modul: umum/, catetin/, cekin/, ramein/, siapin/
+│        │  └─ demo/            # jawaban mode demo, per modul: umum.ts, catetin.ts, cekin.ts, ramein.ts, siapin.ts
+│        ├─ kb/                 # basis pengetahuan Siapin (JSON) dan pencari (khusus Siapin)
+│        ├─ middleware/         # batas laju, galat, anggaran harian (lintas modul)
+│        └─ __tests__/          # per modul + inti/ untuk middleware dan penyedia
 ├─ docs/                       # PRD, SDD, API, ADR, DESIGN, design-brief
 ├─ eval/
 │  ├─ parse.cases.json          # 30 kalimat uji + hasil yang diharapkan
@@ -392,7 +396,7 @@ labaBersih = pemasukan − pengeluaran
 
 ### 7.3 HPP dan harga jual
 
-Satuan yang dikonversi otomatis: `kg ↔ g`, `l ↔ ml`. Satuan hitung (`butir`, `pcs`, `bungkus`) tidak dikonversi dan harus sama antara beli dan pakai.
+`Satuan` = `kg`, `g`, `l`, `ml`, `butir`, `pcs`, `bungkus`. Yang dikonversi otomatis: `kg ↔ g`, `l ↔ ml`. Satuan hitung (`butir`, `pcs`, `bungkus`) tidak dikonversi dan harus sama antara beli dan pakai; bila tidak cocok, `hitungHPP` melempar `GalatSatuan`.
 
 ```
 biayaBahan_i       = hargaBeli_i × jumlahPakai_i / jumlahBeli_i      (setelah konversi satuan)
@@ -546,7 +550,7 @@ interface AIProvider {
 
 ### 9.3 Pedoman prompt
 
-Semua prompt berbahasa Indonesia, disimpan berversi di `apps/api/src/ai/prompts/`, dan berbagi blok persona Cilin.
+Semua prompt berbahasa Indonesia, disimpan berversi di `apps/api/src/ai/prompts/<modul>/`, dan berbagi blok persona Cilin.
 
 **Blok persona (ringkas, dipakai di semua prompt):**
 
@@ -594,7 +598,7 @@ Tugas: ekstrak transaksi usaha dari kalimat pengguna.
 
 ### 9.5 Mode demo
 
-Dengan `DEMO_MODE=true` (atau saat `quota_exceeded`/`ai_unavailable` pada alur demo), server mengembalikan hasil tersimpan dari `apps/api/src/ai/demo.ts` untuk kumpulan masukan contoh (satu per endpoint). Respons membawa header `X-Bantuin-Mode: demo` dan klien menampilkan penanda kecil "Mode demo". Mode demo **tidak** boleh dipakai untuk menutupi galat pada pengujian akurasi.
+Dengan `DEMO_MODE=true` (atau saat `quota_exceeded`/`ai_unavailable` pada alur demo), server mengembalikan hasil tersimpan dari `apps/api/src/ai/demo/` (satu berkas per modul) untuk kumpulan masukan contoh (satu per endpoint). Respons membawa header `X-Bantuin-Mode: demo` dan klien menampilkan penanda kecil "Mode demo". Mode demo **tidak** boleh dipakai untuk menutupi galat pada pengujian akurasi.
 
 ### 9.6 Evaluasi
 
