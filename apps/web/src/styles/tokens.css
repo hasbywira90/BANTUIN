@@ -1,0 +1,106 @@
+/* Token desain BANTUIN (DESIGN 3.4). Semua warna, jarak, radius, dan gerak di komponen berasal dari sini. */
+:root {
+  --ink: #222222;
+  --ink-muted: #555555;
+  --cream: #fff7ea;
+  --surface: #ffffff;
+  --sand: #f4eee2;
+  --art-line: #6f6a60;
+  --green-700: #1f5c4a;
+  --green-50: #e4f1ec;
+  --orange-500: #f28c28;
+  --orange-700: #9a4f00;
+  --warn-bg: #fdebd3;
+  --warn-fg: #7a4a00;
+  --danger: #b3261e;
+  --danger-bg: #fbe4e1;
+  --danger-fg: #9b2c20;
+  --line: #d9d2c3;
+  --white: #ffffff;
+
+  --m-cekin: #2b6ca3;
+  --m-ramein: #f28c28;
+  --m-catetin: #26764a;
+  --m-siapin: #7b5ea7;
+
+  --font: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Tipografi (DESIGN 3.2), dalam rem */
+  --fs-h1: 1.75rem;
+  --lh-h1: 2.25rem;
+  --fs-h2: 1.375rem;
+  --lh-h2: 1.875rem;
+  --fs-h3: 1.125rem;
+  --lh-h3: 1.625rem;
+  --fs-badan: 1rem;
+  --lh-badan: 1.5rem;
+  --fs-kecil: 0.875rem;
+  --lh-kecil: 1.25rem;
+  --fs-catatan: 0.75rem;
+  --lh-catatan: 1rem;
+  --fs-angka: 2rem;
+
+  /* Jarak kelipatan 4 (DESIGN 3.3) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-16: 64px;
+
+  /* Tombol pil bertekstur (design-brief 3.3) */
+  --btn-utama: linear-gradient(#2e7a62 0%, #1f5c4a 55%, #174a3b 100%);
+  --btn-utama-garis: #174a3b;
+  --btn-utama-bayang:
+    inset 0 2px 2px rgb(255 255 255 / 0.35), inset 0 -3px 5px rgb(0 40 30 / 0.3),
+    0 3px 10px rgb(31 92 74 / 0.3);
+  --btn-aksen: linear-gradient(#f7a04e 0%, #f28c28 55%, #e57a14 100%);
+  --btn-aksen-garis: #d46e10;
+  --btn-aksen-bayang:
+    inset 0 2px 2px rgb(255 255 255 / 0.5), inset 0 -3px 5px rgb(140 60 0 / 0.25),
+    0 3px 10px rgb(242 140 40 / 0.3);
+  --btn-garis: linear-gradient(#ffffff 0%, #fbf4e8 100%);
+  --btn-garis-bayang: inset 0 1px 0 #fff, 0 3px 10px rgb(34 34 34 / 0.1);
+
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 24px;
+  --r-pill: 999px;
+  --shadow-1: 0 1px 2px rgb(34 34 34 / 0.06);
+  --shadow-2: 0 4px 16px rgb(34 34 34 / 0.08);
+  --backdrop: rgb(34 34 34 / 0.4);
+  --kepala-latar: rgb(255 247 234 / 0.82);
+
+  --t-fast: 150ms ease-out;
+  --t-sheet: 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Ukuran tetap */
+  --sentuh: 44px;
+  --tombol-tinggi: 48px;
+  --tombol-tinggi-sm: 40px;
+  --chip-tinggi: 36px;
+  --nav-tinggi: 56px;
+  --rel-lebar: 96px;
+  --konten-maks: 720px;
+  --konten-maks-tablet: 640px;
+  --fokus: 3px solid var(--green-700);
+  --garis-modul: 3px;
+  --cilin-avatar: 40px;
+  --cilin-kosong: 96px;
+
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-fast: 0ms;
+    --t-sheet: 0ms;
+  }
+}
