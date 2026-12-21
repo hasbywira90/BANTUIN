@@ -1,0 +1,155 @@
+/* Kerangka aplikasi (DESIGN 11). */
+.shell-utama {
+  min-height: 100dvh;
+  padding-bottom: calc(var(--nav-tinggi) + var(--safe-bottom));
+
+  @media (min-width: 1024px) {
+    padding-bottom: 0;
+    padding-left: var(--rel-lebar);
+  }
+}
+
+.konten {
+  width: 100%;
+  max-width: var(--konten-maks-tablet);
+  margin-inline: auto;
+  padding: calc(var(--s-4) + var(--safe-top)) var(--s-4) var(--s-6);
+
+  &:focus {
+    outline: none;
+  }
+
+  @media (min-width: 1024px) {
+    max-width: var(--konten-maks);
+    padding-inline: var(--s-6);
+  }
+}
+
+.lewati {
+  position: absolute;
+  left: var(--s-2);
+  top: -100px;
+  z-index: 30;
+  padding: var(--s-2) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--surface);
+
+  &:focus {
+    top: var(--s-2);
+  }
+}
+
+.kepala-halaman {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--s-4);
+}
+
+.tab-modul {
+  display: flex;
+  gap: var(--s-1);
+  overflow-x: auto;
+  margin-bottom: var(--s-4);
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: none;
+
+  & a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-1);
+    min-height: var(--sentuh);
+    padding: 0 var(--s-3);
+    color: var(--ink-muted);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: var(--garis-modul) solid transparent;
+
+    &[aria-current='page'] {
+      color: var(--green-700);
+      border-bottom-color: var(--green-700);
+    }
+  }
+}
+
+/* Halaman chat Catetin: daftar pesan + bilah input menempel di atas navigasi. */
+.halaman-chat {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - var(--nav-tinggi) - var(--safe-bottom) - 140px);
+}
+
+.halaman-chat .daftar-pesan {
+  flex: 1;
+  padding-inline: 0;
+}
+
+.halaman-chat .bilah-input {
+  position: sticky;
+  bottom: calc(var(--nav-tinggi) + var(--safe-bottom));
+  margin-inline: calc(-1 * var(--s-4));
+
+  @media (min-width: 1024px) {
+    bottom: 0;
+    margin-inline: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+  }
+}
+
+.sapaan {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-4);
+  padding-block: var(--s-8);
+  text-align: center;
+}
+
+.catatan-privasi {
+  display: flex;
+  gap: var(--s-2);
+  align-items: flex-start;
+  padding: var(--s-3);
+  border-radius: var(--r-md);
+  background: var(--sand);
+  color: var(--ink-muted);
+  font-size: var(--fs-kecil);
+  line-height: var(--lh-kecil);
+  text-align: left;
+}
+
+.landing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-4);
+  min-height: 100dvh;
+  padding: var(--s-6);
+  text-align: center;
+}
+
+.logotype {
+  font-size: var(--fs-h1);
+  font-weight: 800;
+  color: var(--green-700);
+  letter-spacing: 0.02em;
+
+  &::after {
+    content: '';
+    display: block;
+    width: var(--s-10);
+    height: var(--s-1);
+    margin: var(--s-1) auto 0;
+    border-radius: var(--r-pill);
+    background: var(--orange-500);
+  }
+}
+
+.sapaan-aksi {
+  width: 100%;
+}
