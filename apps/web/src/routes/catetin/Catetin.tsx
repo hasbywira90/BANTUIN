@@ -1,0 +1,34 @@
+import { CalculatorIcon as Calculator } from '@phosphor-icons/react/dist/csr/Calculator';
+import { ChartBarIcon as ChartBar } from '@phosphor-icons/react/dist/csr/ChartBar';
+import { ChatCircleDotsIcon as ChatCircleDots } from '@phosphor-icons/react/dist/csr/ChatCircleDots';
+import { ClockCounterClockwiseIcon as ClockCounterClockwise } from '@phosphor-icons/react/dist/csr/ClockCounterClockwise';
+import { PencilSimpleIcon as PencilSimple } from '@phosphor-icons/react/dist/csr/PencilSimple';
+import { NavLink, Outlet } from 'react-router';
+
+const TAB = [
+  { ke: '/app/catetin', label: 'Catat', Ikon: ChatCircleDots, akhir: true },
+  { ke: '/app/catetin/manual', label: 'Manual', Ikon: PencilSimple },
+  { ke: '/app/catetin/riwayat', label: 'Riwayat', Ikon: ClockCounterClockwise },
+  { ke: '/app/catetin/laporan', label: 'Laporan', Ikon: ChartBar },
+  { ke: '/app/catetin/hpp', label: 'HPP', Ikon: Calculator },
+] as const;
+
+/** Kerangka modul Catetin dengan tab sub-rute (SDD 5.1). */
+export function Catetin() {
+  return (
+    <>
+      <h1 className="sr-only">Catetin</h1>
+      <nav aria-label="Menu Catetin">
+        <div className="tab-modul">
+          {TAB.map(({ ke, label, Ikon, ...rest }) => (
+            <NavLink key={ke} to={ke} end={'akhir' in rest}>
+              <Ikon size={20} aria-hidden="true" />
+              {label}
+            </NavLink>
+          ))}
+        </div>
+      </nav>
+      <Outlet />
+    </>
+  );
+}
