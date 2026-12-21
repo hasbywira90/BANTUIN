@@ -1,6 +1,6 @@
 /** Memasang semua rute AI, per modul. */
 import { Router } from 'express';
-import type { EntriKb } from '../kb/kb.js';
+import type { EntriKb } from '@bantuin/shared';
 import { ruteExplain } from './catetin/explain.js';
 import { ruteParse } from './catetin/parse.js';
 import { ruteCekinInterpret } from './cekin/interpret.js';

@@ -7,7 +7,7 @@ import { z } from 'zod';
 import { demoSiapinAsk } from '../../ai/demo/siapin.js';
 import { promptSiapinAsk } from '../../ai/prompts/siapin/ask.js';
 import { cariKb } from '../../kb/cari.js';
-import type { EntriKb } from '../../kb/kb.js';
+import type { EntriKb } from '@bantuin/shared';
 import type { DefinisiRuteAI } from '../rute-ai.js';
 
 /** Teks DESIGN 9.2 "Tidak yakin". */

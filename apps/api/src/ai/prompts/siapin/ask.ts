@@ -1,6 +1,6 @@
 /** Prompt siapin/ask: hanya menjawab dari potongan basis pengetahuan (ADR-006). */
 import type { SiapinAskReq } from '@bantuin/shared';
-import type { EntriKb } from '../../../kb/kb.js';
+import type { EntriKb } from '@bantuin/shared';
 import { blokData, bungkusPengguna, sistem } from '../../persona.js';
 import type { Prompt } from '../jenis.js';
 

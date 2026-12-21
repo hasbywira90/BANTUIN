@@ -116,7 +116,8 @@ bantuin/
 ├─ packages/
 │  └─ shared/                   # skema zod, tipe, fungsi murni (dipakai klien dan server)
 │     ├─ src/schemas/           # per modul: umum/ (dasar, data, api), catetin/, cekin/, ramein/, siapin/ (data.ts + api.ts)
-│     ├─ src/logic/             # per modul: catetin/ (rupiah, transaksi, laporan, hpp), cekin/ (cekin, aksi), umum/ (tanggal, ekspor)
+│     ├─ src/logic/             # per modul: catetin/ (rupiah, transaksi, laporan, hpp), cekin/ (cekin, aksi), siapin/ (kb), umum/ (tanggal, ekspor)
+│     ├─ src/kb/siapin/         # basis pengetahuan Siapin (JSON: nib, kur, pirt), dipakai server dan klien (ADR-017)
 │     ├─ src/demo/              # fixture mode demo (data murni) per modul: umum, catetin, cekin, ramein, siapin
 │     └─ src/__tests__/         # mengikuti modul: catetin/, cekin/, ramein/, siapin/, umum/ (tiap modul punya schemas.test.ts)
 ├─ apps/
@@ -147,7 +148,7 @@ bantuin/
 │        │  ├─ persona.ts       # blok persona Cilin (lintas modul)
 │        │  ├─ prompts/         # prompt berversi, per modul: umum/, catetin/, cekin/, ramein/, siapin/
 │        │  └─ demo/            # pencocok masukan demo per modul; datanya dari packages/shared/src/demo/
-│        ├─ kb/                 # basis pengetahuan Siapin (JSON) dan pencari (khusus Siapin)
+│        ├─ kb/                 # pencari KB Siapin (cari.ts); isi KB di packages/shared/src/kb/siapin/
 │        ├─ middleware/         # batas laju, galat, anggaran harian (lintas modul)
 │        └─ __tests__/          # per modul + inti/ untuk middleware dan penyedia
 ├─ docs/                       # PRD, SDD, API, ADR, DESIGN, design-brief
@@ -626,7 +627,7 @@ Hasil evaluasi disimpan di `eval/last-run.md` dan dirujuk di README sebagai bukt
 - Tim wajib memverifikasi ulang seluruh entri sebelum rilis dan tidak menyalin persyaratan dari ingatan atau dari keluaran AI.
 - Persyaratan yang berubah-ubah diberi catatan "periksa ulang di situs resmi".
 
-### 10.2 Format entri (`apps/api/src/kb/*.json`)
+### 10.2 Format entri (`packages/shared/src/kb/siapin/*.json`, ADR-017)
 
 ```json
 {

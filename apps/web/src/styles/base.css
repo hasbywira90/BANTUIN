@@ -115,6 +115,32 @@ svg {
   flex-wrap: wrap;
 }
 
+.tumpuk-rapat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+/* Baris chip yang bisa digulir ke samping. */
+.baris-gulir {
+  display: flex;
+  gap: var(--s-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+/* Kolom isian dengan tombol di sampingnya. */
+.baris-isi {
+  display: flex;
+  gap: var(--s-2);
+  align-items: center;
+
+  & > input {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
 .label {
   font-size: var(--fs-kecil);
   line-height: var(--lh-kecil);
@@ -156,4 +182,21 @@ svg {
     transition-duration: 0ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Dalam tumpukan: judul tanpa margin ganda, tombol kecil tidak melebar. */
+.tumpuk > .kepala-halaman {
+  margin-bottom: 0;
+}
+
+.tumpuk > .tombol-sm,
+.tumpuk > .tombol-teks {
+  align-self: flex-start;
+}
+
+ul.tumpuk,
+ul.tumpuk-rapat {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }

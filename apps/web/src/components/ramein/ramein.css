@@ -1,0 +1,29 @@
+/* Ramein: hasil bertab dan kalender (DESIGN 8.6). */
+.teks-konten {
+  white-space: pre-wrap;
+}
+
+.kalender-konten {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: 0;
+  list-style: none;
+}
+
+.jenis-hari {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  color: var(--ink-muted);
+}
+
+.daftar-klaim {
+  padding: 0;
+  list-style: none;
+
+  & .chip {
+    gap: var(--s-1);
+    padding-right: 0;
+  }
+}

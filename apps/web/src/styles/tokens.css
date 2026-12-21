@@ -87,6 +87,7 @@
   --chip-tinggi: 36px;
   --nav-tinggi: 56px;
   --rel-lebar: 96px;
+  --panel-lebar: 360px;
   --konten-maks: 720px;
   --konten-maks-tablet: 640px;
   --fokus: 3px solid var(--green-700);

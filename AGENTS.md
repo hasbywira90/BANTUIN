@@ -23,7 +23,7 @@ React + Vite + TypeScript (klien), Express + TypeScript (proxy AI), npm workspac
 - **Setiap keluaran AI lolos skema zod.** Teks dari AI dirender sebagai teks, tidak pernah lewat `dangerouslySetInnerHTML`.
 - **Rahasia.** Kunci API hanya di variabel lingkungan server. Jangan pernah di kode klien, `VITE_*`, log, atau berkas yang di-commit. Hanya `.env.example` (tanpa nilai) yang masuk repo.
 - **Log server** tidak boleh memuat isi permintaan atau respons.
-- **Siapin** hanya menjawab dari basis pengetahuan di `apps/api/src/kb/`. Jangan mengisi persyaratan legalitas dari ingatan atau dari keluaran AI; penanda `[ISI` harus diisi tim dari situs resmi.
+- **Siapin** hanya menjawab dari basis pengetahuan di `packages/shared/src/kb/siapin/` (ADR-017). Jangan mengisi persyaratan legalitas dari ingatan atau dari keluaran AI; penanda `[ISI` harus diisi tim dari situs resmi.
 - **Cakupan.** Jangan menambah fitur di luar Must dan Should pada PRD tanpa persetujuan tim.
 
 ## Struktur folder: kelompokkan per modul

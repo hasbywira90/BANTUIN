@@ -2,7 +2,7 @@
 import { GalatKeluaranAI, type AIProvider, type OpsiGenerate } from '../ai/provider.js';
 import { createApp } from '../app.js';
 import type { Konfigurasi } from '../konfigurasi.js';
-import type { EntriKb } from '../kb/kb.js';
+import type { EntriKb } from '@bantuin/shared';
 import type { CatatanAkses } from '../middleware/log.js';
 
 export const KUNCI_UJI = 'kunci-rahasia-uji-9f3a7c';

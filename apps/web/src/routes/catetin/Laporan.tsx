@@ -11,6 +11,7 @@ import { db } from '../../db/db.js';
 import { ekspresiDariStatus, useAI } from '../../hooks/useAI.js';
 import { useDaring } from '../../hooks/useDaring.js';
 import { namaBulan, rupiah, tanggalPanjang, tanggalPendek } from '../../lib/format.js';
+import { tandaiJejak } from '../../lib/jejak.js';
 import { TEKS } from '../../lib/teks.js';
 import { hariIni } from '../../lib/waktu.js';
 
@@ -45,7 +46,10 @@ export function Laporan() {
             <Chip
               key={p.periode}
               aktif={periode === p.periode}
-              onClick={() => setPeriode(p.periode)}
+              onClick={() => {
+                setPeriode(p.periode);
+                if (p.periode === 'mingguan') tandaiJejak('laporanMingguanDibuka');
+              }}
             >
               {p.label}
             </Chip>

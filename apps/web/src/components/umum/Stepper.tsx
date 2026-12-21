@@ -3,21 +3,24 @@ export function Stepper({
   langkah,
   total,
   judul,
+  satuan = 'Langkah',
 }: {
   langkah: number;
   total: number;
-  judul: string;
+  judul?: string;
+  satuan?: string;
 }) {
   return (
     <div className="stepper">
       <p className="label">
-        Langkah {langkah} dari {total}: {judul}
+        {satuan} {langkah} dari {total}
+        {judul ? `: ${judul}` : ''}
       </p>
       <progress
         className="stepper-batang"
         max={total}
         value={langkah}
-        aria-label={`Langkah ${langkah} dari ${total}`}
+        aria-label={`${satuan} ${langkah} dari ${total}`}
       />
     </div>
   );

@@ -7,6 +7,9 @@ import './styles/base.css';
 import './components/umum/umum.css';
 import './components/cilin/cilin.css';
 import './components/catetin/catetin.css';
+import './components/cekin/cekin.css';
+import './components/ramein/ramein.css';
+import './components/siapin/siapin.css';
 import './app/shell.css';
 
 const akar = document.getElementById('root');

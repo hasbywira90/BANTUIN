@@ -5,8 +5,8 @@ import { createMemoryRouter, RouterProvider } from 'react-router';
 import { PenyediaToast } from '../components/umum/Toast.js';
 import { db, NAMA_TABEL } from '../db/db.js';
 
-export function renderDiRute(isi: ReactNode, jalur = '/') {
-  const router = createMemoryRouter([{ path: '*', element: isi }], { initialEntries: [jalur] });
+export function renderDiRute(isi: ReactNode, jalur = '/', pola = '*') {
+  const router = createMemoryRouter([{ path: pola, element: isi }], { initialEntries: [jalur] });
   return render(
     <PenyediaToast>
       <RouterProvider router={router} />

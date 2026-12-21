@@ -117,3 +117,51 @@
     cursor: not-allowed;
   }
 }
+
+.aksi-balasan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  padding-left: calc(var(--cilin-avatar) + var(--s-2));
+}
+
+/* Panel chat Cilin di kanan untuk desktop (DESIGN 11). */
+.panel-cilin {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  width: var(--panel-lebar);
+  padding: var(--s-4);
+  overflow-y: auto;
+  border-left: 1px solid var(--line);
+  background: var(--cream);
+
+  & .halaman-chat {
+    flex: 1;
+    min-height: 0;
+  }
+
+  & .halaman-chat .bilah-input {
+    bottom: 0;
+  }
+}
+
+.panel-cilin-kepala {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--s-2);
+}
+
+.panel-cilin-buka {
+  position: fixed;
+  right: var(--s-4);
+  bottom: var(--s-4);
+  z-index: 10;
+  box-shadow: var(--shadow-2);
+}

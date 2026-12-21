@@ -7,8 +7,10 @@ const teksAngka = (s: string | null) => (s ?? '').replace(/\s/g, ' ');
 async function catatLewatChat(page: Page) {
   await page.goto('/app');
   await page.getByRole('link', { name: 'Langsung coba Catetin' }).click();
-  await page.getByRole('button', { name: KALIMAT_DEMO }).click();
-  await page.getByRole('button', { name: 'Kirim' }).click();
+  // Di desktop panel Cilin juga punya bilah input; batasi ke konten utama.
+  const utama = page.getByRole('main');
+  await utama.getByRole('button', { name: KALIMAT_DEMO }).click();
+  await utama.getByRole('button', { name: 'Kirim' }).click();
   const sheet = page.getByRole('dialog', { name: 'Aku catat begini, benar Kak?' });
   await expect(sheet).toBeVisible();
   await expect(sheet.getByText('Mode demo')).toBeVisible();
@@ -55,7 +57,10 @@ for (const lebar of [360, 768, 1280]) {
   });
 }
 
-test('tanpa internet: catat manual, riwayat, laporan, dan HPP tetap jalan', async ({ page, context }) => {
+test('tanpa internet: catat manual, riwayat, laporan, dan HPP tetap jalan', async ({
+  page,
+  context,
+}) => {
   await page.goto('/app');
   // Tunggu service worker aktif dan semua aset ter-cache.
   await page.evaluate(async () => {
@@ -65,7 +70,9 @@ test('tanpa internet: catat manual, riwayat, laporan, dan HPP tetap jalan', asyn
   await context.setOffline(true);
 
   await page.goto('/app/catetin/manual');
-  await expect(page.getByText('Lagi tidak ada internet. Pencatatan manual tetap bisa dipakai.')).toBeVisible();
+  await expect(
+    page.getByText('Lagi tidak ada internet. Pencatatan manual tetap bisa dipakai.'),
+  ).toBeVisible();
   await page.getByLabel('Nama barang').fill('kopi');
   await page.getByLabel('Jumlah').fill('3');
   await page.getByLabel('Harga satuan').fill('4000');
