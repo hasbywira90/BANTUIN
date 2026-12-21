@@ -26,3 +26,11 @@ export * from './schemas/ramein/api.js';
 // Siapin
 export * from './schemas/siapin/data.js';
 export * from './schemas/siapin/api.js';
+
+// Fixture demo (API.md 6), dipakai server mode demo dan demo landing
+export * from './demo/jenis.js';
+export * from './demo/umum.js';
+export * from './demo/catetin.js';
+export * from './demo/cekin.js';
+export * from './demo/ramein.js';
+export * from './demo/siapin.js';
