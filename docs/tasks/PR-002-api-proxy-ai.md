@@ -29,7 +29,7 @@ Server Express tanpa status yang menyembunyikan kunci API, menyusun prompt, memv
    - `cekin/plan`: tolak bila himpunan `id` berubah.
    - `siapin/ask`: pencarian kata kunci di KB, di bawah ambang → `yakin=false` tanpa AI; `sumber` hanya URL dari KB.
 6. **Basis pengetahuan** (`kb/*.json`): kerangka entri NIB, KUR, PIRT sesuai format SDD 10.2 dengan penanda `[ISI ...]`. Isi diverifikasi tim, bukan agen.
-7. **Mode demo** (`ai/demo/<modul>.ts`): fixture untuk semua endpoint (API.md 6), header `X-Bantuin-Mode: demo`. Fixture yang sama diekspor agar dipakai demo landing (PR-005).
+7. **Mode demo**: data fixture untuk semua endpoint (API.md 6) di `packages/shared/src/demo/<modul>.ts` dan diekspor dari `@bantuin/shared` agar dipakai demo landing (PR-005); `apps/api/src/ai/demo/<modul>.ts` hanya mencocokkan masukan. Header `X-Bantuin-Mode: demo`.
 8. **Penyajian statis**: di produksi, Express menyajikan `apps/web/dist` dan fallback SPA (opsi A SDD 14.1).
 
 ## Di luar scope

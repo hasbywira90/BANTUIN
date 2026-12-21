@@ -117,6 +117,7 @@ bantuin/
 │  └─ shared/                   # skema zod, tipe, fungsi murni (dipakai klien dan server)
 │     ├─ src/schemas/           # per modul: umum/ (dasar, data, api), catetin/, cekin/, ramein/, siapin/ (data.ts + api.ts)
 │     ├─ src/logic/             # per modul: catetin/ (rupiah, transaksi, laporan, hpp), cekin/ (cekin, aksi), umum/ (tanggal, ekspor)
+│     ├─ src/demo/              # fixture mode demo (data murni) per modul: umum, catetin, cekin, ramein, siapin
 │     └─ src/__tests__/         # mengikuti modul: catetin/, cekin/, ramein/, siapin/, umum/ (tiap modul punya schemas.test.ts)
 ├─ apps/
 │  ├─ web/
@@ -140,7 +141,7 @@ bantuin/
 │        │  ├─ provider.ts      # antarmuka AIProvider + implementasi (lintas modul)
 │        │  ├─ persona.ts       # blok persona Cilin (lintas modul)
 │        │  ├─ prompts/         # prompt berversi, per modul: umum/, catetin/, cekin/, ramein/, siapin/
-│        │  └─ demo/            # jawaban mode demo, per modul: umum.ts, catetin.ts, cekin.ts, ramein.ts, siapin.ts
+│        │  └─ demo/            # pencocok masukan demo per modul; datanya dari packages/shared/src/demo/
 │        ├─ kb/                 # basis pengetahuan Siapin (JSON) dan pencari (khusus Siapin)
 │        ├─ middleware/         # batas laju, galat, anggaran harian (lintas modul)
 │        └─ __tests__/          # per modul + inti/ untuk middleware dan penyedia
@@ -598,7 +599,7 @@ Tugas: ekstrak transaksi usaha dari kalimat pengguna.
 
 ### 9.5 Mode demo
 
-Dengan `DEMO_MODE=true` (atau saat `quota_exceeded`/`ai_unavailable` pada alur demo), server mengembalikan hasil tersimpan dari `apps/api/src/ai/demo/` (satu berkas per modul) untuk kumpulan masukan contoh (satu per endpoint). Respons membawa header `X-Bantuin-Mode: demo` dan klien menampilkan penanda kecil "Mode demo". Mode demo **tidak** boleh dipakai untuk menutupi galat pada pengujian akurasi.
+Dengan `DEMO_MODE=true` (atau saat `quota_exceeded`/`ai_unavailable` pada alur demo), server mengembalikan hasil tersimpan dari `packages/shared/src/demo/` (data murni, satu berkas per modul; juga dipakai demo landing), dicocokkan oleh `apps/api/src/ai/demo/<modul>.ts` untuk kumpulan masukan contoh (satu per endpoint). Respons membawa header `X-Bantuin-Mode: demo` dan klien menampilkan penanda kecil "Mode demo". Mode demo **tidak** boleh dipakai untuk menutupi galat pada pengujian akurasi.
 
 ### 9.6 Evaluasi
 

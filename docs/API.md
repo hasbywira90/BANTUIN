@@ -338,7 +338,7 @@ Server di balik proxy hosting wajib memakai `app.set('trust proxy', 1)`. Hitunga
 
 ## 6. Mode demo
 
-Dengan `DEMO_MODE=true`, atau saat `quota_exceeded`/`ai_unavailable` terjadi pada masukan yang cocok dengan contoh demo, server mengembalikan respons tersimpan dari `apps/api/src/ai/demo/` (satu berkas per modul).
+Dengan `DEMO_MODE=true`, atau saat `quota_exceeded`/`ai_unavailable` terjadi pada masukan yang cocok dengan contoh demo, server mengembalikan respons tersimpan dengan header `X-Bantuin-Mode: demo`. Data fixture ada di `packages/shared/src/demo/` (satu berkas per modul, lolos skema dan diuji); `apps/api/src/ai/demo/<modul>.ts` hanya mencocokkan masukan. Masukan di luar contoh pada mode demo dijawab `503 ai_unavailable`.
 
 | Endpoint | Masukan contoh |
 |---|---|
