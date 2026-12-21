@@ -14,6 +14,7 @@ export const TEKS = {
   penandaAI: 'Dibuat dengan bantuan AI. Ini draf, boleh diedit.',
   privasi:
     'Data usaha disimpan di HP Kakak. Teks yang diketik untuk fitur AI diproses layanan AI pihak ketiga. Jangan tulis nomor rekening, PIN, atau KTP.',
+  peringatanSiapin: 'Syarat bisa berubah. Cek ulang di situs resmi sebelum mengurus.',
   hargaRugi: 'Harga jual Kakak di bawah modal per produk. Setiap penjualan bisa bikin rugi.',
   sebelumHapusSemua:
     'Semua catatan, produk, dan konten di HP ini akan terhapus dan tidak bisa dikembalikan. Sudah ekspor cadangan?',

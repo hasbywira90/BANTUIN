@@ -166,6 +166,7 @@
   font-size: var(--fs-kecil);
   line-height: var(--lh-kecil);
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .lencana-aman {
@@ -471,5 +472,56 @@
       height: auto;
       border-radius: 0 var(--r-sm) var(--r-sm) 0;
     }
+  }
+}
+
+/* Catatan peringatan: ikon + teks + warna (DESIGN 5). */
+.peringatan {
+  display: flex;
+  gap: var(--s-2);
+  align-items: flex-start;
+  padding: var(--s-3);
+  border-radius: var(--r-md);
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+  font-size: var(--fs-kecil);
+  line-height: var(--lh-kecil);
+
+  & svg {
+    flex: none;
+  }
+}
+
+/* Pilihan jawaban besar (radio/centang), area sentuh ≥ 48 px (DESIGN 8.1). */
+.pilihan-besar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.pilihan {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: var(--tombol-tinggi);
+  padding: var(--s-2) var(--s-4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  cursor: pointer;
+
+  &:has(input:checked) {
+    border-color: var(--green-700);
+    background: var(--green-50);
+    font-weight: 600;
+  }
+
+  & input {
+    width: var(--s-5);
+    height: var(--s-5);
+    accent-color: var(--green-700);
   }
 }
