@@ -3,12 +3,12 @@
 | | |
 |---|---|
 | **Produk** | BANTUIN, asisten AI untuk UMKM (modul Cekin, Ramein, Catetin, Siapin; maskot Cilin) |
-| **Versi / status** | 0.1, draf kerja |
+| **Versi / status** | 0.2, draf kerja (disesuaikan dengan dokumen konsep) |
 | **Tanggal** | 21 Desember 2026 |
 | **Konteks** | Kompetisi VibeIT 2026 (Vibe Coding Landing Page UMKM), Informatics Expo UII 2026 |
 | **Batas pengumpulan karya** | 31 Desember 2026, pukul 23.00 WIB |
 | **Pemilik dokumen** | Tim BANTUIN (isi nama tim dan sekolah) |
-| **Dokumen terkait** | `BANTUIN_SDD.md` (rancangan teknis), `BANTUIN_Design_Document.md` (rancangan desain), `BANTUIN_Dokumen_Konsep.pdf` (konsep dan riset) |
+| **Dokumen terkait** | [`SDD.md`](SDD.md) (rancangan teknis), [`API.md`](API.md) (kontrak API), [`ADR.md`](ADR.md) (keputusan arsitektur), [`DESIGN.md`](DESIGN.md) (desain antarmuka), [`design-brief.md`](design-brief.md) (tema visual), `BANTUIN_Dokumen_Konsep.pdf` (konsep dan riset) |
 
 > Catatan penting: seluruh angka target pada dokumen ini adalah **target rancangan**, bukan hasil yang sudah dicapai.
 
@@ -131,7 +131,7 @@ Rincian riset ada di dokumen konsep. Ringkasan temuan yang dipakai sebagai dasar
 ## 7. Alur pengguna (end-to-end)
 
 1. Pengguna membuka landing page, memahami masalah dan solusi, lalu menekan **Coba BANTUIN**.
-2. Cilin menyapa dan menawarkan **Cekin** (bisa dilewati). Pengguna menjawab 8 pertanyaan.
+2. Cilin menyapa dan menawarkan **Cekin** (bisa dilewati). Pengguna menjawab 7 pertanyaan singkat.
 3. **Kartu Kondisi Usaha** muncul dengan 4 area dan rencana aksi 30 hari. Tombol mengarah ke modul yang relevan.
 4. Pengguna memakai **Catetin** (catat penjualan lewat chat), lalu **Ramein** (bikin konten untuk produk), lalu **Siapin** (cek dokumen dan unduh Ringkasan Usaha).
 5. Beranda menampilkan ringkasan mingguan dan saran langkah berikutnya dari Cilin.
@@ -161,10 +161,10 @@ Format: **ID**, kebutuhan, prioritas (M = Must, S = Should, C = Could), dan krit
 
 | ID | Kebutuhan | Prio | Kriteria penerimaan |
 |---|---|---|---|
-| CEK-01 | Kuesioner 8 pertanyaan (pilihan ganda, beberapa bisa memakai kalimat bebas) yang dapat dilewati dan diulang | M | Selesai dalam ≤ 3 menit; tombol lewati tersedia di pertanyaan pertama |
+| CEK-01 | Kuesioner 7 pertanyaan (pilihan ganda, beberapa bisa memakai kalimat bebas) yang dapat dilewati dan diulang. Daftar pertanyaan di SDD 7.4 | M | Selesai dalam ≤ 3 menit; tombol lewati tersedia di pertanyaan pertama |
 | CEK-02 | Status 4 area (pemasaran, keuangan, legalitas, digital): *aman*, *perlu perhatian*, *prioritas*, dihitung oleh **aturan di kode** | M | Untuk kumpulan jawaban yang sama, hasil selalu identik; tabel aturan di SDD lolos uji unit |
 | CEK-03 | Kartu Kondisi Usaha menampilkan status tiap area beserta alasan singkat | M | Setiap status memiliki satu kalimat alasan berbahasa sederhana |
-| CEK-04 | Rencana aksi 30 hari (4 minggu, 2 sampai 3 langkah per minggu), tiap langkah memiliki tombol ke modul terkait | M | Seluruh langkah berasal dari **katalog aksi** yang ditetapkan; tidak ada langkah di luar katalog |
+| CEK-04 | Rencana aksi 30 hari: 4 minggu × 3 langkah (12 langkah), tiap langkah memiliki tombol ke modul terkait | M | Seluruh langkah berasal dari **katalog aksi** yang ditetapkan; tidak ada langkah ganda; langkah area prioritas muncul lebih dulu |
 | CEK-05 | Kalimat bebas pengguna (misalnya "jual keripik lewat WA, belum pernah nyatat") dapat ditafsirkan menjadi jawaban terstruktur dan **dikonfirmasi pengguna** | S | Hasil tafsir ditampilkan untuk diedit sebelum dipakai |
 | CEK-06 | Pengguna dapat mengulang Cekin dan melihat perbandingan dengan hasil sebelumnya | C | Riwayat minimal 2 hasil terakhir tersimpan |
 
@@ -172,7 +172,7 @@ Format: **ID**, kebutuhan, prioritas (M = Must, S = Should, C = Could), dan krit
 
 | ID | Kebutuhan | Prio | Kriteria penerimaan |
 |---|---|---|---|
-| RAM-01 | Formulir terpandu: nama produk, keunggulan, harga, calon pembeli, gaya bahasa (santai, sopan, ceria) | M | Hanya nama produk dan harga yang wajib; tidak ada kolom "prompt" |
+| RAM-01 | Formulir terpandu: nama produk, keunggulan, harga, calon pembeli, nada bahasa (santai, sopan, ceria), klaim yang boleh disebut | M | Hanya nama produk dan harga yang wajib; tidak ada kolom "prompt" |
 | RAM-02 | Menghasilkan **deskripsi produk** (≤ 60 kata) | M | Hasil muncul dalam ≤ 10 detik pada koneksi normal; dapat diedit |
 | RAM-03 | Menghasilkan **3 caption** dengan gaya berbeda: santai, promo, bercerita | M | Tiga caption berbeda dan masing-masing ≤ 400 karakter |
 | RAM-04 | Menghasilkan **teks promo WhatsApp** siap kirim | M | Berisi nama produk, harga, dan ajakan memesan; tombol Salin |
@@ -201,9 +201,9 @@ Format: **ID**, kebutuhan, prioritas (M = Must, S = Should, C = Could), dan krit
 
 | ID | Kebutuhan | Prio | Kriteria penerimaan |
 |---|---|---|---|
-| SIA-01 | Checklist dokumen untuk minimal 2 tujuan (misalnya NIB dan KUR; sertifikasi halal), tiap dokumen berstatus *belum*, *sedang diurus*, *siap* | S | Status tersimpan dan persentase kesiapan tampil |
+| SIA-01 | Checklist dokumen untuk tujuan **NIB, KUR, dan PIRT** (sertifikasi halal ditambahkan hanya bila isi basis pengetahuannya sudah diverifikasi), tiap dokumen berstatus *belum*, *sedang diurus*, *siap* | S | Status tersimpan dan persentase kesiapan tampil; tujuan tanpa entri KB terverifikasi tidak ditampilkan |
 | SIA-02 | Panduan langkah demi langkah dalam bahasa sederhana, bersumber dari **basis pengetahuan yang dikurasi tim dari situs resmi** | S | Setiap entri memiliki tautan sumber resmi dan tanggal terakhir diverifikasi |
-| SIA-03 | **Ringkasan Usaha** yang dapat diunduh/disalin: jenis usaha, lama usaha, produk utama, rata-rata penjualan bulanan (dari Catetin) | S | Angka berasal dari Catetin; pengguna dapat mengedit sebelum mengunduh |
+| SIA-03 | **Ringkasan Usaha** yang dapat diunduh/disalin: nama dan jenis usaha, lama usaha, produk utama, rata-rata penjualan bulanan (dari Catetin) | S | Angka berasal dari Catetin; lama usaha ditanyakan di sini bila belum ada di profil; pengguna dapat mengedit sebelum mengunduh |
 | SIA-04 | Tanya-jawab Siapin **dibatasi pada basis pengetahuan**; bila jawaban tidak ada, Cilin menyatakan tidak yakin dan menunjuk sumber resmi | S | Pada set uji pertanyaan di luar basis pengetahuan, Cilin menolak menjawab dengan jujur |
 | SIA-05 | Setiap halaman Siapin memuat peringatan agar persyaratan diperiksa ulang di situs resmi | S | Peringatan tampil di semua halaman Siapin |
 | SIA-06 | **Tidak ada** skor kelayakan kredit, janji persetujuan, atau permintaan data sensitif | M | Tinjauan fitur memastikan tidak ada elemen tersebut |
@@ -215,6 +215,8 @@ Format: **ID**, kebutuhan, prioritas (M = Must, S = Should, C = Could), dan krit
 | LAN-01 | Menjelaskan masalah dengan 3 angka berikut tahun dan sumbernya | M | Setiap angka memiliki sumber dan tahun yang tertera |
 | LAN-02 | Memperkenalkan Cilin dan keempat modul | M | Tiap modul memiliki satu kalimat manfaat dan ikon |
 | LAN-03 | Menampilkan demo (video atau cuplikan) dan tombol **Coba BANTUIN** | M | Tombol membuka aplikasi dalam 1 klik |
+| LAN-06 | **Demo interaktif** di bawah hero: pengunjung mencoba Catetin, Cekin, Ramein, dan Siapin dengan data contoh, tanpa memanggil AI dan tanpa menyimpan data | S | Angka di demo dihitung oleh fungsi `packages/shared` yang sama dengan aplikasi; label "Mode demo · tanpa AI" selalu tampil; dapat dipakai dengan keyboard |
+| LAN-07 | Bagian "Cara kerja" berupa buku catatan yang terisi saat digulir, dengan versi diam untuk `prefers-reduced-motion` | C | Dengan gerak dimatikan, semua baris langsung terbaca |
 | LAN-04 | Menampilkan identitas tim, sekolah, tautan GitHub, dan penjelasan penggunaan AI | M | Seluruh tautan valid |
 | LAN-05 | Responsif dan ringan | M | Lolos metrik Lighthouse pada bagian 3.3 |
 
@@ -284,9 +286,9 @@ Catatan: pelaku UMKM yang diwawancarai harus dimintai izin, dan namanya tidak di
 | 21 sampai 22 Des | Fondasi | Repositori, kerangka aplikasi, chat dasar Cilin, data contoh |
 | 22 sampai 24 Des | Catetin | CAT-01 sampai CAT-09, CAT-11 lolos KP; unit test hijau |
 | 24 sampai 26 Des | Ramein | RAM-01 sampai RAM-07 lolos KP |
-| 26 sampai 27 Des | Cekin | CEK-01 sampai CEK-04 lolos KP |
+| 26 sampai 27 Des | Cekin | CEK-01 sampai CEK-04 lolos KP; uji unit mesin aturan hijau |
 | 27 sampai 28 Des | Siapin ringan dan integrasi | SIA-01 sampai SIA-05; data Catetin mengalir ke Ringkasan Usaha |
-| 28 sampai 29 Des | Landing page dan perapian | LAN-01 sampai LAN-05; uji pengguna; perbaikan |
+| 28 sampai 29 Des | Landing page dan perapian | LAN-01 sampai LAN-05 (LAN-06 dan LAN-07 bila waktu cukup); uji pengguna; perbaikan |
 | 29 sampai 30 Des | Materi lomba | Poster PDF, video YouTube 3 sampai 5 menit, README, surat pernyataan |
 | 30 sampai 31 Des | Pengumpulan | Semua tautan diuji; kirim Google Form **sebelum malam 31 Des** (batas 23.00 WIB) |
 
@@ -324,6 +326,7 @@ Peringatan: timeline panduan menyebut pendaftaran 9 sampai 20 Desember 2026. **P
 | Kunci API bocor | Penyalahgunaan dan biaya | Kunci hanya di server; pemindaian rahasia sebelum membuat repositori publik |
 | Data pengguna hilang karena data peramban dihapus | Kehilangan catatan | Ekspor berkala dan pengingat; dijelaskan sebagai batasan |
 | Pelanggaran hak cipta aset | Diskualifikasi | Pakai aset berlisensi jelas; catat di README |
+| Tampilan dianggap menjiplak karya lain | Melanggar surat pernyataan keaslian | Repo Lokerin hanya dipakai sebagai **inspirasi gaya** (tidak berlisensi, jadi kode dan asetnya tidak boleh disalin). Semua komponen, ilustrasi, dan ikon dibuat sendiri. Lihat ADR-011 |
 
 **Asumsi:** tim mempunyai akses ke layanan AI dengan kuota yang cukup untuk demo dan pengujian; pengguna sasaran memiliki ponsel dengan peramban modern; panitia mengizinkan project dengan banyak fitur selama berbentuk landing page vibe coding (perlu dikonfirmasi).
 
@@ -333,7 +336,7 @@ Peringatan: timeline panduan menyebut pendaftaran 9 sampai 20 Desember 2026. **P
 
 1. Apakah pendaftaran tim masih dapat dilanjutkan? (konfirmasi panitia)
 2. Apakah panitia memperbolehkan landing page yang berfungsi sebagai pintu masuk aplikasi multi-fitur, dan sejauh mana "landing page" ditafsirkan? (konfirmasi panitia secara tertulis)
-3. Penyedia dan model AI apa yang dipakai, dan berapa kuotanya? (keputusan tim; lihat SDD bagian 9)
+3. Penyedia dan model AI apa yang dipakai, dan berapa kuotanya? (keputusan tim; lihat SDD bagian 9 dan ADR-007)
 4. UMKM mana yang bersedia menjadi penguji dan sumber studi kasus?
 5. Siapa yang mengurasi dan memverifikasi basis pengetahuan Siapin dari situs resmi?
 6. Nama tim, nama sekolah, dan pembagian peran anggota.
@@ -357,3 +360,10 @@ Peringatan: timeline panduan menyebut pendaftaran 9 sampai 20 Desember 2026. **P
 ### 17.2 Referensi
 
 Daftar sumber lengkap dan bernomor ada pada bagian 7 dokumen `BANTUIN_Dokumen_Konsep.pdf`. Nomor dalam kurung siku pada dokumen ini merujuk ke daftar tersebut.
+
+### 17.3 Riwayat perubahan
+
+| Versi | Tanggal | Perubahan |
+|---|---|---|
+| 0.1 | 21 Des 2026 | Draf awal |
+| 0.2 | 21 Des 2026 | Cekin jadi 7 pertanyaan (sesuai konsep, "lama usaha" pindah ke Siapin); rencana aksi 4 × 3 langkah; cakupan Siapin dikunci ke NIB, KUR, PIRT; RAM-01 memakai istilah *nada* dan kolom klaim; tautan dokumen dipindah ke `docs/`; risiko orisinalitas desain ditambahkan |

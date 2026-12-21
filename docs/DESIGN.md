@@ -2,9 +2,10 @@
 
 | | |
 |---|---|
-| **Versi / status** | 0.1, draf kerja |
+| **Versi / status** | 0.2, draf kerja |
 | **Tanggal** | 21 Desember 2026 |
-| **Dokumen induk** | `BANTUIN_PRD.md` (kebutuhan), `BANTUIN_SDD.md` (rancangan teknis) |
+| **Dokumen induk** | [`PRD.md`](PRD.md) (kebutuhan), [`SDD.md`](SDD.md) (rancangan teknis) |
+| **Tema visual** | [`design-brief.md`](design-brief.md) "Jalan Cilin": suasana hero terinspirasi Lokerin, warna tetap identitas BANTUIN. Bila ada beda soal tampilan landing, tombol, atau ilustrasi, **design-brief yang berlaku** |
 | **Cakupan** | Identitas dan maskot, token desain, komponen, layar tiap modul, suara dan teks, aksesibilitas, landing page, poster, dan storyboard video |
 
 ---
@@ -23,7 +24,7 @@ Pengguna utama adalah pemilik UMKM mikro yang memakai ponsel Android dengan satu
 | **Jujur** | Tampilan tidak menyiratkan kepastian yang tidak ada (misalnya "pasti disetujui") |
 | **Hangat tapi profesional** | Maskot dan bahasa ramah, tata letak rapi dan tenang |
 
-Acuan: prinsip antarmuka mobile ala Apple Human Interface Guidelines (hierarki jelas, target sentuh ≥ 44 px, *safe area*, sheet dan navigasi bawah, gerak yang bermakna) serta praktik web modern.
+Acuan: prinsip antarmuka mobile ala Apple Human Interface Guidelines (hierarki jelas, target sentuh ≥ 44 px, *safe area*, sheet dan navigasi bawah, gerak yang bermakna) serta praktik web modern. Gaya visual landing dan komponen dasar mengikuti [`design-brief.md`](design-brief.md).
 
 ---
 
@@ -78,6 +79,8 @@ Cilin adalah **karakter orisinal** buatan tim (bukan tiruan karakter yang sudah 
 | `--ink-muted` | `#555555` | Teks sekunder |
 | `--cream` | `#FFF7EA` | Latar halaman |
 | `--surface` | `#FFFFFF` | Kartu |
+| `--sand` | `#F4EEE2` | Ubin modul, kolom input, latar ikon (padanan "kabut" di Lokerin) |
+| `--art-line` | `#6F6A60` | Garis ilustrasi line-art (dekoratif, tidak untuk teks) |
 | `--green-700` | `#1F5C4A` | Aksi utama, judul, tautan |
 | `--green-50` | `#E4F1EC` | Latar status aman, sorotan lembut |
 | `--orange-500` | `#F28C28` | Aksen, tombol aksen (teks **tinta**, bukan putih) |
@@ -111,13 +114,18 @@ Cilin adalah **karakter orisinal** buatan tim (bukan tiruan karakter yang sudah 
 | Putih di atas ungu modul `#7B5EA7` | 5,25 | Lulus AA |
 | Teks status prioritas `#9B2C20` di atas `#FBE4E1` | 6,23 | Lulus AA |
 | Teks status perlu perhatian `#7A4A00` di atas `#FDEBD3` | 6,41 | Lulus AA |
+| Tinta di atas sand `#F4EEE2` | 13,77 | Lulus AAA |
+| Abu `#555` di atas sand | 6,45 | Lulus AA |
+| Hijau tua di atas sand | 6,76 | Lulus AA |
+| Putih di atas gradasi tombol, titik paling terang `#2E7A62` | 5,15 | Lulus AA |
 | **Putih di atas oranye `#F28C28`** | **2,45** | **Gagal. Dilarang untuk teks** |
 
 > Aturan keras: **jangan pernah memakai teks putih di atas oranye**. Gunakan teks tinta.
 
 ### 3.2 Tipografi
 
-- **Font:** Plus Jakarta Sans (lisensi OFL), dihosting sendiri, bobot 400, 500, 600, 700, 800; `font-display: swap`.
+- **Font teks:** Plus Jakarta Sans (lisensi OFL), dihosting sendiri, bobot 400, 500, 600, 700, 800; `font-display: swap`.
+- **Font mono:** JetBrains Mono (lisensi OFL), bobot 500, hanya untuk eyebrow huruf kapital, penomoran ubin ("01 / 04"), dan angka kecil tabular. Tidak untuk teks badan.
 - Satuan `rem` agar mengikuti pengaturan ukuran teks pengguna. Dasar 16 px.
 
 | Gaya | Ukuran / tinggi baris | Bobot | Pemakaian |
@@ -130,6 +138,7 @@ Cilin adalah **karakter orisinal** buatan tim (bukan tiruan karakter yang sudah 
 | Badan kecil | 14 / 20 px | 400 | Keterangan |
 | Label | 14 / 20 px | 600 | Label kolom, tombol |
 | Catatan | 12 / 16 px | 500 | Sumber, tanggal (tidak untuk informasi penting) |
+| Eyebrow | 12 / 20 px, mono, kapital, `letter-spacing: .14em` | 500 | Label bagian di landing, didahului titik oranye |
 
 Teks badan di ponsel **tidak lebih kecil dari 16 px**. Angka uang memakai `font-variant-numeric: tabular-nums`.
 
@@ -138,7 +147,7 @@ Teks badan di ponsel **tidak lebih kecil dari 16 px**. Angka uang memakai `font-
 | Kategori | Nilai |
 |---|---|
 | Jarak (kelipatan 4) | 4, 8, 12, 16, 20, 24, 32, 40, 48, 64 px |
-| Radius | sm 8, md 12 (tombol, input), lg 16 (kartu), xl 24 (sheet), pil 999 |
+| Radius | sm 8, md 12 (input), lg 16 (kartu, ubin), xl 24 (sheet, bingkai mockup), pil 999 (tombol, chip, lencana) |
 | Bayangan | `--shadow-1: 0 1px 2px rgb(34 34 34 / .06)`; `--shadow-2: 0 4px 16px rgb(34 34 34 / .08)` |
 | Gerak | 150 ms `ease-out` (umpan balik), 250 ms `cubic-bezier(.2,.8,.2,1)` (sheet, transisi layar). Nonaktif bila `prefers-reduced-motion: reduce` |
 | Target sentuh | Minimal **44 × 44 px**; tombol utama tinggi 48 px |
@@ -151,6 +160,8 @@ Teks badan di ponsel **tidak lebih kecil dari 16 px**. Angka uang memakai `font-
   --ink-muted: #555555;
   --cream: #FFF7EA;
   --surface: #FFFFFF;
+  --sand: #F4EEE2;
+  --art-line: #6F6A60;
   --green-700: #1F5C4A;
   --green-50: #E4F1EC;
   --orange-500: #F28C28;
@@ -163,7 +174,13 @@ Teks badan di ponsel **tidak lebih kecil dari 16 px**. Angka uang memakai `font-
   --m-cekin: #2B6CA3; --m-ramein: #F28C28; --m-catetin: #26764A; --m-siapin: #7B5EA7;
 
   --font: "Plus Jakarta Sans", system-ui, sans-serif;
-  --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 24px;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* tombol pil bertekstur, lihat design-brief 3.3 */
+  --btn-utama: linear-gradient(#2E7A62 0%, #1F5C4A 55%, #174A3B 100%);
+  --btn-aksen: linear-gradient(#F7A04E 0%, #F28C28 55%, #E57A14 100%);
+  --btn-garis: linear-gradient(#FFFFFF 0%, #FBF4E8 100%);
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 24px; --r-pill: 999px;
   --shadow-1: 0 1px 2px rgb(34 34 34 / .06);
   --shadow-2: 0 4px 16px rgb(34 34 34 / .08);
   --t-fast: 150ms ease-out; --t-sheet: 250ms cubic-bezier(.2, .8, .2, 1);
@@ -212,11 +229,13 @@ Hanya **Phosphor Icons** (`@phosphor-icons/react`), diimpor per ikon. Bobot `reg
 
 | Komponen | Spesifikasi |
 |---|---|
-| **Tombol utama** | Latar `--green-700`, teks putih, tinggi 48 px, radius 12, lebar penuh di ponsel. Disabled: opasitas 0,5 dan `aria-disabled`. Saat memuat: spinner kecil + teks tetap terbaca |
-| **Tombol aksen** | Latar `--orange-500`, **teks tinta**; untuk aksi sekunder penting (misalnya "Bikin konten") |
-| **Tombol sekunder** | Garis 1,5 px hijau, latar transparan |
+| **Tombol utama** | Pil (radius 999), gradasi hijau `--btn-utama` (lihat design-brief), teks putih tebal, tinggi 48 px, lebar penuh di ponsel. Disabled: opasitas 0,5 dan `aria-disabled`. Saat memuat: spinner kecil + teks tetap terbaca |
+| **Tombol aksen** | Pil, gradasi oranye `--btn-aksen`, **teks tinta**; untuk aksi sekunder penting (misalnya "Bikin konten") |
+| **Tombol sekunder** | Pil, gradasi putih ke krem dengan garis `--line`, teks tinta (gaya "garis" di design-brief) |
 | **Tombol bahaya** | Latar `--danger`, teks putih; selalu memakai konfirmasi |
 | **Chip** | Pil, tinggi 36 px (area sentuh 44 px), dipakai untuk contoh kalimat, pilihan jawaban, dan filter |
+| **Eyebrow** | Titik oranye 10 px + teks mono kapital `--green-700`; dipakai di atas judul bagian landing |
+| **Ubin modul** | Kartu `--sand` radius 16: ikon line-art modul 48 px, nama modul, penomoran mono "01 / 04", tombol panah bulat 44 px; seluruh ubin dapat diketuk |
 | **Kartu** | Latar putih, radius 16, `--shadow-1`, padding 16 |
 | **Navigasi bawah** | 5 tab (Beranda, Catetin, Ramein, Siapin, Cilin), tinggi 56 px + `--safe-bottom`; **label selalu tampil**; aktif: ikon `fill`, teks hijau, penanda garis di atas tab |
 | **Gelembung chat** | Cilin: kiri, latar putih, bergaris, dengan avatar 40 px. Pengguna: kanan, latar `--green-700`, teks putih. Lebar maks 85%. Area daftar pesan memakai `role="log"` dan `aria-live="polite"` |
@@ -291,7 +310,7 @@ Layar pertanyaan Cekin (satu pertanyaan per layar):
 ```
 ┌──────────────────────────────────┐
 │ ← Kembali          Lewati        │
-│ Pertanyaan 4 dari 8  ▓▓▓▓░░░░    │
+│ Pertanyaan 3 dari 7  ▓▓▓░░░░     │
 │                                  │
 │ [Cilin 40px] "Seberapa rutin     │
 │  Kakak promosi atau posting?"    │
@@ -427,13 +446,13 @@ Langkah 4: Hasil
 │ Harga jual disarankan  Rp 3.000  │
 │                                  │
 │ Harga sekarang: [ Rp 2.000 ]     │
-│ ⚠ RUGI: harga di bawah HPP       │
+│ ⚠ TIPIS: untung ±4% per gelas    │
 │ [ Pakai Rp 3.000 ] [ Simpan ]    │
 │ ✦ Penjelasan Cilin               │
 └──────────────────────────────────┘
 ```
 
-Contoh angka sama dengan contoh di SDD. Status harga (rugi, tipis, cukup) ditampilkan dengan ikon dan teks.
+Contoh angka sama dengan contoh di SDD 7.3: harga Rp2.000 sedikit di atas HPP Rp1.926,25 (untung ± 3,8%), jadi statusnya **tipis**, bukan rugi. Status **rugi** hanya muncul bila harga sekarang di bawah HPP. Status harga (rugi, tipis, cukup) ditampilkan dengan ikon dan teks.
 
 ### 8.6 Ramein
 
@@ -483,13 +502,14 @@ Tab Kalender menampilkan 7 kartu hari (Hari 1 sampai 7) berisi jenis konten (dib
 │ Mau siapin berkas untuk apa?     │
 │ ┌ NIB ──────────── 2 dari 5 ✓ ─┐ │
 │ ┌ KUR ──────────── 0 dari 6   ─┐ │
-│ ┌ Sertifikasi halal ─ 1 dari 7 ┐ │
 │ ┌ PIRT (pangan) ──── 0 dari 5 ─┐ │
 │ [ Ringkasan Usaha ]              │
 │ ⚠ Syarat bisa berubah. Cek ulang │
 │   di situs resmi.                │
 └──────────────────────────────────┘
 ```
+
+Jumlah dokumen pada wireframe hanya ilustrasi; angka sebenarnya mengikuti basis pengetahuan yang sudah diverifikasi. Kartu "Sertifikasi halal" baru ditampilkan bila entrinya sudah diverifikasi (PRD SIA-01).
 
 Layar checklist: daftar dokumen dengan pilihan status (*Belum*, *Sedang diurus*, *Siap*), tautan "Cara mengurus" ke panduan langkah demi langkah (memuat tautan sumber resmi dan tanggal verifikasi), serta kolom "Tanya Cilin soal berkas" (hanya dijawab dari basis pengetahuan). Tidak ada skor kelayakan atau janji pinjaman.
 
@@ -580,25 +600,29 @@ Tujuan: dalam satu gulir, juri memahami **masalah**, **solusi**, dan **bukti bah
 
 ### 12.1 Struktur
 
+Urutan, tata letak, gerak, dan teks setiap bagian ditetapkan di **[`design-brief.md`](design-brief.md) bagian 5**. Ringkasnya:
+
 | No | Bagian | Isi |
 |---|---|---|
-| 1 | **Hero** | Cilin 160 px, judul, subjudul, tombol **Coba BANTUIN** (utama) dan **Lihat demo** (sekunder) |
-| 2 | **Masalah** | 3 kartu angka dengan tahun dan sumber; satu kalimat akar masalah |
-| 3 | **Solusi: empat modul** | Empat kartu (Cekin, Ramein, Catetin, Siapin) dengan ikon, satu kalimat manfaat, cuplikan layar |
-| 4 | **Cara kerja** | 3 langkah: Ceritakan → Konfirmasi → Selesai |
-| 5 | **Kenalan dengan Cilin** | Maskot, empat ekspresi, janji Cilin (jujur, konfirmasi dulu, tidak meminta data sensitif) |
-| 6 | **Demo** | Video demo atau cuplikan interaktif singkat |
-| 7 | **AI, privasi, dan batasan** | Cara AI dipakai, data di perangkat, apa yang tidak dilakukan BANTUIN |
-| 8 | **Tentang tim** | Anggota, sekolah, VibeIT 2026, tautan GitHub |
-| 9 | **CTA akhir** | "Mulai dari satu catatan." + tombol Coba BANTUIN |
-| 10 | **Footer** | Tautan, lisensi aset, penafian |
+| 1 | **Hero** | Judul di tengah dengan latar samar Jalan Cilin; tombol **Coba BANTUIN** dan **Lihat cara kerja** |
+| 2 | **Demo: coba Cilin** | Jendela aplikasi interaktif dengan tab 4 modul; contoh kalimat → konfirmasi → laporan; tanpa AI |
+| 3 | **Masalah** | Angka besar 70,2% + 3 poin masalah + angka pendukung, semuanya dengan sumber dan tahun |
+| 4 | **Cara kerja (buku catatan)** | Buku catatan yang barisnya tertulis dan dicentang saat digulir, satu baris per modul, Cilin ikut turun |
+| 5 | **Ngobrol jadi hasil** | Percakapan contoh di kiri → Kartu Kondisi / Laporan / Caption di kanan |
+| 6 | **Janji Cilin** | 4 janji (konfirmasi dulu, angka dihitung kode, jujur kalau tidak yakin, data di HP) + penafian |
+| 7 | **Kartu fitur** | 4 kartu berilustrasi: ngobrol atau ketuk, bahasa sehari-hari, tanpa sinyal, pasang di HP |
+| 8 | **Tanya jawab** | 6 pertanyaan dalam akordeon |
+| 9 | **CTA akhir + panorama** | "Mulai dari satu catatan." + panorama Jalan Cilin dengan 4 gelembung; tautan video demo |
+| 10 | **Footer** | Modul, tentang, karya (GitHub, video), tim dan sekolah, lisensi aset, penafian |
+
+"Kenalan dengan Cilin" dibagi ke demo (ekspresi Cilin), buku catatan, dan Janji Cilin. "Tentang tim" dan "AI, privasi, dan batasan" berada di Janji Cilin, Tanya jawab, dan footer.
 
 ### 12.2 Draf teks
 
 **Hero**
 - Judul: **Teman cerdik untuk usaha kecilmu.**
 - Subjudul: *BANTUIN membantu UMKM mengenali masalah, memasarkan produk, mencatat untung-rugi, dan menyiapkan berkas. Cukup ngobrol dengan Cilin.*
-- Tombol: **Coba BANTUIN** · Lihat demo
+- Tombol: **Coba BANTUIN** · Lihat cara kerja
 
 **Masalah** (ganti angka bila ada sumber yang lebih baru; selalu tulis tahun dan sumber)
 
@@ -627,7 +651,7 @@ Kalimat akar masalah: *"Masalah UMKM sering berakar dari minimnya pembeli. Karen
 
 ### 12.3 Tata letak
 
-- Hero: ponsel satu kolom (maskot di atas, teks di bawah); desktop dua kolom (teks kiri, maskot dan cuplikan layar kanan).
+- Hero: teks rata tengah, ilustrasi selebar layar di bawahnya. Ponsel: ilustrasi bisa digeser menyamping, ubin modul 2 × 2; desktop: ubin modul 4 kolom. Detail di design-brief.
 - Latar bergantian krem dan putih; satu bagian berlatar hijau tua (Cilin dan janji) dengan teks putih.
 - Tombol utama selalu terlihat tanpa menggulir pada layar pertama.
 - Tautan Coba BANTUIN membuka `/app` dalam satu klik, tanpa masuk akun.
@@ -710,7 +734,8 @@ Tips rekam: gunakan **data contoh** yang sudah disiapkan; rekam saat koneksi sta
 | `prefers-reduced-motion` dihormati | ☐ |
 | Tampilan diuji pada 360 px, 768 px, dan 1280 px | ☐ |
 | Teks tetap utuh pada pembesaran 200% | ☐ |
-| Ikon hanya dari Phosphor | ☐ |
+| Ikon antarmuka hanya dari Phosphor; ilustrasi dan ikon modul buatan sendiri | ☐ |
+| Tidak ada kode, gambar, atau ikon yang disalin dari Lokerin atau sumber tanpa lisensi | ☐ |
 | Font, ikon, aset: lisensi tercatat di README | ☐ |
 | Tidak ada klaim yang menjanjikan hasil (laris, pinjaman disetujui) | ☐ |
 | Landing page: sumber dan tahun tertera pada semua angka | ☐ |
@@ -723,6 +748,8 @@ Tips rekam: gunakan **data contoh** yang sudah disiapkan; rekam saat koneksi sta
 | Aset | Format | Catatan |
 |---|---|---|
 | Maskot Cilin (4 ekspresi) | SVG | Diekspor dari ilustrasi vektor; palet pada bagian 2.2 |
+| Ilustrasi Jalan Cilin | Komponen SVG (React) | Tampak depan, dibangun dari primitif; lihat design-brief bagian 4 dan ADR-012 |
+| Ikon modul line-art (4) | Komponen SVG 48 × 48 | Garis 2 px tinta, satu aksen warna modul; dibuat sendiri |
 | Logo BANTUIN | SVG | Logotype + garis oranye |
 | Ikon PWA | PNG 192 dan 512 px, versi *maskable* | Cilin senang di atas latar krem |
 | Cuplikan layar | WebP | Dari data contoh; tanpa data pribadi nyata |
@@ -736,6 +763,7 @@ Tips rekam: gunakan **data contoh** yang sudah disiapkan; rekam saat koneksi sta
 
 - **Antarmuka mobile:** gunakan skill `apple-design`. Terapkan target sentuh, *safe area*, hierarki, sheet, dan navigasi bawah seperti pada dokumen ini.
 - **Kode web modern:** gunakan skill `modern-web-guidance` (GoogleChrome). Manfaatkan `<dialog>`, CSS nesting, `container queries`, `dvh`, dan `Intl`.
-- **Ikon:** hanya Phosphor Icons.
+- **Ikon:** Phosphor Icons untuk antarmuka; ikon modul dan ilustrasi digambar sendiri sebagai SVG.
+- **Tema:** ikuti `design-brief.md`. Jangan menyalin kode, gambar, atau ikon dari repo Lokerin.
 - Semua nilai warna, jarak, radius, dan gerak harus berasal dari token pada bagian 3 (variabel CSS), bukan angka acak di komponen.
 - Bangun komponen mengikuti spesifikasi pada bagian 5 dan uji kontras serta fokus pada tiap komponen.

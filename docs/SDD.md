@@ -2,9 +2,10 @@
 
 | | |
 |---|---|
-| **Versi / status** | 0.1, draf kerja |
+| **Versi / status** | 0.2, draf kerja |
 | **Tanggal** | 21 Desember 2026 |
-| **Dokumen induk** | `BANTUIN_PRD.md` (kebutuhan), `BANTUIN_Design_Document.md` (desain antarmuka) |
+| **Dokumen induk** | [`PRD.md`](PRD.md) (kebutuhan), [`DESIGN.md`](DESIGN.md) (desain antarmuka), [`design-brief.md`](design-brief.md) (tema visual) |
+| **Dokumen turunan** | [`API.md`](API.md) (kontrak API), [`ADR.md`](ADR.md) (keputusan arsitektur) |
 | **Batas rilis** | 31 Desember 2026 pukul 23.00 WIB |
 
 > Dokumen ini menetapkan rancangan teknis yang **dapat dibangun dalam ± 10 hari**. Keputusan yang bersifat pilihan tim ditandai **[Keputusan tim]** dan dapat diganti tanpa mengubah arsitektur.
@@ -84,17 +85,19 @@ Pembagian kerja yang disengaja: **AI mengekstrak teks mentah** (misalnya "5 ribu
 | Klien | React + Vite | Cepat, ekosistem luas, sudah dikenal tim |
 | Routing | React Router | Rute lazy untuk memperkecil bundel awal |
 | Penyimpanan | Dexie (pembungkus IndexedDB) + `dexie-react-hooks` | Kueri reaktif tanpa pustaka state global |
-| Gaya | CSS modern dengan custom properties dan CSS Modules | Ringan; token desain jadi variabel CSS |
-| Ikon | **Phosphor Icons** (`@phosphor-icons/react`) | Ketentuan tim; impor per ikon agar bundel kecil |
+| Gaya | CSS modern dengan custom properties dan CSS Modules | Ringan; token desain jadi variabel CSS (lihat `design-brief.md`) |
+| Ikon antarmuka | **Phosphor Icons** (`@phosphor-icons/react`) | Ketentuan tim; impor per ikon agar bundel kecil |
+| Ilustrasi | SVG line-art tampak depan buatan sendiri (komponen React) | Hero "Jalan Cilin" dan ikon modul line-art; tanpa gambar bitmap besar (ADR-012) |
 | Grafik | SVG buatan sendiri (batang sederhana) | Menghindari pustaka grafik yang berat |
 | PWA | `vite-plugin-pwa` | Dapat dipasang, shell tersedia luring |
+| Gulir halus | **Lenis** (`lenis`, MIT), hanya di landing page | Gulir halus dan satu sumber progres gulir untuk animasi landing; dimatikan saat `prefers-reduced-motion` (ADR-016, design-brief 9.1) |
 | Server | Node.js + Express | Sederhana, sesuai pengalaman tim |
 | Validasi | `zod` (klien dan server, skema bersama) | Satu sumber kebenaran kontrak |
 | Keamanan server | `helmet`, `cors`, `express-rate-limit` | Praktik standar |
 | Pengujian | Vitest, Playwright, `@axe-core/playwright`, Lighthouse CI | Unit, e2e, aksesibilitas, kinerja |
 | Mutu kode | ESLint, Prettier, `tsc --noEmit` | Konsistensi |
 | CI | GitHub Actions | Lint, uji, build, pemindaian rahasia |
-| Font | Plus Jakarta Sans, dihosting sendiri (fontsource) | Tanpa permintaan ke pihak ketiga; lisensi OFL |
+| Font | Plus Jakarta Sans (teks) dan JetBrains Mono (eyebrow, penomoran, angka tabular kecil), dihosting sendiri lewat fontsource | Tanpa permintaan ke pihak ketiga; keduanya lisensi OFL |
 
 Versi paket: gunakan versi stabil terbaru saat inisialisasi dan kunci dengan `package-lock.json`. Jangan menaikkan versi mayor di minggu terakhir.
 
@@ -121,6 +124,8 @@ bantuin/
 │  │  └─ src/
 │  │     ├─ routes/             # landing, app/beranda, cekin, ramein, catetin, siapin, cilin, pengaturan
 │  │     ├─ components/         # tombol, kartu, chip, bottom-nav, gelembung chat, sheet konfirmasi, dst.
+│  │     ├─ ilustrasi/          # primitif.tsx, JalanCilin.tsx (hero), GelembungUsaha.tsx, ikon modul line-art
+│  │     ├─ landing/            # bagian-bagian landing page
 │  │     ├─ db/                 # skema Dexie, migrasi, ekspor/impor
 │  │     ├─ api/                # klien fetch bertipe
 │  │     ├─ styles/             # tokens.css, base.css
@@ -135,6 +140,7 @@ bantuin/
 │        │  └─ demo.ts          # jawaban mode demo
 │        ├─ kb/                 # basis pengetahuan Siapin (JSON) dan pencari
 │        └─ middleware/         # batas laju, galat, anggaran harian
+├─ docs/                       # PRD, SDD, API, ADR, DESIGN, design-brief
 ├─ eval/
 │  ├─ parse.cases.json          # 30 kalimat uji + hasil yang diharapkan
 │  ├─ content.cases.json        # 10 produk tanpa klaim
@@ -201,13 +207,36 @@ Uang selalu disimpan sebagai **bilangan bulat rupiah**. Tanggal disimpan sebagai
 ```ts
 type Rupiah = number; // bilangan bulat >= 0
 
+type JenisUsaha = 'kuliner' | 'fashion' | 'kerajinan' | 'jasa' | 'pertanian' | 'lainnya';
+type Kanal = 'langsung' | 'wa' | 'medsos' | 'marketplace' | 'reseller';
+type Area = 'pemasaran' | 'keuangan' | 'legalitas' | 'digital';
+type StatusArea = 'aman' | 'perlu_perhatian' | 'prioritas';
+
 interface ProfilUsaha {
   id: 'utama';
-  namaUsaha: string;
-  jenisUsaha: 'kuliner' | 'fashion' | 'kerajinan' | 'jasa' | 'pertanian' | 'lainnya';
-  lamaUsaha: 'kurang6bln' | '6bln-2thn' | 'lebih2thn';
-  kanalJual: Array<'langsung' | 'wa' | 'medsos' | 'marketplace' | 'reseller'>;
-  dibuatPada: string; // ISO datetime
+  namaUsaha?: string;                  // diisi di Siapin / Pengaturan
+  jenisUsaha: JenisUsaha;              // dari Cekin Q1
+  lamaUsaha?: 'kurang6bln' | '6bln-2thn' | 'lebih2thn'; // ditanyakan di Siapin, bukan Cekin
+  kanalJual: Kanal[];                  // dari Cekin Q2
+  dibuatPada: string;                  // ISO datetime
+}
+
+// Jawaban Cekin; nilai 0/1/2 adalah skor (lihat 7.4)
+interface JawabanCekin {
+  jenisUsaha: JenisUsaha;              // Q1, personalisasi
+  kanalJual: Kanal[];                  // Q2
+  rutinPromosi: 0 | 1 | 2;             // Q3
+  pencatatan: 0 | 1 | 2;               // Q4
+  tahuUntung: 0 | 1 | 2;               // Q5
+  nib: 0 | 1 | 2;                      // Q6
+  nyamanPonsel: 0 | 1 | 2;             // Q7
+}
+
+interface LangkahRencana {
+  aksiId: string;                      // ID dari katalog aksi, mis. 'CAT-A1'
+  minggu: 1 | 2 | 3 | 4;
+  alasan: string;                      // ditulis AI, ≤ 20 kata; ada teks bawaan bila AI gagal
+  selesai: boolean;
 }
 
 interface HasilCekin {
@@ -267,7 +296,7 @@ interface DraftKonten {
 
 interface ItemChecklist {
   id: string;                          // `${tujuan}:${itemId}`
-  tujuan: 'nib' | 'kur' | 'halal' | 'pirt';
+  tujuan: 'nib' | 'kur' | 'halal' | 'pirt'; // MVP: nib, kur, pirt; halal bila KB terverifikasi
   itemId: string;
   status: 'belum' | 'diurus' | 'siap';
   diperbaruiPada: string;
@@ -395,18 +424,17 @@ markupSekarang     = (hargaSekarang − hppPerUnit) / hppPerUnit
 
 ### 7.4 Mesin aturan Cekin
 
-**Pertanyaan dan skor.** Tiap pertanyaan bernilai 0 (baik), 1 (sedang), atau 2 (perlu dibenahi). Pertanyaan 1 dan 2 hanya untuk personalisasi (tidak dinilai).
+**Pertanyaan dan skor.** Sesuai dokumen konsep, Cekin berisi **7 pertanyaan**. Tiap pertanyaan bernilai 0 (baik), 1 (sedang), atau 2 (perlu dibenahi). Pertanyaan 1 hanya untuk personalisasi (tidak dinilai). "Lama usaha" tidak ditanyakan di Cekin; pertanyaan itu muncul di Siapin saat menyusun Ringkasan Usaha.
 
 | No | Pertanyaan | Skor 0 | Skor 1 | Skor 2 | Area |
 |---|---|---|---|---|---|
 | 1 | Jenis usaha | (personalisasi) | | | |
-| 2 | Lama usaha | (personalisasi) | | | |
-| 3 | Di mana saja jualan? (boleh banyak) | ≥ 2 kanal online | 1 kanal online | Tanpa kanal online | Pemasaran |
-| 4 | Seberapa rutin promosi/posting? | Tiap minggu | Kadang-kadang | Hampir tidak pernah | Pemasaran |
-| 5 | Pencatatan keuangan | Rutin | Kadang-kadang | Tidak | Keuangan |
-| 6 | Tahu untung per produk? | Sudah hitung HPP | Kira-kira | Tidak tahu | Keuangan |
-| 7 | Sudah punya NIB? | Punya | Belum tapi tahu caranya | Belum tahu | Legalitas |
-| 8 | Nyaman memakai ponsel/aplikasi? | Nyaman | Bisa yang dasar | Perlu dibantu | Digital |
+| 2 | Di mana saja jualan? (boleh banyak) | ≥ 2 kanal online | 1 kanal online | Tanpa kanal online | Pemasaran |
+| 3 | Seberapa rutin promosi/posting? | Tiap minggu | Kadang-kadang | Hampir tidak pernah | Pemasaran |
+| 4 | Pencatatan keuangan | Rutin | Kadang-kadang | Tidak | Keuangan |
+| 5 | Tahu untung per produk? | Sudah hitung HPP | Kira-kira | Tidak tahu | Keuangan |
+| 6 | Sudah punya NIB? | Punya | Belum tapi tahu caranya | Belum tahu | Legalitas |
+| 7 | Nyaman memakai ponsel/aplikasi? | Nyaman | Bisa yang dasar | Perlu dibantu | Digital |
 
 Kanal online = `wa`, `medsos`, `marketplace`. Kanal `langsung` dan `reseller` bukan kanal online.
 
@@ -420,7 +448,7 @@ Kanal online = `wa`, `medsos`, `marketplace`. Kanal `langsung` dan `reseller` bu
 
 Skor maksimal per area: Pemasaran 4, Keuangan 4, Legalitas 2, Digital 2.
 
-**Urutan fokus.** Area diurutkan menurut status (`prioritas` lalu `perlu_perhatian`), dengan urutan pemecah seri tetap: **Pemasaran, Keuangan, Legalitas, Digital**. Rencana memakai paling banyak 3 area teratas. Bila semua `aman`, dipakai paket "pertahankan" (aksi rutin).
+**Urutan fokus.** Area diurutkan menurut status (`prioritas`, lalu `perlu_perhatian`, lalu `aman`), dengan urutan pemecah seri tetap: **Pemasaran, Keuangan, Legalitas, Digital**.
 
 **Katalog aksi** (rencana hanya boleh berisi aksi dari katalog ini):
 
@@ -442,155 +470,43 @@ Skor maksimal per area: Pemasaran 4, Keuangan 4, Legalitas 2, Digital 2.
 | DIG-A2 | Digital | Coba catat satu transaksi lewat chat | `/app/catetin` | 3 |
 | DIG-A3 | Digital | Ekspor cadangan data | `/app/pengaturan` | 2 |
 
-**Penyusunan rencana oleh kode:** ambil aksi per area fokus sesuai urutan di katalog, bagi ke 4 minggu (2 sampai 3 aksi per minggu, aksi bergantung diletakkan sesudah prasyaratnya, misalnya CAT-A3 sebelum CAT-A4). **AI hanya menulis `ringkasan` pembuka dan satu kalimat `alasan` per aksi**, berdasarkan profil dan status. AI tidak menambah atau mengubah aksi.
+**Penyusunan rencana oleh kode** (fungsi `susunRencana(status)` di `logic/aksi.ts`):
+
+1. Rencana selalu berisi **12 aksi: 4 minggu × 3 aksi** (sesuai konsep: tiga langkah per minggu).
+2. Ambil aksi dari area pertama dalam urutan fokus, sesuai urutan katalog; lalu area berikutnya, dan seterusnya, sampai terkumpul 12. Katalog berisi 15 aksi, jadi rencana selalu penuh dan tidak ada aksi ganda.
+3. Isi minggu secara bergiliran antararea (minggu 1 berisi aksi pertama dari tiga area teratas, dst.) agar tiap minggu tidak hanya berisi satu jenis tugas.
+4. Aksi yang punya prasyarat diletakkan sesudah prasyaratnya: CAT-A3 sebelum CAT-A4, RAM-A3 sebelum RAM-A4, CAT-A1 sebelum CAT-A5.
+5. Bila semua area `aman`, urutan pemecah seri dipakai apa adanya (rencana menjadi paket "pertahankan").
+
+**AI hanya menulis `ringkasan` pembuka dan satu kalimat `alasan` per aksi**, berdasarkan profil dan status. AI tidak menambah, menghapus, atau mengubah aksi. Bila panggilan AI gagal, rencana tetap tampil dengan alasan bawaan dari katalog.
 
 **Uji unit wajib:**
 - Semua skor terbaik menghasilkan empat area `aman`.
 - Jawaban terburuk (kanal hanya langsung, tidak pernah posting, tidak mencatat, tidak tahu untung, belum tahu NIB, perlu dibantu) menghasilkan empat area `prioritas` dengan urutan Pemasaran, Keuangan, Legalitas, Digital.
 - Jawaban identik menghasilkan hasil identik (deterministik).
+- Rencana selalu 12 aksi unik, 3 per minggu, dan setiap prasyarat muncul di minggu yang sama atau lebih awal dari aksi yang bergantung padanya.
 
 ---
 
 ## 8. Kontrak API
 
-**Konvensi:** JSON; `Content-Type: application/json`; prefiks `/api`; seluruh respons berhasil berbentuk `{ ... }` sesuai skema; seluruh galat berbentuk:
+Kontrak lengkap (konvensi, kode galat, semua endpoint, skema zod, contoh, batas laju) ada di **[`API.md`](API.md)**. Ringkasnya:
 
-```json
-{ "error": { "code": "validation_error", "message": "Teks terlalu panjang.", "retryable": false } }
-```
+- Semua endpoint berada di bawah `/api`, menerima dan mengembalikan JSON, dan divalidasi oleh skema zod di `packages/shared/src/schemas/` yang dipakai bersama oleh klien dan server.
+- Server **tidak menyimpan apa pun** dan tidak menjalankan aksi atas permintaan teks. `niat` pada chat hanyalah daftar putih yang ditindaklanjuti klien.
+- Galat selalu berbentuk `{ "error": { "code", "message", "retryable" } }`.
 
-| `code` | HTTP | Arti |
-|---|---|---|
-| `validation_error` | 400 | Masukan tidak sesuai skema |
-| `rate_limited` | 429 | Terlalu banyak permintaan |
-| `quota_exceeded` | 429 | Anggaran harian AI habis |
-| `ai_unavailable` | 503 | Penyedia AI gagal atau waktu habis |
-| `ai_invalid_output` | 502 | Keluaran AI tidak lolos validasi setelah satu ulangan |
-| `internal_error` | 500 | Galat tak terduga |
-
-### 8.1 Daftar endpoint
-
-| Metode dan jalur | Fungsi | Batas isi | Modul |
-|---|---|---|---|
-| `GET /api/health` | Status server dan versi | – | Umum |
-| `POST /api/ai/parse-transactions` | Ekstraksi transaksi dari kalimat | 1 KB | Catetin |
-| `POST /api/ai/explain` | Penjelasan sederhana atas angka laporan atau HPP | 4 KB | Catetin |
-| `POST /api/ai/content` | Deskripsi, caption, teks WA, kalender | 4 KB | Ramein |
-| `POST /api/ai/cekin/interpret` | Tafsir kalimat bebas menjadi jawaban Cekin | 2 KB | Cekin |
-| `POST /api/ai/cekin/plan` | Ringkasan dan alasan per aksi rencana | 4 KB | Cekin |
-| `POST /api/ai/siapin/ask` | Tanya jawab berbasis basis pengetahuan | 1 KB | Siapin |
-| `POST /api/ai/siapin/summary` | Narasi Ringkasan Usaha | 4 KB | Siapin |
-| `POST /api/ai/chat` | Chat umum Cilin dengan klasifikasi niat | 8 KB | Umum |
-
-### 8.2 Skema utama (zod, di `packages/shared`)
-
-```ts
-import { z } from 'zod';
-
-// POST /api/ai/parse-transactions
-export const ParseReq = z.object({
-  teks: z.string().min(1).max(600),
-  hariIni: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  itemDikenal: z.array(z.string().max(60)).max(20).optional(),
-});
-export const ParseRes = z.object({
-  transaksi: z.array(z.object({
-    tipe: z.enum(['masuk', 'keluar']),
-    item: z.string().min(1).max(80),
-    jumlah: z.number().positive().max(1_000_000),
-    hargaSatuanTeks: z.string().max(40).nullable(),  // teks mentah, mis. "5 ribuan"
-    totalTeks: z.string().max(40).nullable(),        // teks mentah, mis. "30 ribu"
-    kategori: z.enum(['penjualan', 'bahan', 'kemasan', 'operasional', 'tenaga_kerja', 'lainnya']),
-    pribadi: z.boolean(),
-    tanggal: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-    yakin: z.boolean(),
-  })).max(20),
-  perluKlarifikasi: z.string().max(200).nullable(),  // pertanyaan balik, bila ambigu
-});
-
-// POST /api/ai/content
-export const ContentReq = z.object({
-  produk: z.object({
-    nama: z.string().min(1).max(80),
-    keunggulan: z.string().max(200).optional(),
-    hargaJual: z.number().int().nonnegative().optional(),
-    targetPembeli: z.string().max(100).optional(),
-    klaimDiberikanPengguna: z.array(z.string().max(60)).max(5).default([]),
-  }),
-  gaya: z.enum(['santai', 'sopan', 'ceria']).default('santai'),
-  jenis: z.array(z.enum(['deskripsi', 'caption', 'wa', 'kalender'])).min(1),
-});
-export const ContentRes = z.object({
-  deskripsi: z.string().max(500).optional(),
-  caption: z.array(z.object({ gaya: z.enum(['santai', 'promo', 'bercerita']), teks: z.string().max(450) })).max(3).optional(),
-  wa: z.string().max(600).optional(),
-  kalender: z.array(z.object({
-    hari: z.number().int().min(1).max(7),
-    jenis: z.enum(['edukasi', 'cerita', 'promo', 'testimoni', 'di_balik_layar', 'interaksi']),
-    ide: z.string().max(160),
-    pembuka: z.string().max(200),
-  })).max(7).optional(),
-});
-
-// POST /api/ai/siapin/ask
-export const SiapinAskReq = z.object({
-  pertanyaan: z.string().min(1).max(400),
-  tujuan: z.enum(['nib', 'kur', 'halal', 'pirt']).optional(),
-});
-export const SiapinAskRes = z.object({
-  jawaban: z.string().max(900),
-  yakin: z.boolean(),
-  sumber: z.array(z.object({ judul: z.string(), url: z.string().url(), diverifikasiPada: z.string() })).max(3),
-});
-
-// POST /api/ai/chat
-export const ChatReq = z.object({
-  modul: z.enum(['umum', 'cekin', 'ramein', 'catetin', 'siapin']),
-  pesan: z.array(z.object({ peran: z.enum(['pengguna', 'cilin']), isi: z.string().max(600) })).min(1).max(8),
-  hariIni: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-});
-export const ChatRes = z.object({
-  balasan: z.string().max(700),
-  niat: z.enum(['catat_transaksi', 'buat_konten', 'buka_cekin', 'tanya_siapin', 'buka_laporan', 'umum']),
-  ekspresi: z.enum(['senang', 'berpikir', 'berhasil', 'ragu']),
-});
-```
-
-`niat` adalah **daftar putih**. Klien yang menindaklanjuti (misalnya memanggil `parse-transactions` bila `niat = catat_transaksi`); server tidak menjalankan aksi apa pun.
-
-Skema `ExplainReq/Res`, `CekinInterpret*`, `CekinPlan*`, dan `SiapinSummary*` mengikuti pola yang sama dan didefinisikan di berkas skema bersama.
-
-### 8.3 Contoh permintaan dan respons
-
-`POST /api/ai/parse-transactions`
-
-```json
-{ "teks": "tadi jual 20 es teh 5 ribuan, beli gula 30 ribu", "hariIni": "2026-12-21" }
-```
-
-```json
-{
-  "transaksi": [
-    { "tipe": "masuk",  "item": "es teh", "jumlah": 20, "hargaSatuanTeks": "5 ribuan", "totalTeks": null,
-      "kategori": "penjualan", "pribadi": false, "tanggal": "2026-12-21", "yakin": true },
-    { "tipe": "keluar", "item": "gula",   "jumlah": 1,  "hargaSatuanTeks": null, "totalTeks": "30 ribu",
-      "kategori": "bahan", "pribadi": false, "tanggal": "2026-12-21", "yakin": true }
-  ],
-  "perluKlarifikasi": null
-}
-```
-
-Setelah `parseRupiah`: es teh 20 × 5.000 = **100.000** (masuk); gula **30.000** (keluar).
-
-### 8.4 Batas laju dan anggaran
-
-| Kontrol | Nilai awal |
+| Endpoint | Modul |
 |---|---|
-| Semua `/api` | 60 permintaan per menit per IP |
-| Endpoint `/api/ai/*` | 12 permintaan per menit per IP |
-| Anggaran harian AI | `DAILY_AI_BUDGET` permintaan; lewat batas mengembalikan `quota_exceeded` dan klien menawarkan mode manual atau demo |
-| Batas waktu ke penyedia AI | 20 detik; satu ulangan pada galat 5xx atau keluaran tidak valid |
-| Ukuran isi | Sesuai kolom "Batas isi" pada 8.1 |
+| `GET /api/health` | Umum |
+| `POST /api/ai/parse-transactions` | Catetin |
+| `POST /api/ai/explain` | Catetin |
+| `POST /api/ai/content` | Ramein |
+| `POST /api/ai/cekin/interpret` | Cekin |
+| `POST /api/ai/cekin/plan` | Cekin |
+| `POST /api/ai/siapin/ask` | Siapin |
+| `POST /api/ai/siapin/summary` | Siapin |
+| `POST /api/ai/chat` | Umum |
 
 ---
 
@@ -662,7 +578,7 @@ Tugas: ekstrak transaksi usaha dari kalimat pengguna.
 <pesan_pengguna>{{teks}}</pesan_pengguna>
 ```
 
-**Prompt `content` (inti):** tulis sesuai `jenis` yang diminta; gaya sesuai `gaya`; hanya gunakan fakta dari `produk`; klaim hanya dari `klaimDiberikanPengguna`; larang kata "terlaris", "terbaik", "asli", "halal", "BPOM", "tanpa pengawet" kecuali ada di klaim pengguna; kalender 7 hari harus bervariasi (maksimal 2 hari berjenis `promo`).
+**Prompt `content` (inti):** tulis sesuai `jenis` yang diminta; nada bahasa sesuai `nada`; hanya gunakan fakta dari `produk`; klaim hanya dari `klaimDiberikanPengguna`; larang kata "terlaris", "terbaik", "asli", "halal", "BPOM", "tanpa pengawet" kecuali ada di klaim pengguna; kalender 7 hari harus bervariasi (maksimal 2 hari berjenis `promo`).
 
 **Prompt `siapin/ask` (inti):** jawab hanya dari `<konteks>` (potongan basis pengetahuan). Jika konteks tidak memuat jawaban, set `yakin=false`, jawab bahwa kamu belum yakin, dan sarankan memeriksa situs resmi. Selalu sertakan `sumber` dari potongan yang dipakai.
 
@@ -732,7 +648,7 @@ Dibuat di klien dari data Catetin: rata-rata pemasukan bulanan, jumlah bulan ter
 | Ancaman | Kontrol |
 |---|---|
 | Kunci API bocor | Kunci hanya di variabel lingkungan server; `.env` di `.gitignore`; pemindaian rahasia (`gitleaks`) di CI dan sebelum repositori dijadikan publik; **jangan pernah** menaruh kunci di kode klien atau `VITE_*` |
-| Penyalahgunaan endpoint AI | Batas laju, anggaran harian, batas ukuran isi, CORS daftar putih asal (`ALLOWED_ORIGIN`) |
+| Penyalahgunaan endpoint AI | Batas laju, anggaran harian, batas ukuran isi, CORS daftar putih asal (`ALLOWED_ORIGIN`). Di balik proxy hosting, set `app.set('trust proxy', 1)` agar batas laju membaca IP asli, bukan IP proxy |
 | Injeksi prompt | Teks pengguna dibungkus penanda dan diperlakukan sebagai data; keluaran harus lolos skema; `niat` daftar putih; server tidak menjalankan aksi atas permintaan teks |
 | XSS | Semua teks dirender sebagai teks; tidak ada `dangerouslySetInnerHTML`; CSP ketat |
 | Kebocoran data | Log server hanya memuat metode, jalur, status, durasi, dan kode galat; **tidak** memuat isi permintaan atau respons |
@@ -821,18 +737,7 @@ README wajib memuat: deskripsi masalah dan solusi; empat modul; cara menjalankan
 
 ## 16. Catatan keputusan arsitektur (ADR)
 
-| No | Keputusan | Alasan | Konsekuensi |
-|---|---|---|---|
-| 1 | Local-first tanpa akun | Cepat dibangun, privasi lebih baik, tidak ada basis data untuk dijaga dalam 10 hari | Data hilang bila data peramban dihapus; mitigasi dengan ekspor dan pengingat; jalur peningkatan: layanan basis data terkelola dengan autentikasi |
-| 2 | Server hanya proxy AI tanpa status | Kunci aman, mudah diterapkan | Tidak ada sinkronisasi |
-| 3 | AI mengekstrak teks mentah, kode mengubah ke angka | Menghindari salah hitung AI; dapat diuji | Perlu fungsi `parseRupiah` yang teliti |
-| 4 | Semua perhitungan sebagai fungsi murni bersama | Dapat diuji dan konsisten | Struktur monorepo |
-| 5 | Rencana Cekin dipilih kode dari katalog | Hasil deterministik dan dapat dijelaskan | Variasi rencana terbatas pada katalog |
-| 6 | Siapin dibatasi pada basis pengetahuan terkurasi | Mencegah AI mengarang aturan | Cakupan topik terbatas |
-| 7 | Antarmuka penyedia AI | Dapat berganti saat kuota habis | Perlu uji ulang prompt saat berganti |
-| 8 | CSS sendiri dengan token, tanpa kerangka UI berat | Bundel kecil, kontrol penuh | Komponen dibangun sendiri |
-| 9 | Grafik SVG sendiri | Menghindari pustaka besar | Jenis grafik terbatas pada batang dan garis sederhana |
-| 10 | Mode demo | Demo tidak bergantung pada layanan eksternal | Harus jelas diberi penanda agar tidak menyesatkan |
+Seluruh keputusan, alasan, dan konsekuensinya dicatat di **[`ADR.md`](ADR.md)**. Keputusan baru ditambahkan di sana, bukan di dokumen ini.
 
 ---
 
@@ -874,7 +779,9 @@ README wajib memuat: deskripsi masalah dan solusi; empat modul; cara menjalankan
 
 ## Lampiran B. Catatan untuk agen koding
 
-Bila pembangunan dibantu agen koding (Claude Code atau Antigravity):
+Bila pembangunan dibantu agen koding (Claude Code atau Antigravity), baca juga [`AGENTS.md`](../AGENTS.md):
+
+- **Tema visual:** ikuti [`design-brief.md`](design-brief.md). Repo Lokerin hanya acuan gaya; **jangan menyalin kode, ilustrasi, logo, atau ikonnya** (repo itu tidak berlisensi).
 
 - **Antarmuka mobile:** gunakan skill `apple-design` sebagai acuan (target sentuh, safe area, hierarki visual, sheet dan bottom navigation).
 - **Penulisan kode web modern:** gunakan skill `modern-web-guidance` (GoogleChrome) sebagai acuan fitur platform dan praktik terbaik.
