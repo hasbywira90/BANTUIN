@@ -5,7 +5,14 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig([
-  globalIgnores(['**/dist/**', '**/coverage/**', '**/node_modules/**', '.github/modernize/**']),
+  globalIgnores([
+    '**/dist/**',
+    '**/coverage/**',
+    '**/node_modules/**',
+    '.github/modernize/**',
+    '.claude/**',
+    '.impeccable/**',
+  ]),
   js.configs.recommended,
   tseslint.configs.recommended,
   {

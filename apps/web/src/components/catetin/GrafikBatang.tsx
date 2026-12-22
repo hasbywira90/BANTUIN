@@ -11,7 +11,14 @@ const RUANG_LABEL = 16;
  * Grafik batang masuk/keluar per hari, SVG buatan sendiri (ADR-009),
  * dengan tabel alternatif untuk pembaca layar (DESIGN 8.4).
  */
-export function GrafikBatang({ data }: { data: readonly HarianLaporan[] }) {
+export function GrafikBatang({
+  data,
+  tanpaTabel = false,
+}: {
+  data: readonly HarianLaporan[];
+  /** Untuk tampilan contoh yang angkanya sudah tertulis di dekatnya: tabel alternatif dihilangkan. */
+  tanpaTabel?: boolean;
+}) {
   const id = useId();
   const maks = Math.max(1, ...data.flatMap((d) => [d.pemasukan, d.pengeluaran]));
   const lebar = data.length * LEBAR_KELOMPOK;
@@ -32,7 +39,11 @@ export function GrafikBatang({ data }: { data: readonly HarianLaporan[] }) {
         className="grafik"
         viewBox={`0 0 ${lebar} ${TINGGI}`}
         role="img"
-        aria-label="Grafik batang masuk dan keluar per hari. Rinciannya ada di tabel di bawah."
+        aria-label={
+          tanpaTabel
+            ? 'Grafik batang masuk dan keluar per hari.'
+            : 'Grafik batang masuk dan keluar per hari. Rinciannya ada di tabel di bawah.'
+        }
       >
         <line
           className="garis-dasar"
@@ -77,32 +88,34 @@ export function GrafikBatang({ data }: { data: readonly HarianLaporan[] }) {
           );
         })}
       </svg>
-      <details>
-        <summary>Lihat tabel</summary>
-        <table className="tabel">
-          <caption className="sr-only">Masuk dan keluar per hari</caption>
-          <thead>
-            <tr>
-              <th scope="col">Tanggal</th>
-              <th scope="col" className="uang">
-                Masuk
-              </th>
-              <th scope="col" className="uang">
-                Keluar
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {data.map((d) => (
-              <tr key={d.tanggal}>
-                <th scope="row">{tanggalPendek(d.tanggal)}</th>
-                <td className="uang">{rupiah(d.pemasukan)}</td>
-                <td className="uang">{rupiah(d.pengeluaran)}</td>
+      {!tanpaTabel && (
+        <details>
+          <summary>Lihat tabel</summary>
+          <table className="tabel">
+            <caption className="sr-only">Masuk dan keluar per hari</caption>
+            <thead>
+              <tr>
+                <th scope="col">Tanggal</th>
+                <th scope="col" className="uang">
+                  Masuk
+                </th>
+                <th scope="col" className="uang">
+                  Keluar
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </details>
+            </thead>
+            <tbody>
+              {data.map((d) => (
+                <tr key={d.tanggal}>
+                  <th scope="row">{tanggalPendek(d.tanggal)}</th>
+                  <td className="uang">{rupiah(d.pemasukan)}</td>
+                  <td className="uang">{rupiah(d.pengeluaran)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </details>
+      )}
     </figure>
   );
 }

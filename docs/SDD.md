@@ -133,7 +133,7 @@ bantuin/
 │  │     ├─ routes/             # per modul: beranda/, cekin/, catetin/, ramein/, siapin/, cilin/, pengaturan/ (+ landing di landing/)
 │  │     ├─ components/         # umum/ (tombol, kartu, chip, bottom-nav, gelembung chat, sheet konfirmasi) + <modul>/ untuk komponen khusus modul
 │  │     ├─ hooks/              # useAI, useDaring, useMediaQuery (lintas modul) + <modul>/ bila khusus modul
-│  │     ├─ ilustrasi/          # primitif.tsx, JalanCilin.tsx (hero), GelembungUsaha.tsx, ikon modul line-art
+│  │     ├─ ilustrasi/          # primitif.tsx, JalanCilin.tsx, GelembungUsaha.tsx, Panorama.tsx, AlurCara.tsx, ikon-modul.tsx (line-art)
 │  │     ├─ landing/            # bagian-bagian landing page
 │  │     ├─ db/                 # skema Dexie, migrasi, ekspor/impor (lintas modul)
 │  │     ├─ api/                # klien fetch bertipe (lintas modul)
