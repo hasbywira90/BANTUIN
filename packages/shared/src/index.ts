@@ -12,6 +12,7 @@ export * from './logic/catetin/rupiah.js';
 export * from './logic/catetin/transaksi.js';
 export * from './logic/catetin/laporan.js';
 export * from './logic/catetin/hpp.js';
+export * from './logic/catetin/tutup-toko.js';
 
 // Cekin
 export * from './schemas/cekin/data.js';
@@ -25,6 +26,7 @@ export * from './logic/cekin/kemajuan.js';
 export * from './schemas/ramein/data.js';
 export * from './schemas/ramein/api.js';
 export * from './logic/ramein/kanal.js';
+export * from './logic/ramein/promo.js';
 
 // Siapin
 export * from './schemas/siapin/data.js';

@@ -79,3 +79,28 @@ export const DEMO_CONTENT: ContohDemo<ContentReq, ContentRes> = {
     perluTinjau: false,
   },
 };
+
+/** Tutup Toko tanpa HPP: produk andalan dari contoh catat ("es teh" 5 ribuan), hanya teks WA. */
+export const DEMO_CONTENT_TUTUP: ContohDemo<ContentReq, ContentRes> = {
+  masukan: {
+    produk: { nama: 'es teh', hargaJual: 5_000, klaimDiberikanPengguna: [] },
+    nada: 'santai',
+    jenis: ['wa'],
+  },
+  respons: {
+    wa: 'Halo Kak! Besok es teh segar siap lagi, cocok buat siang yang panas. Cuma Rp5.000 per gelas. Mau dipesankan berapa gelas? 😊',
+    perluTinjau: false,
+  },
+};
+
+/** Tutup Toko dengan Promo Aman: diskon 10% → Rp4.500 (angka dari `hargaSetelahDiskon`). */
+export const DEMO_CONTENT_TUTUP_PROMO: ContohDemo<ContentReq, ContentRes> = {
+  masukan: {
+    ...DEMO_CONTENT_TUTUP.masukan,
+    promo: { diskonPersen: 10, hargaPromo: 4_500 },
+  },
+  respons: {
+    wa: 'Halo Kak! Besok ada promo es teh: diskon 10%, jadi cuma Rp4.500 per gelas (biasanya Rp5.000). Segar buat nemenin siang. Mau dipesankan berapa gelas? 😊',
+    perluTinjau: false,
+  },
+};
