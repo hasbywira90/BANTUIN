@@ -27,3 +27,27 @@
     padding-right: 0;
   }
 }
+
+/* Promo Aman (RAM-09). */
+.promo-aman {
+  padding: var(--s-3);
+  border: 1px dashed var(--line);
+  border-radius: var(--r-md);
+  background: var(--green-50);
+
+  & .peringatan {
+    background: var(--warn-bg);
+  }
+}
+
+.status-promo {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+  margin: 0;
+  color: var(--green-700);
+
+  & svg {
+    flex: none;
+  }
+}

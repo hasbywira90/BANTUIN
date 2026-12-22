@@ -3,12 +3,19 @@ import { FloppyDiskIcon as FloppyDisk } from '@phosphor-icons/react/dist/csr/Flo
 import { PlusIcon as Plus } from '@phosphor-icons/react/dist/csr/Plus';
 import { WarningCircleIcon as WarningCircle } from '@phosphor-icons/react/dist/csr/WarningCircle';
 import { XIcon as X } from '@phosphor-icons/react/dist/csr/X';
-import { DEMO_CONTENT, rekomendasiKanal, type ContentReq, type DraftKonten } from '@bantuin/shared';
+import {
+  DEMO_CONTENT,
+  normalisasiItem,
+  rekomendasiKanal,
+  type ContentReq,
+  type DraftKonten,
+} from '@bantuin/shared';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useId, useState, type SubmitEvent } from 'react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { GelembungChat } from '../../components/cilin/GelembungChat.js';
 import { HasilKonten } from '../../components/ramein/HasilKonten.js';
+import { PromoAman, promoBerlaku } from '../../components/ramein/PromoAman.js';
 import {
   JENIS_KONTEN,
   kontenDariRespons,
@@ -21,6 +28,7 @@ import { PenandaAI } from '../../components/umum/PenandaAI.js';
 import { Tombol } from '../../components/umum/Tombol.js';
 import { useToast } from '../../components/umum/Toast.js';
 import { db } from '../../db/db.js';
+import { hppPerNama } from '../../db/hpp.js';
 import { ambilProfil } from '../../db/profil.js';
 import { ekspresiDariStatus, useAI } from '../../hooks/useAI.js';
 import { useDaring } from '../../hooks/useDaring.js';
@@ -45,6 +53,8 @@ export interface IsianProduk {
   targetPembeli: string;
   nada: Nada;
   klaim: string[];
+  /** Diskon Promo Aman (RAM-09); `null` = tanpa diskon. */
+  diskon: number | null;
 }
 
 export const isianProdukKosong = (): IsianProduk => ({
@@ -54,7 +64,18 @@ export const isianProdukKosong = (): IsianProduk => ({
   targetPembeli: '',
   nada: 'santai',
   klaim: [],
+  diskon: null,
 });
+
+/** Isian awal dari tautan Tutup Toko: `/app/ramein?produk=…&harga=…`. */
+export function isianDariTautan(cari: URLSearchParams): IsianProduk {
+  const harga = Number(cari.get('harga'));
+  return {
+    ...isianProdukKosong(),
+    nama: (cari.get('produk') ?? '').slice(0, 80),
+    harga: Number.isInteger(harga) && harga > 0 ? harga : null,
+  };
+}
 
 /** Contoh demo: isi form dengan produk fixture agar alur bisa diperagakan tanpa AI. */
 export const ISIAN_CONTOH: IsianProduk = {
@@ -64,6 +85,7 @@ export const ISIAN_CONTOH: IsianProduk = {
   targetPembeli: DEMO_CONTENT.masukan.produk.targetPembeli ?? '',
   nada: DEMO_CONTENT.masukan.nada ?? 'santai',
   klaim: [...(DEMO_CONTENT.masukan.produk.klaimDiberikanPengguna ?? [])],
+  diskon: null,
 };
 
 /** Hanya nama dan harga yang wajib (PRD RAM-01). */
@@ -79,12 +101,16 @@ export function periksaIsianProduk(s: IsianProduk): { nama?: string; harga?: str
  * Tidak ada yang tersimpan sebelum Simpan ke riwayat ditekan.
  */
 export function Ramein() {
-  const [isian, setIsian] = useState<IsianProduk>(isianProdukKosong);
+  const [cari] = useSearchParams();
+  const [isian, setIsian] = useState<IsianProduk>(() => isianDariTautan(cari));
   const [konten, setKonten] = useState<KontenLengkap | null>(null);
   const ai = useAI('content');
   const daring = useDaring();
   const tampilkanToast = useToast();
   const profil = useLiveQuery(async () => (await ambilProfil()) ?? null, []);
+  const daftarHpp = useLiveQuery(hppPerNama, []);
+  const hppPerUnit = daftarHpp?.get(normalisasiItem(isian.nama))?.hppPerUnit ?? null;
+  const promo = promoBerlaku(isian.harga, hppPerUnit, isian.diskon);
 
   const bikin = async () => {
     const res = await ai.jalankan({
@@ -98,6 +124,7 @@ export function Ramein() {
       ...(profil ? { jenisUsaha: profil.jenisUsaha } : {}),
       nada: isian.nada,
       jenis: [...JENIS_KONTEN],
+      ...(promo ? { promo } : {}),
     });
     const lengkap = res ? kontenDariRespons(res) : null;
     if (lengkap) setKonten(lengkap);
@@ -144,7 +171,7 @@ export function Ramein() {
         {ai.data.perluTinjau && (
           <p className="peringatan" role="note">
             <WarningCircle size={20} weight="bold" aria-hidden="true" />
-            Ada kata yang kuhapus karena belum ada di klaim Kakak. Baca lagi sebelum dipakai ya.
+            Ada bagian yang perlu Kakak cek lagi (klaim atau angka harga) sebelum dipakai ya.
           </p>
         )}
         <HasilKonten konten={konten} onUbah={setKonten} />
@@ -173,6 +200,7 @@ export function Ramein() {
       <h1>Ramein</h1>
       <FormProduk
         isian={isian}
+        hppPerUnit={hppPerUnit}
         onUbah={setIsian}
         onKirim={bikin}
         memuat={ai.status === 'memuat'}
@@ -196,12 +224,14 @@ export function Ramein() {
 
 function FormProduk({
   isian,
+  hppPerUnit,
   onUbah,
   onKirim,
   memuat,
   daring,
 }: {
   isian: IsianProduk;
+  hppPerUnit: number | null;
   onUbah: (s: IsianProduk) => void;
   onKirim: () => void;
   memuat: boolean;
@@ -261,6 +291,12 @@ function FormProduk({
           nilai={isian.harga}
           onUbah={(harga) => ubah({ harga })}
           galat={galat.harga ?? null}
+        />
+        <PromoAman
+          hargaJual={isian.harga}
+          hppPerUnit={hppPerUnit}
+          diskonPersen={isian.diskon}
+          onUbah={(diskon) => ubah({ diskon })}
         />
         <div className="kolom">
           <label className="label" htmlFor={`${id}-unggul`}>
