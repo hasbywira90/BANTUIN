@@ -12,7 +12,8 @@ export function kataTerlarangBerlaku(klaim: readonly string[]): string[] {
   return KATA_TERLARANG.filter((k) => !klaimKecil.some((c) => c.includes(k.toLowerCase())));
 }
 
-function teksKonten(res: ContentRes): string[] {
+/** Semua teks konten, dipakai pemeriksaan kata terlarang dan angka harga. */
+export function teksKonten(res: ContentRes): string[] {
   return [
     res.deskripsi ?? '',
     res.wa ?? '',

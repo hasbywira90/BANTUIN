@@ -4,6 +4,7 @@ import { demoContent } from '../../ai/demo/ramein.js';
 import { promptContent } from '../../ai/prompts/ramein/content.js';
 import type { DefinisiRuteAI } from '../rute-ai.js';
 import { cariKataTerlarang, hapusKataTerlarang } from './kata-terlarang.js';
+import { angkaKeliru, pesanAngkaKeliru } from './periksa-harga.js';
 
 export const MAKS_KATA_DESKRIPSI = 60;
 export const MAKS_HARI_PROMO = 2;
@@ -45,10 +46,22 @@ export const ruteContent: DefinisiRuteAI<ContentReq, ContentRes> = {
     if (masalah.length > 0) return { pesan: masalah.join('; ') };
     const klaim = req.produk.klaimDiberikanPengguna;
     const terlarang = cariKataTerlarang(res, klaim);
-    if (terlarang.length === 0) return null;
+    const angka = pesanAngkaKeliru(angkaKeliru(res, req));
+    if (terlarang.length === 0 && angka === null) return null;
+    const pesan = [
+      terlarang.length > 0 ? `Jangan memakai kata: ${terlarang.join(', ')}` : '',
+      angka ?? '',
+    ].filter(Boolean);
     return {
-      pesan: `Jangan memakai kata: ${terlarang.join(', ')}`,
-      pulihkan: (h) => hapusKataTerlarang(h, klaim),
+      pesan: pesan.join('; '),
+      // Setelah diulang tetap keliru: kata terlarang dibuang; angka harga tidak bisa ditebak
+      // ulang, jadi konten ditandai perlu ditinjau pengguna.
+      pulihkan: (h) => {
+        const bersih = terlarang.length > 0 ? hapusKataTerlarang(h, klaim) : h;
+        return pesanAngkaKeliru(angkaKeliru(bersih, req))
+          ? { ...bersih, perluTinjau: true }
+          : bersih;
+      },
     };
   },
   // Hanya bagian yang diminta yang dikembalikan.

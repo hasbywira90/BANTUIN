@@ -1,6 +1,7 @@
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
-import { PenyediaTiruan, appUji } from '../bantu.js';
+import { DEMO_CONTENT_TUTUP, DEMO_CONTENT_TUTUP_PROMO } from '@bantuin/shared';
+import { PenyediaTiruan, appDemo, appUji } from '../bantu.js';
 
 const produk = { nama: 'Sambal bawang', hargaJual: 25_000, klaimDiberikanPengguna: [] as string[] };
 const caption = [
@@ -84,5 +85,67 @@ describe('POST /api/ai/content', () => {
       jenis: ['deskripsi'],
     });
     expect(res.status).toBe(502);
+  });
+
+  describe('Promo Aman (RAM-09)', () => {
+    const promo = { diskonPersen: 10, hargaPromo: 22_500 };
+
+    it('promo dikirim ke AI sebagai data; harga promo yang cocok lolos tanpa ulang', async () => {
+      const penyedia = new PenyediaTiruan([
+        { wa: 'Promo sambal bawang diskon 10%: Rp22.500, biasanya Rp25.000.' },
+      ]);
+      const res = await kirim(penyedia, { produk, jenis: ['wa'], promo });
+      expect(res.status).toBe(200);
+      expect(res.body.perluTinjau).toBe(false);
+      expect(penyedia.panggilan).toHaveLength(1);
+      expect(penyedia.panggilan[0]?.user).toContain('<promo>');
+      expect(penyedia.panggilan[0]?.user).toContain('22500');
+    });
+
+    it('hargaPromo tidak cocok dengan diskon → validation_error, AI tidak dipanggil', async () => {
+      const penyedia = new PenyediaTiruan([]);
+      const res = await kirim(penyedia, {
+        produk,
+        jenis: ['wa'],
+        promo: { diskonPersen: 10, hargaPromo: 20_000 },
+      });
+      expect(res.status).toBe(400);
+      expect(res.body.error.code).toBe('validation_error');
+      expect(penyedia.panggilan).toHaveLength(0);
+    });
+
+    it('harga atau diskon karangan → ulang sekali, lalu ditandai perluTinjau', async () => {
+      const ngarang = { wa: 'Diskon 30%! Sambal bawang cuma Rp17.500.' };
+      const penyedia = new PenyediaTiruan([ngarang, ngarang]);
+      const res = await kirim(penyedia, { produk, jenis: ['wa'], promo });
+      expect(res.status).toBe(200);
+      expect(res.body.perluTinjau).toBe(true);
+      expect(penyedia.panggilan).toHaveLength(2);
+      expect(penyedia.panggilan[1]?.user).toMatch(/harga 17500.*diskon 30%/);
+    });
+
+    it('tanpa promo: diskon apa pun dianggap karangan; jumlah kecil bukan harga', async () => {
+      const penyedia = new PenyediaTiruan([
+        { wa: 'Beli 2 botol sambal bawang Rp25.000 per botol, ada diskon 5%.' },
+        { wa: 'Beli 2 botol sambal bawang Rp25.000 per botol.' },
+      ]);
+      const res = await kirim(penyedia, { produk, jenis: ['wa'] });
+      expect(res.body).toEqual({
+        wa: 'Beli 2 botol sambal bawang Rp25.000 per botol.',
+        perluTinjau: false,
+      });
+      expect(penyedia.panggilan).toHaveLength(2);
+    });
+
+    it('mode demo: contoh Tutup Toko dengan dan tanpa promo', async () => {
+      const app = appDemo().app;
+      const biasa = await request(app).post('/api/ai/content').send(DEMO_CONTENT_TUTUP.masukan);
+      expect(biasa.body.wa).toBe(DEMO_CONTENT_TUTUP.respons.wa);
+      const diskon = await request(app)
+        .post('/api/ai/content')
+        .send(DEMO_CONTENT_TUTUP_PROMO.masukan);
+      expect(diskon.body.wa).toBe(DEMO_CONTENT_TUTUP_PROMO.respons.wa);
+      expect(diskon.body.wa).toContain('Rp4.500');
+    });
   });
 });
