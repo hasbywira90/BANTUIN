@@ -1,11 +1,11 @@
 /**
  * Identitas tim dan tautan karya (LAN-04). Satu tempat untuk diisi.
- * Penanda `[ISI` harus diganti tim sebelum rilis; tautan yang belum terisi tidak dirender sebagai tautan.
+ * Tautan yang belum terisi (null atau penanda `[ISI`) tidak dirender sebagai tautan.
  */
 export const IDENTITAS = {
-  tim: '[ISI nama tim]',
-  sekolah: '[ISI nama sekolah]',
-  github: '[ISI URL GitHub]',
+  tim: 'PastiMenang',
+  sekolah: 'SMKN 4 Bandung',
+  github: 'https://github.com/hasbywira90/BANTUIN',
   /** URL video YouTube demo; `null` = belum ada (tombol Tonton demo nonaktif). */
   video: null as string | null,
 } as const;

@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import AlurCara from '../../ilustrasi/AlurCara.js';
 import { Landing } from '../../routes/landing/Landing.js';
+import { adaTautan } from '../../components/landing/identitas.js';
 
 function tiruMatchMedia(reduce: boolean) {
   vi.stubGlobal('matchMedia', (q: string) => ({
@@ -51,12 +52,22 @@ describe('Landing', () => {
     expect(document.documentElement.classList.contains('lenis')).toBe(false);
   });
 
-  it('identitas yang belum diisi tampil sebagai penanda, bukan tautan palsu (LAN-04)', () => {
+  it('identitas tim tampil, GitHub jadi tautan aman, video belum ada tetap nonaktif (LAN-04)', () => {
     tiruMatchMedia(true);
     renderLanding();
-    expect(screen.queryByRole('link', { name: 'GitHub' })).not.toBeInTheDocument();
-    expect(screen.getByText(/\[ISI URL GitHub\]/)).toBeInTheDocument();
+    expect(screen.getByText(/Tim PastiMenang · SMKN 4 Bandung/)).toBeInTheDocument();
+    const github = screen.getByRole('link', { name: 'GitHub' });
+    expect(github).toHaveAttribute('href', 'https://github.com/hasbywira90/BANTUIN');
+    expect(github).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(screen.queryByText(/\[ISI/)).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Tonton demo/ })).toBeDisabled();
+  });
+
+  it('adaTautan menolak penanda [ISI, null, dan URL non-https (LAN-04)', () => {
+    expect(adaTautan('[ISI URL GitHub]')).toBe(false);
+    expect(adaTautan(null)).toBe(false);
+    expect(adaTautan('http://contoh.id')).toBe(false);
+    expect(adaTautan('https://github.com/hasbywira90/BANTUIN')).toBe(true);
   });
 });
 
