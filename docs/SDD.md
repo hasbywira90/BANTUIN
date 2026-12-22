@@ -602,6 +602,7 @@ Tugas: ekstrak transaksi usaha dari kalimat pengguna.
 3. Gagal lagi: kembalikan `ai_invalid_output`.
 4. Teks bebas dalam keluaran (caption, jawaban) dibersihkan dari HTML dan dirender sebagai **teks**, tidak pernah dengan `dangerouslySetInnerHTML`.
 5. Pemeriksaan pasca-proses konten Ramein: bila hasil mengandung kata terlarang (daftar di 9.3) yang tidak ada pada `klaimDiberikanPengguna`, hasil diulang sekali; bila masih ada, kata tersebut dihapus dan hasil ditandai `perluTinjau`.
+6. Angka harga konten Ramein (Promo Aman, RAM-09): angka ≥ 1.000 harus harga jual atau harga promo dari masukan, angka persen harus diskon promo (`apps/api/src/routes/ramein/periksa-harga.ts`). Keliru → ulang sekali; masih keliru → hasil ditandai `perluTinjau` (angka tidak ditebak ulang).
 
 ### 9.5 Mode demo
 
@@ -676,7 +677,7 @@ font-src 'self'; connect-src 'self' <ORIGIN_API>; object-src 'none'; base-uri 's
 
 Bila video demo dibenamkan dari YouTube, tambahkan `frame-src https://www.youtube-nocookie.com` hanya pada halaman landing.
 
-**Transparansi kepada pengguna:** halaman pertama kali dibuka dan halaman Pengaturan menjelaskan dengan bahasa sederhana: data tersimpan di perangkat; teks yang diketik untuk fitur AI dikirim ke layanan AI pihak ketiga untuk diproses; jangan menuliskan data sensitif.
+**Transparansi kepada pengguna:** halaman pertama kali dibuka dan halaman Pengaturan menjelaskan dengan bahasa sederhana: data tersimpan di perangkat; teks yang diketik untuk fitur AI dikirim ke layanan AI pihak ketiga untuk diproses; suara dari tombol mikrofon diolah layanan pengenal suara bawaan browser (ADR-018); jangan menuliskan data sensitif.
 
 ---
 

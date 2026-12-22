@@ -23,6 +23,7 @@ Format: **Konteks** (masalahnya), **Keputusan** (yang dipilih), **Alternatif** (
 | 015 | Demo landing interaktif tanpa AI | Diterima | 21 Des 2026 |
 | 016 | Lenis untuk gulir halus di landing | Diterima | 21 Des 2026 |
 | 017 | Basis pengetahuan Siapin di `packages/shared` | Diterima | 21 Des 2026 |
+| 018 | Input suara lewat Web Speech API bawaan browser | Diterima | 22 Des 2026 |
 
 ---
 
@@ -168,3 +169,13 @@ Format: **Konteks** (masalahnya), **Keputusan** (yang dipilih), **Alternatif** (
 **Alternatif.** (1) Endpoint `GET /api/siapin/kb`: menambah kontrak dan bergantung pada cache service worker untuk offline. (2) Klien mengimpor JSON dari `apps/api` lewat alias: impor lintas workspace yang rapuh.
 
 **Konsekuensi.** Satu sumber isi untuk server dan klien, dan Siapin jalan offline. KB ikut ke bundel klien (beberapa KB, dimuat *lazy* bersama rute Siapin). Aturan "Siapin hanya menjawab dari KB" tetap berlaku; lokasinya kini `packages/shared/src/kb/siapin/`.
+
+## ADR-018. Input suara lewat Web Speech API bawaan browser
+
+**Konteks.** Pengguna sasaran mencatat sambil melayani pembeli, sering dengan satu tangan (PRD 4). Mengetik kalimat transaksi masih jadi hambatan. Tim menyetujui input suara di Catetin dan Tutup Toko (CAT-13).
+
+**Keputusan.** Pakai `SpeechRecognition` / `webkitSpeechRecognition` bawaan browser dengan `lang = 'id-ID'`, lewat hook `usePengenalSuara`. Ucapan hanya mengisi kolom teks; pengguna tetap menekan Kirim, lalu alur biasa berlaku (AI mengurai, kode menghitung, sheet konfirmasi). Tombol mikrofon hanya tampil bila API tersedia dan mati saat luring. Saat mendengarkan tampil catatan "Suara diolah layanan pengenal suara bawaan browser"; teks privasi menyebut hal yang sama.
+
+**Alternatif.** (1) Rekam audio lalu kirim ke model AI lewat server: menambah endpoint, biaya, dan isi permintaan yang lebih sensitif. (2) Pustaka pengenal suara di perangkat (mis. model WASM): berat untuk HP murah dan akurasi bahasa Indonesia belum teruji.
+
+**Konsekuensi.** Tanpa dependensi dan tanpa perubahan server. Di Chrome, audio diproses layanan Google, bukan oleh BANTUIN; ini dijelaskan ke pengguna. Firefox belum mendukung, sehingga tombol tidak tampil di sana. Kata yang salah dengar tetap aman karena hasilnya bisa diedit sebelum dikirim dan transaksi selalu lewat konfirmasi.

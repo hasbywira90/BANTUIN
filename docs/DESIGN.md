@@ -556,7 +556,7 @@ Bagian: **Data saya** (Ekspor, Impor, Hapus semua data), **Privasi** (penjelasan
 | Kuota habis | "Hari ini jatah bantuan AI sudah habis. Kakak tetap bisa mencatat manual, besok kita lanjut." |
 | Keadaan kosong (Catetin) | "Belum ada catatan. Ketik penjualan pertama Kakak, aku bantu catat." |
 | Penanda AI | "Dibuat dengan bantuan AI. Ini draf, boleh diedit." |
-| Privasi | "Data usaha disimpan di HP Kakak. Teks yang diketik untuk fitur AI diproses layanan AI pihak ketiga. Jangan tulis nomor rekening, PIN, atau KTP." |
+| Privasi | "Data usaha disimpan di HP Kakak. Teks yang diketik untuk fitur AI diproses layanan AI pihak ketiga, dan suara dari tombol mikrofon diolah layanan bawaan browser. Jangan sebut nomor rekening, PIN, atau KTP." |
 | Peringatan harga rugi | "Harga jual Kakak di bawah modal per produk. Setiap penjualan bisa bikin rugi." |
 | Peringatan Siapin | "Syarat bisa berubah. Cek ulang di situs resmi sebelum mengurus." |
 | Sebelum hapus semua | "Semua catatan, produk, dan konten di HP ini akan terhapus dan tidak bisa dikembalikan. Sudah ekspor cadangan?" |

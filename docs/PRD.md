@@ -122,7 +122,7 @@ Rincian riset ada di dokumen konsep. Ringkasan temuan yang dipakai sebagai dasar
 | Prioritas | Isi |
 |---|---|
 | **Harus ada (Must)** | Chat Cilin dengan 4 ekspresi; Catetin (catat lewat chat, laporan, HPP dan saran harga); Ramein (deskripsi, 3 caption, teks WhatsApp, kalender 7 hari); Cekin (kuesioner, kartu kondisi, rencana 30 hari); data lokal, ekspor, dan hapus data; mode demo; landing page |
-| **Sebaiknya ada (Should)** | Siapin versi ringan: checklist untuk 2 sampai 3 tujuan dan Ringkasan Usaha; PWA dapat dipasang; kalender konten dapat disalin per hari |
+| **Sebaiknya ada (Should)** | Siapin versi ringan: checklist untuk 2 sampai 3 tujuan dan Ringkasan Usaha; PWA dapat dipasang; kalender konten dapat disalin per hari; **Tutup Toko** (rekap harian + promo besok), **Promo Aman** (batas diskon dari HPP), dan **input suara** di Catetin (ditambahkan v0.3, disetujui 22 Des) |
 | **Bila sempat (Could)** | Unggah foto produk untuk bahan deskripsi; ekspor laporan ke PDF; mode gelap; pengingat mingguan |
 | **Tidak sekarang (Won't)** | Akun dan sinkronisasi; pembayaran; pembuatan gambar AI; multi-bahasa daerah |
 
@@ -135,6 +135,7 @@ Rincian riset ada di dokumen konsep. Ringkasan temuan yang dipakai sebagai dasar
 3. **Kartu Kondisi Usaha** muncul dengan 4 area dan rencana aksi 30 hari. Tombol mengarah ke modul yang relevan.
 4. Pengguna memakai **Catetin** (catat penjualan lewat chat), lalu **Ramein** (bikin konten untuk produk), lalu **Siapin** (cek dokumen dan unduh Ringkasan Usaha).
 5. Beranda menampilkan ringkasan mingguan dan saran langkah berikutnya dari Cilin.
+6. Sore hari, pengguna menjalankan **Tutup Toko**: melengkapi catatan hari ini (ketik atau suara), melihat untung hari ini dan produk andalan, lalu mendapat teks promo WhatsApp untuk besok dengan diskon yang masih untung (**Promo Aman**). Inilah benang merah antarmodul: catat → tahu untung → promo yang tidak bikin rugi.
 
 ---
 
@@ -180,6 +181,7 @@ Format: **ID**, kebutuhan, prioritas (M = Must, S = Should, C = Could), dan krit
 | RAM-06 | **Tidak mengarang klaim**: klaim seperti halal, BPOM, "terlaris", "tanpa pengawet" hanya boleh muncul bila diisi pengguna | M | Uji dengan 10 input tanpa klaim: nol klaim tambahan muncul |
 | RAM-07 | Hasil dapat disalin, diedit, dan disimpan ke riwayat konten per produk | M | Hasil tersimpan di perangkat dan muncul kembali di daftar produk |
 | RAM-08 | Rekomendasi kanal (WhatsApp, Instagram, marketplace) berdasarkan jenis usaha dan hasil Cekin | S | Rekomendasi disertai satu alasan singkat |
+| RAM-09 | **Promo Aman**: bila produk punya HPP di Catetin, tampilkan batas diskon yang masih menyisakan untung (≥ 15% dari HPP) dan pilihan diskon 5% sampai batas itu; harga promo dikirim ke AI sebagai angka jadi | S | Batas diskon sama dengan hitungan `batasPromo`; diskon di luar batas tidak bisa dipilih; harga atau diskon di teks AI yang tidak ada di masukan memicu ulang lalu `perluTinjau`; tanpa HPP tampil ajakan menghitung HPP |
 
 ### 8.4 Catetin (CAT)
 
@@ -196,6 +198,8 @@ Format: **ID**, kebutuhan, prioritas (M = Must, S = Should, C = Could), dan krit
 | CAT-09 | **Saran harga jual** dari HPP dan persen untung pilihan pengguna, dibulatkan ke atas ke Rp500 terdekat, serta perbandingan dengan harga yang dipakai sekarang | M | Peringatan bila harga sekarang di bawah HPP |
 | CAT-10 | Cilin menjelaskan hasil laporan atau HPP dengan kalimat sederhana (penjelasan oleh AI, angka dari kode) | S | Penjelasan hanya memuat angka yang diberikan kode; tidak ada angka baru |
 | CAT-11 | Riwayat transaksi dapat dicari, diedit, dan dihapus | M | Perubahan langsung terlihat di laporan |
+| CAT-12 | **Tutup Toko**: satu halaman berisi (1) rekap penjualan hari ini per produk + untung bersih, dengan kolom tambah transaksi lewat sheet konfirmasi; (2) produk andalan (untung terbesar bila ada HPP, selain itu paling laku) dan teks promo WhatsApp untuk besok yang bisa diedit dan disalin; (3) tombol selesai. Kartu di Beranda | S | Angka rekap sama dengan `susunLaporan` harian; pemilihan andalan deterministik; teks promo tidak tersimpan tanpa tindakan pengguna; dapat diperagakan di mode demo |
+| CAT-13 | **Input suara** di bilah chat Catetin dan Tutup Toko lewat pengenal suara bawaan browser (`id-ID`) | S | Ucapan hanya mengisi kolom, tidak terkirim otomatis; tombol tidak tampil bila browser tidak mendukung; pesan jelas bila izin mikrofon ditolak; catatan privasi saat mendengarkan (ADR-018) |
 
 ### 8.5 Siapin (SIA)
 
@@ -366,4 +370,5 @@ Daftar sumber lengkap dan bernomor ada pada bagian 7 dokumen `BANTUIN_Dokumen_Ko
 | Versi | Tanggal | Perubahan |
 |---|---|---|
 | 0.1 | 21 Des 2026 | Draf awal |
+| 0.3 | 22 Des 2026 | Tambah Tutup Toko (CAT-12), Promo Aman (RAM-09), dan input suara (CAT-13) sebagai Should untuk menyatukan alur antarmodul; alur pengguna langkah 6 |
 | 0.2 | 21 Des 2026 | Cekin jadi 7 pertanyaan (sesuai konsep, "lama usaha" pindah ke Siapin); rencana aksi 4 × 3 langkah; cakupan Siapin dikunci ke NIB, KUR, PIRT; RAM-01 memakai istilah *nada* dan kolom klaim; tautan dokumen dipindah ke `docs/`; risiko orisinalitas desain ditambahkan |

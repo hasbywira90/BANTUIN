@@ -176,7 +176,11 @@ export const ContentReq = z.object({
   jenisUsaha: JenisUsaha.optional(),
   nada: z.enum(['santai', 'sopan', 'ceria']).default('santai'),   // nada bahasa keseluruhan
   jenis: z.array(z.enum(['deskripsi', 'caption', 'wa', 'kalender'])).min(1),
-});
+  promo: z.object({                                  // Promo Aman (PRD RAM-09), opsional
+    diskonPersen: z.number().int().min(1).max(90),
+    hargaPromo: Rupiah.positive(),
+  }).optional(),
+}).refine((r) => !r.promo || r.promo.hargaPromo === hargaSetelahDiskon(r.produk.hargaJual, r.promo.diskonPersen));
 
 export const ContentRes = z.object({
   deskripsi: z.string().max(500).optional(),         // ≤ 60 kata, diperiksa terpisah
@@ -191,7 +195,7 @@ export const ContentRes = z.object({
     ide: z.string().max(160),
     pembuka: z.string().max(200),
   })).length(7).optional(),
-  perluTinjau: z.boolean().default(false),           // true bila kata terlarang sempat dihapus
+  perluTinjau: z.boolean().default(false),           // true bila kata terlarang dihapus atau angka harga keliru
 });
 ```
 
@@ -199,6 +203,9 @@ Catatan:
 - `nada` mengatur gaya bahasa seluruh hasil. `caption[].gaya` adalah tiga variasi caption yang selalu ada. Keduanya sengaja dibedakan namanya.
 - Kalender: hari 1 sampai 7 masing-masing tepat sekali, maksimal 2 hari berjenis `promo`.
 - Kata terlarang (kecuali ada di `klaimDiberikanPengguna`): `terlaris`, `terbaik`, `asli`, `halal`, `BPOM`, `tanpa pengawet`, `100%`, `dijamin`. Penanganannya di SDD 9.4.
+- `promo` dihitung klien dengan `batasPromo` dan `hargaSetelahDiskon` dari `packages/shared`; pasangan yang tidak cocok ditolak `validation_error` sehingga AI tidak pernah menerima angka yang bertentangan.
+- Angka harga: setiap angka ≥ 1.000 di teks hasil harus `hargaJual` atau `promo.hargaPromo`, dan setiap angka persen harus `promo.diskonPersen`. Tanpa `promo`, angka persen apa pun dianggap keliru. Keliru → ulang sekali, lalu `perluTinjau: true` (SDD 9.4 butir 6).
+- Mode demo: selain contoh keripik, ada contoh Tutup Toko `es teh` Rp5.000 (`jenis: ['wa']`) tanpa promo dan dengan promo 10% → Rp4.500 (`DEMO_CONTENT_TUTUP`, `DEMO_CONTENT_TUTUP_PROMO`).
 
 ### 3.5 `POST /api/ai/cekin/interpret`
 

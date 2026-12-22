@@ -12,6 +12,7 @@ Cara pakai di session baru: `implementasikan PR-003` (agen membaca berkas PR itu
 | [PR-004](PR-004-ramein-cekin-siapin.md) | Ramein, Cekin, Siapin, Beranda | 25–27 Des | PR-003 | 2 hari | Must (Siapin: Should) |
 | [PR-005](PR-005-landing.md) | Landing page "Jalan Cilin" | 27–29 Des | PR-003 (komponen), PR-001 (logika demo) | 2 hari | Must (demo: Should, buku catatan: Could) |
 | [PR-006](PR-006-kualitas-rilis.md) | Kualitas, CI, dan rilis | CI sejak 22 Des; akhir 29–30 Des | Semua | 1 hari + berjalan | Must |
+| [PR-007](PR-007-tutup-toko-promo-aman-suara.md) | Tutup Toko, Promo Aman, input suara | 22–24 Des | PR-003, PR-004 | 2 hari | Should (ditambahkan PRD v0.3) |
 
 ```
 PR-001 ─► PR-002 ─► PR-003 ─► PR-004
