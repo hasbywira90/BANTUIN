@@ -13,7 +13,7 @@ export const TEKS = {
   kosongCatetin: 'Belum ada catatan. Ketik penjualan pertama Kakak, aku bantu catat.',
   penandaAI: 'Dibuat dengan bantuan AI. Ini draf, boleh diedit.',
   privasi:
-    'Data usaha disimpan di HP Kakak. Teks yang diketik untuk fitur AI diproses layanan AI pihak ketiga. Jangan tulis nomor rekening, PIN, atau KTP.',
+    'Data usaha disimpan di HP Kakak. Teks yang diketik untuk fitur AI diproses layanan AI pihak ketiga, dan suara dari tombol mikrofon diolah layanan bawaan browser. Jangan sebut nomor rekening, PIN, atau KTP.',
   peringatanSiapin: 'Syarat bisa berubah. Cek ulang di situs resmi sebelum mengurus.',
   hargaRugi: 'Harga jual Kakak di bawah modal per produk. Setiap penjualan bisa bikin rugi.',
   sebelumHapusSemua:

@@ -181,6 +181,7 @@ export function CatatChat() {
         maks={MAKS_TEKS}
         sibuk={sibuk}
         nonaktif={!daring}
+        suara
         onKirim={kirim}
       />
 

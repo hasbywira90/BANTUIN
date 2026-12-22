@@ -1,5 +1,8 @@
+import { MicrophoneIcon as Microphone } from '@phosphor-icons/react/dist/csr/Microphone';
 import { PaperPlaneRightIcon as PaperPlaneRight } from '@phosphor-icons/react/dist/csr/PaperPlaneRight';
-import { useId, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { StopIcon as Stop } from '@phosphor-icons/react/dist/csr/Stop';
+import { useId, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { usePengenalSuara } from '../../hooks/usePengenalSuara.js';
 import { PESAN_SENSITIF, adaDataSensitif } from '../../lib/sensitif.js';
 import { Chip } from '../umum/Chip.js';
 
@@ -12,8 +15,12 @@ export interface PropsBilahInput {
   maks?: number;
   sibuk?: boolean;
   nonaktif?: boolean;
+  /** Tampilkan tombol mikrofon bila browser mendukung pengenal suara (CAT-13). */
+  suara?: boolean;
   onKirim: (teks: string) => void;
 }
+
+export const CATATAN_SUARA = 'Mendengarkan… Suara diolah layanan pengenal suara bawaan browser.';
 
 /**
  * Bilah input chat: chip contoh yang dapat digulir, kolom 1 sampai 4 baris, tombol kirim 44 px.
@@ -27,10 +34,23 @@ export function BilahInputChat({
   maks = 600,
   sibuk = false,
   nonaktif = false,
+  suara = false,
   onKirim,
 }: PropsBilahInput) {
   const [teks, setTeks] = useState('');
   const id = useId();
+  /** Teks yang sudah diketik sebelum mulai bicara; ucapan ditambahkan di belakangnya. */
+  const teksAwal = useRef('');
+  const pengenal = usePengenalSuara({
+    onTeks: (ucapan) => setTeks(`${teksAwal.current} ${ucapan}`.trim().slice(0, maks)),
+  });
+  const mendengar = pengenal.status === 'mendengar';
+  const tampilMik = suara && pengenal.didukung;
+  const ubahMik = () => {
+    if (mendengar) return pengenal.berhenti();
+    teksAwal.current = teks.trim();
+    pengenal.mulai();
+  };
   const sensitif = adaDataSensitif(teks);
   const bersih = teks.trim();
   const bisaKirim = bersih.length > 0 && !sensitif && !sibuk && !nonaktif;
@@ -38,6 +58,7 @@ export function BilahInputChat({
   const kirim = (isi: string) => {
     const t = isi.trim();
     if (!t || sibuk || nonaktif || adaDataSensitif(t)) return;
+    if (mendengar) pengenal.berhenti();
     onKirim(t);
     setTeks('');
   };
@@ -75,6 +96,11 @@ export function BilahInputChat({
           ))}
         </div>
       )}
+      {tampilMik && (mendengar || pengenal.galat) && (
+        <p className="teks-kecil teks-muted status-suara" role="status">
+          {mendengar ? CATATAN_SUARA : pengenal.galat}
+        </p>
+      )}
       {sensitif && (
         <p className="galat-kolom" role="alert" id={`${id}-sensitif`}>
           {PESAN_SENSITIF}
@@ -96,6 +122,22 @@ export function BilahInputChat({
           aria-invalid={sensitif || undefined}
           aria-describedby={sensitif ? `${id}-sensitif` : undefined}
         />
+        {tampilMik && (
+          <button
+            type="button"
+            className="tombol-mik"
+            aria-label={mendengar ? 'Berhenti mendengarkan' : 'Bicara'}
+            aria-pressed={mendengar}
+            disabled={nonaktif || sibuk}
+            onClick={ubahMik}
+          >
+            {mendengar ? (
+              <Stop size={22} weight="fill" aria-hidden="true" />
+            ) : (
+              <Microphone size={22} weight="bold" aria-hidden="true" />
+            )}
+          </button>
+        )}
         <button type="submit" className="tombol-kirim" disabled={!bisaKirim} aria-label="Kirim">
           <PaperPlaneRight size={22} weight="fill" aria-hidden="true" />
         </button>

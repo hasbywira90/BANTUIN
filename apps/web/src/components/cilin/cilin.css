@@ -118,6 +118,35 @@
   }
 }
 
+/* Tombol mikrofon (CAT-13): garis saat diam, merah muda saat mendengarkan. Ikon gelap, bukan putih. */
+.tombol-mik {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--sentuh);
+  height: var(--sentuh);
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--green-700);
+  cursor: pointer;
+
+  &[aria-pressed='true'] {
+    border-color: var(--danger);
+    background: var(--danger-bg);
+    color: var(--danger-fg);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.status-suara {
+  margin: 0;
+}
+
 .aksi-balasan {
   display: flex;
   flex-wrap: wrap;
