@@ -450,7 +450,7 @@ Landing memakai [Lenis](https://github.com/darkroomengineering/lenis) (`lenis`, 
 |---|---|
 | Cakupan | **Hanya di landing (`/`).** Aplikasi `/app` memakai gulir bawaan peramban, karena berisi daftar, sheet, dan kolom input yang harus terasa langsung |
 | Pemasangan | Komponen `ReactLenis` dari `lenis/react` dengan opsi `root`, dibungkus di `LandingLayout`; impor `lenis/dist/lenis.css` |
-| Opsi awal | `lerp: 0.1`, `smoothWheel: true`, `syncTouch: false` (sentuhan di HP tetap gulir bawaan), `anchors: { offset: -72 }` agar tautan jangkar tidak tertutup kepala halaman |
+| Opsi awal | `lerp: 0.07` (0,1 bawaan Lenis terasa terlalu mirip gulir biasa), `smoothWheel: true`, `syncTouch: false` (sentuhan di HP tetap gulir bawaan), `anchors: { offset: -72 }` agar tautan jangkar tidak tertutup kepala halaman |
 | Gerak dikurangi | Bila `prefers-reduced-motion: reduce`, Lenis **tidak dipasang** sama sekali; halaman memakai gulir bawaan dan semua animasi berbasis gulir menampilkan keadaan akhir |
 | Tautan jangkar | Tautan navigasi dan tombol "Lihat cara kerja" memakai `lenis.scrollTo('#id')`; fokus keyboard dipindah ke judul bagian tujuan setelah gulir selesai |
 | Progres bagian | Hook `useProgresGulir(ref)` membaca `lenis.on('scroll')` dan menghitung 0–1 untuk bagian itu; komponen hanya memperbarui variabel CSS (`--progres`), bukan state React di setiap bingkai |

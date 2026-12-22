@@ -5,6 +5,12 @@ import { useGerakDikurangi } from '../../hooks/useMediaQuery.js';
 import { OFFSET_KEPALA } from '../../hooks/useGulirLanding.js';
 
 /**
+ * Kehalusan gulir roda/touchpad: makin kecil makin "meluncur". 0,1 (bawaan Lenis) terasa nyaris
+ * sama dengan gulir biasa; 0,07 lebih melayang tapi masih responsif.
+ */
+export const LERP_LANDING = 0.07;
+
+/**
  * Pembungkus gulir halus Lenis, hanya di landing (design-brief 9.1, ADR-016).
  * Dengan `prefers-reduced-motion: reduce` Lenis tidak dipasang sama sekali.
  */
@@ -15,7 +21,7 @@ export function LandingLayout({ children }: { children: ReactNode }) {
     <ReactLenis
       root
       options={{
-        lerp: 0.1,
+        lerp: LERP_LANDING,
         smoothWheel: true,
         syncTouch: false,
         anchors: { offset: OFFSET_KEPALA },
