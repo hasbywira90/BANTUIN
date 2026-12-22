@@ -3,16 +3,21 @@ import { createBrowserRouter, type RouteObject } from 'react-router';
 import { GalatRute } from './GalatRute.js';
 import { Shell } from './Shell.js';
 
+const KosongSaatMuat = () => null;
+
 export const rute: RouteObject[] = [
   {
     path: '/',
     ErrorBoundary: GalatRute,
+    // Rute awal dimuat lazy: tanpa ini React Router memberi peringatan saat hidrasi pertama.
+    HydrateFallback: KosongSaatMuat,
     lazy: async () => ({ Component: (await import('../routes/landing/Landing.js')).Landing }),
   },
   {
     path: '/app',
     Component: Shell,
     ErrorBoundary: GalatRute,
+    HydrateFallback: KosongSaatMuat,
     children: [
       {
         index: true,
