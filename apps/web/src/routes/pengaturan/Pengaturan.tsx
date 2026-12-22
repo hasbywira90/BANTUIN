@@ -76,63 +76,65 @@ export function Pengaturan() {
         lede="Ekspor cadangan, pulihkan data, atau hapus semuanya kapan saja."
       />
 
-      <Kartu className="tumpuk">
-        <h2>Data saya</h2>
-        <p className="teks-kecil teks-muted">
-          Data hanya ada di HP ini. Ekspor cadangan secara berkala supaya tidak hilang.
-        </p>
-        <Tombol
-          varian="garis"
-          ikon={<DownloadSimple size={20} aria-hidden="true" />}
-          onClick={ekspor}
-        >
-          Ekspor cadangan
-        </Tombol>
-        <Tombol
-          varian="garis"
-          ikon={<UploadSimple size={20} aria-hidden="true" />}
-          onClick={() => berkasRef.current?.click()}
-        >
-          Impor cadangan
-        </Tombol>
-        <input
-          ref={berkasRef}
-          type="file"
-          accept="application/json,.json"
-          className="sr-only"
-          tabIndex={-1}
-          aria-label="Pilih berkas cadangan"
-          onChange={pilihBerkas}
-        />
-        {galatImpor && (
-          <p className="galat-kolom" role="alert">
-            {galatImpor}
+      <div className="kisi-dua">
+        <Kartu className="tumpuk">
+          <h2>Data saya</h2>
+          <p className="teks-kecil teks-muted">
+            Data hanya ada di HP ini. Ekspor cadangan secara berkala supaya tidak hilang.
           </p>
-        )}
-        <Tombol
-          varian="bahaya"
-          ikon={<Trash size={20} aria-hidden="true" />}
-          onClick={() => setKonfirmasiHapus(true)}
-        >
-          Hapus semua data
-        </Tombol>
-      </Kartu>
+          <Tombol
+            varian="garis"
+            ikon={<DownloadSimple size={20} aria-hidden="true" />}
+            onClick={ekspor}
+          >
+            Ekspor cadangan
+          </Tombol>
+          <Tombol
+            varian="garis"
+            ikon={<UploadSimple size={20} aria-hidden="true" />}
+            onClick={() => berkasRef.current?.click()}
+          >
+            Impor cadangan
+          </Tombol>
+          <input
+            ref={berkasRef}
+            type="file"
+            accept="application/json,.json"
+            className="sr-only"
+            tabIndex={-1}
+            aria-label="Pilih berkas cadangan"
+            onChange={pilihBerkas}
+          />
+          {galatImpor && (
+            <p className="galat-kolom" role="alert">
+              {galatImpor}
+            </p>
+          )}
+          <Tombol
+            varian="bahaya"
+            ikon={<Trash size={20} aria-hidden="true" />}
+            onClick={() => setKonfirmasiHapus(true)}
+          >
+            Hapus semua data
+          </Tombol>
+        </Kartu>
 
-      <Kartu className="tumpuk">
-        <h2 className="baris">
-          <ShieldCheck size={24} aria-hidden="true" /> Privasi
-        </h2>
-        <p>{TEKS.privasi}</p>
-      </Kartu>
+        <Kartu className="tumpuk">
+          <h2 className="baris">
+            <ShieldCheck size={24} aria-hidden="true" /> Privasi
+          </h2>
+          <p>{TEKS.privasi}</p>
+        </Kartu>
 
-      <Kartu className="tumpuk">
-        <h2>Tentang</h2>
-        <p>BANTUIN versi {VERSI}.</p>
-        <p className="teks-kecil teks-muted">
-          Fitur AI hanya menyusun kata dan membaca kalimat. Semua angka (total, laporan, HPP)
-          dihitung oleh aplikasi, dan setiap hasil AI bisa Kakak cek dulu sebelum disimpan.
-        </p>
-      </Kartu>
+        <Kartu className="tumpuk">
+          <h2>Tentang</h2>
+          <p>BANTUIN versi {VERSI}.</p>
+          <p className="teks-kecil teks-muted">
+            Fitur AI hanya menyusun kata dan membaca kalimat. Semua angka (total, laporan, HPP)
+            dihitung oleh aplikasi, dan setiap hasil AI bisa Kakak cek dulu sebelum disimpan.
+          </p>
+        </Kartu>
+      </div>
 
       <Sheet
         buka={impor !== null}

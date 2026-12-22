@@ -27,6 +27,7 @@ import { useAksiTerdeteksi } from '../../hooks/useKemajuan.js';
 import { rupiah, tanggalPanjang } from '../../lib/format.js';
 import { sudahTutupToko } from '../../lib/jejak.js';
 import { MODUL } from '../../lib/modul.js';
+import { IkonModul } from '../../ilustrasi/ikon-modul.js';
 import { TEKS } from '../../lib/teks.js';
 import { hariIni } from '../../lib/waktu.js';
 
@@ -54,10 +55,23 @@ export function Beranda() {
 
 function SapaanPertama({ onSelesai }: { onSelesai: () => void }) {
   return (
-    <section className="sapaan" aria-labelledby="judul-sapaan">
+    <section className="sapaan beranda-hero" aria-labelledby="judul-sapaan">
+      <Eyebrow>Teman usaha kecilmu</Eyebrow>
       <Cilin ekspresi="senang" ukuran="kosong" />
-      <h1 id="judul-sapaan">Halo Kak, aku Cilin!</h1>
-      <p>Aku bantu cek usaha, bikin konten, nyatat, dan nyiapin berkas.</p>
+      <h1 id="judul-sapaan" className="kepala-modul-judul">
+        Halo Kak, <em>aku Cilin!</em>
+      </h1>
+      <p className="kepala-modul-lede">
+        Aku bantu cek usaha, bikin konten, nyatat, dan nyiapin berkas.
+      </p>
+      <ul className="sapaan-modul" aria-label="Yang bisa dibantu">
+        {MODUL.map((m) => (
+          <li key={m.id} className={`warna-${m.id}`}>
+            <IkonModul modul={m.id} ukuran={32} />
+            <span>{m.nama}</span>
+          </li>
+        ))}
+      </ul>
       <div className="tumpuk sapaan-aksi">
         <Link className="tombol tombol-utama tombol-penuh" to="/app/cekin" onClick={onSelesai}>
           Cek kondisi usahaku
@@ -70,6 +84,11 @@ function SapaanPertama({ onSelesai }: { onSelesai: () => void }) {
         <Info size={20} weight="bold" aria-hidden="true" />
         <span>{TEKS.privasi}</span>
       </p>
+      <div className="beranda-hero-latar" aria-hidden="true">
+        <Suspense fallback={null}>
+          <JalanLatar />
+        </Suspense>
+      </div>
     </section>
   );
 }

@@ -99,6 +99,11 @@
   --konten-maks: 720px;
   /* Beranda dasbor di desktop: dua kolom, lebih lebar dari halaman modul. */
   --konten-maks-lebar: 1080px;
+  /* Kolom samping halaman modul di layar ≥ 1360 px. */
+  --kolom-samping: 320px;
+  /* Lebar maksimum gelembung chat di halaman chat penuh: baris tetap enak dibaca. */
+  --gelembung-maks: 64ch;
+  --sapaan-aksi-maks: 420px;
   /* Kepala halaman aplikasi bergaya landing: judul dua warna dan ikon modul. */
   --fs-judul-app: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
   --kepala-ikon: 64px;

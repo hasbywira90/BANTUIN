@@ -31,6 +31,7 @@ export function Riwayat() {
   if (semua.length === 0) {
     return (
       <KeadaanKosong
+        judul="Riwayat masih kosong"
         teks={TEKS.kosongCatetin}
         aksi={
           <Link className="tombol tombol-utama" to="/app/catetin">

@@ -37,6 +37,81 @@
   }
 }
 
+/* Halaman modul: selebar dasbor di layar besar, dengan kolom samping (.tata-samping). */
+.konten-modul {
+  @media (min-width: 1360px) {
+    max-width: var(--konten-maks-lebar);
+  }
+}
+/* Chat Cilin satu halaman penuh: selebar area konten, chat mengisi tinggi layar. */
+.konten-penuh {
+  @media (min-width: 1024px) {
+    max-width: none;
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+}
+.halaman-cilin {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+
+  & .kepala-modul {
+    margin-bottom: var(--s-2);
+  }
+  & .halaman-chat {
+    flex: 1;
+
+    /* Di desktop tinggi chat diatur flex .konten-penuh, bukan rumus min-height ponsel. */
+    @media (min-width: 1024px) {
+      min-height: 0;
+    }
+  }
+  & .gelembung-baris {
+    max-width: min(85%, var(--gelembung-maks));
+  }
+}
+
+.tata-samping {
+  display: grid;
+  /* minmax(0, …): baris chip yang bisa digulir tidak boleh melebarkan kolom. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-6);
+  align-items: start;
+
+  @media (min-width: 1360px) {
+    grid-template-columns: minmax(0, 1fr) var(--kolom-samping);
+
+    & > aside {
+      position: sticky;
+      top: var(--s-4);
+    }
+  }
+}
+.kisi-dua {
+  display: grid;
+  gap: var(--s-4);
+  align-items: start;
+
+  @media (min-width: 1360px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+/* Formulir panjang tetap selebar bacaan nyaman meski halaman melebar. */
+.kolom-baca {
+  width: 100%;
+  max-width: var(--konten-maks);
+  margin-inline: auto;
+}
+.tata-samping > .hanya-lebar {
+  display: none;
+
+  @media (min-width: 1360px) {
+    display: flex;
+  }
+}
+
 .lewati {
   position: absolute;
   left: var(--s-2);

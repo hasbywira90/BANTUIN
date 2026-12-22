@@ -331,13 +331,33 @@
   cursor: pointer;
 }
 
+/* Keadaan kosong: kartu "mulai dari sini", bukan teks polos (DESIGN 9.2). */
 .kosong {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--s-3);
-  padding: var(--s-8) var(--s-4);
+  padding: var(--s-10) var(--s-5) var(--s-8);
+  border: 1px dashed var(--line);
+  border-radius: var(--r-xl);
+  background: radial-gradient(circle at 50% 0%, var(--green-50), var(--surface) 60%);
   text-align: center;
+}
+.kosong-judul {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.kosong-teks {
+  max-width: 44ch;
+  color: var(--ink-muted);
+  text-wrap: pretty;
+}
+.kosong-aksi {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-2);
+  margin-top: var(--s-2);
 }
 
 .stepper {

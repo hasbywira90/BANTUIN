@@ -36,6 +36,7 @@ import { adaDataSensitif, PESAN_SENSITIF } from '../../lib/sensitif.js';
 import { TEKS } from '../../lib/teks.js';
 import { buatId, waktuIso } from '../../lib/waktu.js';
 import { KepalaModul } from '../../components/umum/KepalaModul.js';
+import { YangDibikin } from '../../components/ramein/YangDibikin.js';
 
 export const MAKS_KLAIM = 5;
 const MAKS_PANJANG_KLAIM = 60;
@@ -205,26 +206,33 @@ export function Ramein() {
         tekan="tanpa pusing."
         lede="Isi produknya, Cilin bikinkan deskripsi, caption, dan kalender konten yang bisa Kakak edit."
       />
-      <FormProduk
-        isian={isian}
-        hppPerUnit={hppPerUnit}
-        onUbah={setIsian}
-        onKirim={bikin}
-        memuat={ai.status === 'memuat'}
-        daring={daring}
-      />
-      {ai.status === 'memuat' && (
-        <GelembungChat peran="cilin" ekspresi="berpikir">
-          {TEKS.memuat}
-        </GelembungChat>
-      )}
-      {ai.status === 'galat' && ai.error && (
-        <GelembungChat peran="cilin" ekspresi={ekspresiDariStatus(ai.status)}>
-          {ai.error.message}
-        </GelembungChat>
-      )}
-      {profil && <RekomendasiKanal jenisUsaha={profil.jenisUsaha} kanal={profil.kanalJual} />}
-      <DaftarProduk />
+      <div className="tata-samping">
+        <div className="tumpuk">
+          <FormProduk
+            isian={isian}
+            hppPerUnit={hppPerUnit}
+            onUbah={setIsian}
+            onKirim={bikin}
+            memuat={ai.status === 'memuat'}
+            daring={daring}
+          />
+          {ai.status === 'memuat' && (
+            <GelembungChat peran="cilin" ekspresi="berpikir">
+              {TEKS.memuat}
+            </GelembungChat>
+          )}
+          {ai.status === 'galat' && ai.error && (
+            <GelembungChat peran="cilin" ekspresi={ekspresiDariStatus(ai.status)}>
+              {ai.error.message}
+            </GelembungChat>
+          )}
+        </div>
+        <aside className="tumpuk" aria-label="Hasil, kanal, dan riwayat konten">
+          <YangDibikin />
+          {profil && <RekomendasiKanal jenisUsaha={profil.jenisUsaha} kanal={profil.kanalJual} />}
+          <DaftarProduk />
+        </aside>
+      </div>
     </div>
   );
 }

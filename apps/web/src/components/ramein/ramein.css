@@ -51,3 +51,17 @@
     flex: none;
   }
 }
+
+/* Kolom samping Ramein: daftar hasil yang dibikinkan. */
+.yang-dibikin {
+  border-top: var(--garis-modul) solid var(--warna-modul);
+
+  & ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  & .label-mono {
+    color: var(--orange-700);
+  }
+}

@@ -107,7 +107,7 @@ export function Hpp() {
   };
 
   return (
-    <div className="tumpuk">
+    <div className="tumpuk kolom-baca">
       <h2>Kalkulator HPP</h2>
       <p className="teks-muted teks-kecil">HPP = modal untuk bikin satu produk.</p>
       <Stepper langkah={langkah} total={TOTAL_LANGKAH} judul={JUDUL_LANGKAH[langkah - 1]!} />

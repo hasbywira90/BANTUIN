@@ -20,6 +20,10 @@ export function Shell() {
   const [ciut, setCiut] = useState(() => localStorage.getItem(KUNCI_PANEL_CIUT) === '1');
   const tampilPanel = desktop && !pathname.startsWith('/app/cilin');
   const beranda = pathname === '/app' || pathname === '/app/';
+  // Kuesioner Cekin tetap satu kolom sempit agar mudah dibaca.
+  const sempit = pathname.startsWith('/app/cekin');
+  // Chat Cilin memenuhi seluruh area konten (tanpa panel kanan).
+  const penuh = pathname.startsWith('/app/cilin');
 
   const ubahCiut = (nilai: boolean) => {
     localStorage.setItem(KUNCI_PANEL_CIUT, nilai ? '1' : '0');
@@ -34,7 +38,19 @@ export function Shell() {
       <NavUtama />
       <div className="shell-utama">
         <BannerLuring />
-        <main id="konten" className={beranda ? 'konten konten-lebar' : 'konten'} tabIndex={-1}>
+        <main
+          id="konten"
+          className={
+            beranda
+              ? 'konten konten-lebar'
+              : penuh
+                ? 'konten konten-penuh'
+                : sempit
+                  ? 'konten'
+                  : 'konten konten-modul'
+          }
+          tabIndex={-1}
+        >
           <Outlet />
         </main>
       </div>

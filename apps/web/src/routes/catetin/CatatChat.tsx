@@ -15,6 +15,7 @@ import { useDaring } from '../../hooks/useDaring.js';
 import { rupiah } from '../../lib/format.js';
 import { TEKS } from '../../lib/teks.js';
 import { hariIni } from '../../lib/waktu.js';
+import { RingkasanHariIni } from '../../components/catetin/RingkasanHariIni.js';
 
 export const CONTOH_CATAT = [
   'tadi jual 20 es teh 5 ribuan, beli gula 30 ribu',
@@ -121,77 +122,113 @@ export function CatatChat() {
   const sibuk = ai.status === 'memuat';
 
   return (
-    <div className="halaman-chat">
-      <div
-        className="daftar-pesan"
-        role="log"
-        aria-live="polite"
-        aria-label="Percakapan dengan Cilin"
-      >
-        <GelembungChat peran="cilin" ekspresi={daftarPesan.length === 0 ? ekspresi : 'senang'}>
-          {PEMBUKA_CATAT}
-        </GelembungChat>
-        {daftarPesan.map((p, i) => (
-          <GelembungChat
-            key={p.id}
-            peran={p.peran}
-            ekspresi={
-              i === daftarPesan.length - 1 && !sibuk && ai.status !== 'galat' ? ekspresi : 'senang'
-            }
-          >
-            {p.isi}
+    <div className="tata-samping">
+      <div className="halaman-chat">
+        <div
+          className="daftar-pesan"
+          role="log"
+          aria-live="polite"
+          aria-label="Percakapan dengan Cilin"
+        >
+          <GelembungChat peran="cilin" ekspresi={daftarPesan.length === 0 ? ekspresi : 'senang'}>
+            {PEMBUKA_CATAT}
           </GelembungChat>
-        ))}
-        {sibuk && (
-          <GelembungChat peran="cilin" ekspresi="berpikir">
-            {TEKS.memuat}
-          </GelembungChat>
-        )}
-        {ai.status === 'galat' && ai.error && (
-          <GelembungChat peran="cilin" ekspresi="ragu">
-            <span className="tumpuk">
-              <span>{ai.error.message}</span>
-              <span className="baris">
-                {ai.error.bisaDiulang && ai.error.kode !== 'luring' && terakhir && (
-                  <Tombol varian="garis" ukuran="sm" onClick={() => urai(terakhir)}>
-                    Coba lagi
-                  </Tombol>
-                )}
-                <Link className="tombol tombol-teks tombol-sm" to="/app/catetin/manual">
-                  Catat manual
-                </Link>
+          {daftarPesan.length === 0 && <PanduanCatat />}
+          {daftarPesan.map((p, i) => (
+            <GelembungChat
+              key={p.id}
+              peran={p.peran}
+              ekspresi={
+                i === daftarPesan.length - 1 && !sibuk && ai.status !== 'galat'
+                  ? ekspresi
+                  : 'senang'
+              }
+            >
+              {p.isi}
+            </GelembungChat>
+          ))}
+          {sibuk && (
+            <GelembungChat peran="cilin" ekspresi="berpikir">
+              {TEKS.memuat}
+            </GelembungChat>
+          )}
+          {ai.status === 'galat' && ai.error && (
+            <GelembungChat peran="cilin" ekspresi="ragu">
+              <span className="tumpuk">
+                <span>{ai.error.message}</span>
+                <span className="baris">
+                  {ai.error.bisaDiulang && ai.error.kode !== 'luring' && terakhir && (
+                    <Tombol varian="garis" ukuran="sm" onClick={() => urai(terakhir)}>
+                      Coba lagi
+                    </Tombol>
+                  )}
+                  <Link className="tombol tombol-teks tombol-sm" to="/app/catetin/manual">
+                    Catat manual
+                  </Link>
+                </span>
               </span>
-            </span>
-          </GelembungChat>
+            </GelembungChat>
+          )}
+          <div ref={ujung} />
+        </div>
+
+        {!daring && (
+          <p className="teks-kecil teks-muted">
+            {TEKS.perluInternet} <Link to="/app/catetin/manual">Catat manual</Link>
+          </p>
         )}
-        <div ref={ujung} />
+
+        <BilahInputChat
+          label="Ketik transaksi"
+          placeholder="ketik transaksi..."
+          contoh={CONTOH_CATAT}
+          jawabanCepat={klarifikasi ? jawabanCepat(klarifikasi.pertanyaan) : undefined}
+          maks={MAKS_TEKS}
+          sibuk={sibuk}
+          nonaktif={!daring}
+          suara
+          onKirim={kirim}
+        />
+
+        <SheetKonfirmasi
+          buka={draf !== null}
+          drafAwal={draf ?? []}
+          onSimpan={simpan}
+          onBatal={batalKonfirmasi}
+          demo={ai.demo}
+        />
       </div>
-
-      {!daring && (
-        <p className="teks-kecil teks-muted">
-          {TEKS.perluInternet} <Link to="/app/catetin/manual">Catat manual</Link>
-        </p>
-      )}
-
-      <BilahInputChat
-        label="Ketik transaksi"
-        placeholder="ketik transaksi..."
-        contoh={CONTOH_CATAT}
-        jawabanCepat={klarifikasi ? jawabanCepat(klarifikasi.pertanyaan) : undefined}
-        maks={MAKS_TEKS}
-        sibuk={sibuk}
-        nonaktif={!daring}
-        suara
-        onKirim={kirim}
-      />
-
-      <SheetKonfirmasi
-        buka={draf !== null}
-        drafAwal={draf ?? []}
-        onSimpan={simpan}
-        onBatal={batalKonfirmasi}
-        demo={ai.demo}
-      />
+      <aside className="hanya-lebar tumpuk" aria-label="Ringkasan hari ini">
+        <RingkasanHariIni />
+      </aside>
     </div>
+  );
+}
+
+const LANGKAH_CATAT = [
+  { judul: 'Ceritakan', isi: 'Ketik atau ucapkan, misal: tadi jual 20 es teh 5 ribuan.' },
+  {
+    judul: 'Cek draf',
+    isi: 'Cilin susun jadi transaksi. Angkanya dihitung kode, Kakak tinggal cek.',
+  },
+  { judul: 'Simpan', isi: 'Tersimpan di HP ini dan langsung masuk laporan untung-rugi.' },
+] as const;
+
+/** Panduan tiga langkah saat percakapan masih kosong. */
+function PanduanCatat() {
+  return (
+    <ol className="panduan-catat" aria-label="Cara mencatat">
+      {LANGKAH_CATAT.map((l, i) => (
+        <li key={l.judul}>
+          <span className="panduan-nomor" aria-hidden="true">
+            {i + 1}
+          </span>
+          <span className="tumpuk-rapat">
+            <strong>{l.judul}</strong>
+            <span className="teks-kecil teks-muted">{l.isi}</span>
+          </span>
+        </li>
+      ))}
+    </ol>
   );
 }

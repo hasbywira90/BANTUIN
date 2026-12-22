@@ -14,6 +14,8 @@ import { namaBulan, rupiah, tanggalPanjang, tanggalPendek } from '../../lib/form
 import { tandaiJejak } from '../../lib/jejak.js';
 import { TEKS } from '../../lib/teks.js';
 import { hariIni } from '../../lib/waktu.js';
+import { Link } from 'react-router';
+import { KeadaanKosong } from '../../components/umum/KeadaanKosong.js';
 
 const PILIHAN: Array<{ periode: Periode; label: string }> = [
   { periode: 'harian', label: 'Hari' },
@@ -66,49 +68,61 @@ export function IsiLaporan({ laporan }: { laporan: DataLaporan }) {
   return (
     <>
       <p className="teks-muted">{judulRentang(laporan)}</p>
-      <Kartu className="kartu-untung">
-        <p className="label">{rugi ? 'Rugi bersih' : 'Untung bersih'}</p>
-        <p
-          className={['angka-besar', rugi && 'angka-rugi'].filter(Boolean).join(' ')}
-          data-testid="untung-bersih"
-        >
-          {rupiah(Math.abs(laporan.labaBersih))}
-        </p>
-        <p className="teks-kecil teks-muted">{TEKS.pribadiTidakDihitung}</p>
-      </Kartu>
-      <div className="dua-kolom">
-        <Kartu>
-          <p className="label">Masuk</p>
-          <p className="uang" data-testid="total-masuk">
-            {rupiah(laporan.pemasukan)}
+      <div className="ringkas-laporan">
+        <Kartu className="kartu-untung">
+          <p className="label">{rugi ? 'Rugi bersih' : 'Untung bersih'}</p>
+          <p
+            className={['angka-besar', rugi && 'angka-rugi'].filter(Boolean).join(' ')}
+            data-testid="untung-bersih"
+          >
+            {rupiah(Math.abs(laporan.labaBersih))}
           </p>
+          <p className="teks-kecil teks-muted">{TEKS.pribadiTidakDihitung}</p>
         </Kartu>
-        <Kartu>
-          <p className="label">Keluar</p>
-          <p className="uang" data-testid="total-keluar">
-            {rupiah(laporan.pengeluaran)}
-          </p>
-        </Kartu>
+        <div className="dua-kolom">
+          <Kartu>
+            <p className="label">Masuk</p>
+            <p className="uang" data-testid="total-masuk">
+              {rupiah(laporan.pemasukan)}
+            </p>
+          </Kartu>
+          <Kartu>
+            <p className="label">Keluar</p>
+            <p className="uang" data-testid="total-keluar">
+              {rupiah(laporan.pengeluaran)}
+            </p>
+          </Kartu>
+        </div>
       </div>
       {laporan.jumlahTransaksi === 0 ? (
-        <p>Belum ada catatan di periode ini.</p>
+        <KeadaanKosong
+          judul="Belum ada catatan di periode ini"
+          teks="Ceritakan satu penjualan atau belanja, nanti grafik dan untung-ruginya muncul di sini."
+          aksi={
+            <Link className="tombol tombol-utama" to="/app/catetin">
+              Catat sekarang
+            </Link>
+          }
+        />
       ) : (
         <>
-          <Kartu>
-            <GrafikBatang data={laporan.perHari} />
-          </Kartu>
-          {laporan.pengeluaranTerbesar.length > 0 && (
+          <div className="kisi-dua">
             <Kartu>
-              <h3>Pengeluaran terbesar</h3>
-              <ol className="terbesar">
-                {laporan.pengeluaranTerbesar.map((p) => (
-                  <li key={p.item}>
-                    <span>{p.item}</span> <span className="uang">{rupiah(p.total)}</span>
-                  </li>
-                ))}
-              </ol>
+              <GrafikBatang data={laporan.perHari} />
             </Kartu>
-          )}
+            {laporan.pengeluaranTerbesar.length > 0 && (
+              <Kartu>
+                <h3>Pengeluaran terbesar</h3>
+                <ol className="terbesar">
+                  {laporan.pengeluaranTerbesar.map((p) => (
+                    <li key={p.item}>
+                      <span>{p.item}</span> <span className="uang">{rupiah(p.total)}</span>
+                    </li>
+                  ))}
+                </ol>
+              </Kartu>
+            )}
+          </div>
           <PenjelasanCilin laporan={laporan} />
         </>
       )}
