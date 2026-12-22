@@ -36,7 +36,7 @@ export default function Panorama({ onPilihModul }: { onPilihModul: (m: ModulId) 
     <div
       className="panorama-gulir"
       ref={wadah}
-      data-lenis-prevent
+      data-lenis-prevent-horizontal
       role="group"
       aria-label="Jalan Cilin: empat usaha dan contoh obrolannya"
     >

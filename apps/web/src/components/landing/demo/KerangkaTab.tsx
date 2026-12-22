@@ -18,7 +18,6 @@ export function KerangkaTab({
           role="log"
           aria-live="polite"
           aria-label="Obrolan dengan Cilin"
-          data-lenis-prevent
         >
           {chat}
         </div>
@@ -26,7 +25,7 @@ export function KerangkaTab({
           {chip}
         </div>
       </div>
-      <aside className="demo-hasil" aria-label="Hasil" data-lenis-prevent>
+      <aside className="demo-hasil" aria-label="Hasil">
         {hasil}
       </aside>
     </div>

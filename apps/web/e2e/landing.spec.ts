@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 const teksAngka = (s: string | null) => (s ?? '').replace(/\s/g, ' ');
 
@@ -73,6 +73,56 @@ test.describe('desktop', () => {
     await expect(page.locator('html')).toHaveClass(/lenis/);
     await page.getByRole('banner').getByRole('link', { name: 'Tanya jawab' }).click();
     await expect(page.getByRole('heading', { name: /Yang sering ditanyakan/ })).toBeFocused();
+  });
+
+  // Roda mouse sungguhan (page.mouse.wheel), bukan scrollTo: memeriksa jalur Lenis yang dipakai orang.
+  const gulirDiAtas = async (page: Page, pemilih: string, dy: number) => {
+    const kotak = (await page.locator(pemilih).first().boundingBox())!;
+    await page.mouse.move(kotak.x + kotak.width / 2, kotak.y + kotak.height / 2);
+    const awal = await page.evaluate(() => window.scrollY);
+    await page.mouse.wheel(0, dy);
+    await page.waitForTimeout(1200);
+    return { awal, akhir: await page.evaluate(() => window.scrollY) };
+  };
+
+  test('roda mouse di atas ilustrasi Jalan Cilin tetap menggulir halaman', async ({ page }) => {
+    await page.goto('/');
+    // Panorama dimuat malas: gulir dengan roda sampai ia terpasang.
+    const panorama = page.locator('.panorama-gulir');
+    await page.mouse.move(640, 400);
+    await expect
+      .poll(
+        async () => {
+          await page.mouse.wheel(0, 1500);
+          await page.waitForTimeout(200);
+          return panorama.count();
+        },
+        { timeout: 30_000 },
+      )
+      .toBeGreaterThan(0);
+    await panorama.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    await page.waitForTimeout(800);
+    const { awal, akhir } = await gulirDiAtas(page, '.panorama-gulir', -400);
+    expect(akhir).toBeLessThan(awal);
+  });
+
+  test('roda mouse di atas panel demo menggulir halaman bila panel tidak bisa/sudah mentok', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await page.locator('.demo-hasil').first().scrollIntoViewIfNeeded();
+    await page.waitForTimeout(800);
+    const hasil = await gulirDiAtas(page, '.demo-hasil', 300);
+    expect(hasil.akhir).toBeGreaterThan(hasil.awal);
+
+    // Isi chat demo sampai panel meluap, lalu taruh di ujung bawah.
+    await page.locator('.demo-chip button').first().click();
+    const pesan = page.locator('.demo-pesan').first();
+    await expect.poll(() => pesan.evaluate((e) => e.scrollHeight > e.clientHeight)).toBe(true);
+    await pesan.evaluate((e) => (e.scrollTop = e.scrollHeight));
+    await page.waitForTimeout(300);
+    const chat = await gulirDiAtas(page, '.demo-pesan', 300);
+    expect(chat.akhir).toBeGreaterThan(chat.awal);
   });
 });
 

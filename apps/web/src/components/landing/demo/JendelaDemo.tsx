@@ -58,7 +58,7 @@ export default function JendelaDemo({ tab, onTab }: { tab: ModulId; onTab: (m: M
           role="tablist"
           aria-label="Modul BANTUIN"
           ref={daftar}
-          data-lenis-prevent-wheel
+          data-lenis-prevent-horizontal
         >
           {TAB.map((t, i) => (
             <button

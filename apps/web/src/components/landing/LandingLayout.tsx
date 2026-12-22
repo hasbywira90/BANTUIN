@@ -25,6 +25,9 @@ export function LandingLayout({ children }: { children: ReactNode }) {
         smoothWheel: true,
         syncTouch: false,
         anchors: { offset: OFFSET_KEPALA },
+        // Panel demo yang bisa digulir bergulir sendiri; bila isinya pendek atau sudah mentok,
+        // roda mouse menggulir halaman (bukan macet seperti dengan data-lenis-prevent).
+        allowNestedScroll: true,
       }}
     >
       {children}
