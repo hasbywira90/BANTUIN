@@ -5,6 +5,7 @@ import { ClockCounterClockwiseIcon as ClockCounterClockwise } from '@phosphor-ic
 import { PencilSimpleIcon as PencilSimple } from '@phosphor-icons/react/dist/csr/PencilSimple';
 import { StorefrontIcon as Storefront } from '@phosphor-icons/react/dist/csr/Storefront';
 import { NavLink, Outlet } from 'react-router';
+import { KepalaModul } from '../../components/umum/KepalaModul.js';
 
 const TAB = [
   { ke: '/app/catetin', label: 'Catat', Ikon: ChatCircleDots, akhir: true },
@@ -19,7 +20,14 @@ const TAB = [
 export function Catetin() {
   return (
     <>
-      <h1 className="sr-only">Catetin</h1>
+      <KepalaModul
+        modul="catetin"
+        eyebrow="02 · Catetin"
+        judul="Catat jualan,"
+        tekan="tahu untungnya."
+        lede="Ceritakan saja penjualan dan belanjamu. Angkanya dihitung kode, bukan ditebak AI."
+        ringkas
+      />
       <nav aria-label="Menu Catetin">
         <div className="tab-modul">
           {TAB.map(({ ke, label, Ikon, ...rest }) => (

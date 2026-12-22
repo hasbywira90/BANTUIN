@@ -1,5 +1,5 @@
 import { lazy, Suspense, useRef, useState } from 'react';
-import { Eyebrow } from '../../components/landing/Eyebrow.js';
+import { Eyebrow } from '../../components/umum/Eyebrow.js';
 import { CtaAkhir } from '../../components/landing/CtaAkhir.js';
 import { FooterLanding } from '../../components/landing/FooterLanding.js';
 import { Hero } from '../../components/landing/Hero.js';
@@ -12,7 +12,7 @@ import { Malas, useSetelahMuat } from '../../components/landing/Malas.js';
 import { Masalah } from '../../components/landing/Masalah.js';
 import { NgobrolJadiHasil } from '../../components/landing/NgobrolJadiHasil.js';
 import { TanyaJawab } from '../../components/landing/TanyaJawab.js';
-import { UbinModul } from '../../components/landing/UbinModul.js';
+import { UbinModul } from '../../components/umum/UbinModul.js';
 import { MODUL } from '../../components/landing/data.js';
 import { useGulirKe } from '../../hooks/useGulirLanding.js';
 import { useGerakDikurangi } from '../../hooks/useMediaQuery.js';

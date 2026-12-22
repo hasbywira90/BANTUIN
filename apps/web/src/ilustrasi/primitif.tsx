@@ -2,6 +2,7 @@
  * Primitif Jalan Cilin (design-brief 4.5): bangunan dan benda tampak depan, digambar sendiri.
  * Semua memakai garis `--art-line` lewat kelas `il-*` (landing.css). Garis tanah di y = TANAH.
  */
+import './ilustrasi.css';
 import type { ReactNode } from 'react';
 
 export const TANAH = 330;

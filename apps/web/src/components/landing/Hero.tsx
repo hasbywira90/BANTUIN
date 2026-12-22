@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { useGulirKe } from '../../hooks/useGulirLanding.js';
-import { Eyebrow } from './Eyebrow.js';
+import { Eyebrow } from '../umum/Eyebrow.js';
 
 /** Hero (design-brief 5.1). Judul adalah elemen LCP; latar ilustrasi dimuat setelahnya di wadah bertinggi tetap. */
 export function Hero({ latar }: { latar?: React.ReactNode }) {

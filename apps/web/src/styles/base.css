@@ -200,3 +200,7 @@ ul.tumpuk-rapat {
   padding: 0;
   list-style: none;
 }
+
+figure {
+  margin: 0;
+}

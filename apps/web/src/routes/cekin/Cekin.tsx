@@ -38,6 +38,7 @@ import { useAksiTerdeteksi } from '../../hooks/useKemajuan.js';
 import { adaDataSensitif, PESAN_SENSITIF } from '../../lib/sensitif.js';
 import { TEKS } from '../../lib/teks.js';
 import { buatId, waktuIso } from '../../lib/waktu.js';
+import { KepalaModul } from '../../components/umum/KepalaModul.js';
 
 const MAKS_CERITA = 500;
 export const CONTOH_CERITA = DEMO_CEKIN_INTERPRET.masukan.teks;
@@ -160,12 +161,18 @@ function LangkahCerita({
 
   return (
     <>
-      <div className="kepala-halaman">
-        <h1>Cek kondisi usaha</h1>
-        <Link className="tombol tombol-teks tombol-sm" to="/app">
-          Lewati dulu
-        </Link>
-      </div>
+      <KepalaModul
+        modul="cekin"
+        eyebrow="01 · Cekin"
+        judul="Cek kondisi usaha,"
+        tekan="kurang dari 3 menit."
+        lede="Tujuh pertanyaan singkat, lalu Cilin susun rencana 30 hari buat Kakak."
+        aksi={
+          <Link className="tombol tombol-teks tombol-sm" to="/app">
+            Lewati dulu
+          </Link>
+        }
+      />
       <GelembungChat peran="cilin" ekspresi={ekspresiDariStatus(ai.status)}>
         Aku tanya 7 hal singkat ya, Kak. Kurang dari 3 menit. Kalau mau, ceritakan dulu usaha Kakak,
         nanti aku isi jawabannya.
@@ -401,12 +408,18 @@ function HasilCekinLayar({
 
   return (
     <>
-      <div className="kepala-halaman">
-        <h1>Kondisi usaha Kakak</h1>
-        <Tombol varian="teks" ukuran="sm" onClick={onUlang}>
-          Ulangi cek
-        </Tombol>
-      </div>
+      <KepalaModul
+        modul="cekin"
+        eyebrow="01 · Cekin · hasil"
+        judul="Kondisi usaha"
+        tekan="Kakak"
+        lede="Status dihitung dari jawaban Kakak dengan aturan tetap, bukan ditebak AI."
+        aksi={
+          <Tombol varian="teks" ukuran="sm" onClick={onUlang}>
+            Ulangi cek
+          </Tombol>
+        }
+      />
       <KartuKondisi status={hasil.status} alasan={hasil.alasan} />
       {ai.status === 'memuat' && (
         <GelembungChat peran="cilin" ekspresi="berpikir">

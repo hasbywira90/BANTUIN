@@ -1,6 +1,6 @@
 import { CheckIcon as Check } from '@phosphor-icons/react/dist/csr/Check';
 import { Cilin } from '../cilin/Cilin.js';
-import { Eyebrow } from './Eyebrow.js';
+import { Eyebrow } from '../umum/Eyebrow.js';
 import { JudulBagian } from './JudulBagian.js';
 import { JANJI, PENAFIAN } from './data.js';
 

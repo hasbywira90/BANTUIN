@@ -1,0 +1,168 @@
+/* Beranda dasbor (DESIGN 8.2): kartu sapaan bergaya hero landing, lalu dua kolom di layar lebar. */
+.beranda {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+}
+
+/* ---------- Kartu sapaan ---------- */
+.beranda-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  padding: var(--s-6) var(--s-5) calc(var(--strip-jalan) + var(--s-4));
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  background: linear-gradient(to bottom, var(--surface), var(--cream));
+  box-shadow: var(--shadow-2);
+}
+.beranda-hero-atas {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+.beranda-hero-latar {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: var(--strip-jalan);
+  pointer-events: none;
+  /* Memudar ke atas supaya kartu statistik tetap terbaca. */
+  mask-image: linear-gradient(to bottom, transparent, var(--ink) 45%);
+}
+.beranda-hero-aksi {
+  align-self: flex-start;
+}
+
+.statistik-minggu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-3);
+  margin: 0;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+
+  & dt {
+    display: flex;
+    align-items: center;
+    gap: var(--s-1);
+    font-size: var(--fs-kecil);
+    line-height: var(--lh-kecil);
+    color: var(--ink-muted);
+  }
+  & dd {
+    margin: 0;
+    font-weight: 700;
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+  }
+}
+.stat-utama {
+  grid-column: 1 / -1;
+  border-top: var(--garis-modul) solid var(--m-catetin);
+
+  & dd {
+    font-weight: 800;
+    font-size: var(--fs-angka);
+    line-height: var(--lh-h1);
+    color: var(--green-700);
+    letter-spacing: -0.02em;
+  }
+}
+
+.stat-masuk {
+  color: var(--m-catetin);
+}
+.stat-keluar {
+  color: var(--orange-700);
+}
+/* Masuk dan Keluar rata bawah sejajar dengan angka untung. */
+.stat:not(.stat-utama) {
+  justify-content: flex-end;
+}
+
+/* Ubin modul di layar sempit: cukup ikon, nomor, dan nama. */
+@container (max-width: 479px) {
+  .beranda .ubin-isi {
+    display: none;
+  }
+}
+
+/* ---------- Kisi dua kolom ---------- */
+.beranda-kisi {
+  display: grid;
+  gap: var(--s-6);
+}
+.beranda-kolom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+  min-width: 0;
+}
+
+@container (min-width: 560px) {
+  .statistik-minggu {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+  .stat-utama {
+    grid-column: auto;
+  }
+  .beranda-hero {
+    padding-inline: var(--s-8);
+  }
+}
+@container (min-width: 760px) {
+  .beranda-kisi {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+  .beranda-hero {
+    --strip-jalan: var(--strip-jalan-lebar);
+  }
+}
+
+/* ---------- Saran Cilin ---------- */
+.kartu-saran {
+  border-color: var(--green-50);
+  background: linear-gradient(160deg, var(--surface) 40%, var(--green-50));
+
+  & .label-mono {
+    text-transform: uppercase;
+    color: var(--green-700);
+  }
+}
+.saran-isi {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s-2);
+}
+.saran-gelembung {
+  flex: 1;
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg) var(--r-lg) var(--r-lg) var(--r-sm);
+  background: var(--surface);
+  font-weight: 600;
+}
+
+.pil-minggu {
+  padding: var(--s-1) var(--s-3);
+  border-radius: var(--r-pill);
+  background: var(--sand);
+  font-size: var(--fs-kecil);
+  line-height: var(--lh-kecil);
+  font-weight: 600;
+  color: var(--ink-muted);
+}

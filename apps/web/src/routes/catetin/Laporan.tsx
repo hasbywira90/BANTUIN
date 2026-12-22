@@ -66,7 +66,7 @@ export function IsiLaporan({ laporan }: { laporan: DataLaporan }) {
   return (
     <>
       <p className="teks-muted">{judulRentang(laporan)}</p>
-      <Kartu>
+      <Kartu className="kartu-untung">
         <p className="label">{rugi ? 'Rugi bersih' : 'Untung bersih'}</p>
         <p
           className={['angka-besar', rugi && 'angka-rugi'].filter(Boolean).join(' ')}

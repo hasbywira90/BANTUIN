@@ -31,6 +31,12 @@
   }
 }
 
+.konten-lebar {
+  @media (min-width: 1024px) {
+    max-width: var(--konten-maks-lebar);
+  }
+}
+
 .lewati {
   position: absolute;
   left: var(--s-2);

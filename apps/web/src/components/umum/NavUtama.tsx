@@ -5,7 +5,7 @@ import { HouseIcon as House } from '@phosphor-icons/react/dist/csr/House';
 import { MegaphoneIcon as Megaphone } from '@phosphor-icons/react/dist/csr/Megaphone';
 import { NotePencilIcon as NotePencil } from '@phosphor-icons/react/dist/csr/NotePencil';
 import type { Icon } from '@phosphor-icons/react';
-import { NavLink } from 'react-router';
+import { Link, NavLink } from 'react-router';
 
 interface ItemNav {
   ke: string;
@@ -31,13 +31,18 @@ const ITEM: ItemNav[] = [
 export function NavUtama() {
   return (
     <nav className="nav-utama" aria-label="Navigasi utama">
+      <Link className="merek-rel" to="/">
+        BANTUIN
+      </Link>
       <ul>
         {ITEM.map(({ ke, label, Ikon, akhir, hanyaRel }) => (
           <li key={ke} className={hanyaRel ? 'hanya-rel' : undefined}>
             <NavLink to={ke} end={akhir} className="nav-item">
               {({ isActive }) => (
                 <>
-                  <Ikon size={24} weight={isActive ? 'fill' : 'regular'} aria-hidden="true" />
+                  <span className="nav-ikon">
+                    <Ikon size={24} weight={isActive ? 'fill' : 'regular'} aria-hidden="true" />
+                  </span>
                   <span>{label}</span>
                 </>
               )}

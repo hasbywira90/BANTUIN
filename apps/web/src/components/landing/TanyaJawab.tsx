@@ -1,5 +1,5 @@
 import { PlusIcon as Plus } from '@phosphor-icons/react/dist/csr/Plus';
-import { Eyebrow } from './Eyebrow.js';
+import { Eyebrow } from '../umum/Eyebrow.js';
 import { JudulBagian } from './JudulBagian.js';
 import { TANYA_JAWAB } from './data.js';
 

@@ -35,6 +35,7 @@ import { useDaring } from '../../hooks/useDaring.js';
 import { adaDataSensitif, PESAN_SENSITIF } from '../../lib/sensitif.js';
 import { TEKS } from '../../lib/teks.js';
 import { buatId, waktuIso } from '../../lib/waktu.js';
+import { KepalaModul } from '../../components/umum/KepalaModul.js';
 
 export const MAKS_KLAIM = 5;
 const MAKS_PANJANG_KLAIM = 60;
@@ -197,7 +198,13 @@ export function Ramein() {
 
   return (
     <div className="tumpuk">
-      <h1>Ramein</h1>
+      <KepalaModul
+        modul="ramein"
+        eyebrow="03 · Ramein"
+        judul="Bikin promosi,"
+        tekan="tanpa pusing."
+        lede="Isi produknya, Cilin bikinkan deskripsi, caption, dan kalender konten yang bisa Kakak edit."
+      />
       <FormProduk
         isian={isian}
         hppPerUnit={hppPerUnit}

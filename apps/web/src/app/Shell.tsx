@@ -19,6 +19,7 @@ export function Shell() {
   const { pathname } = useLocation();
   const [ciut, setCiut] = useState(() => localStorage.getItem(KUNCI_PANEL_CIUT) === '1');
   const tampilPanel = desktop && !pathname.startsWith('/app/cilin');
+  const beranda = pathname === '/app' || pathname === '/app/';
 
   const ubahCiut = (nilai: boolean) => {
     localStorage.setItem(KUNCI_PANEL_CIUT, nilai ? '1' : '0');
@@ -33,7 +34,7 @@ export function Shell() {
       <NavUtama />
       <div className="shell-utama">
         <BannerLuring />
-        <main id="konten" className="konten" tabIndex={-1}>
+        <main id="konten" className={beranda ? 'konten konten-lebar' : 'konten'} tabIndex={-1}>
           <Outlet />
         </main>
       </div>

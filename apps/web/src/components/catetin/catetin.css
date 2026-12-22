@@ -156,6 +156,16 @@
   color: var(--danger-fg);
 }
 
+.kartu-untung {
+  border-top: var(--garis-modul) solid var(--m-catetin);
+  background: linear-gradient(160deg, var(--surface) 50%, var(--green-50));
+}
+.dua-kolom .uang {
+  font-weight: 700;
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+}
+
 .dua-kolom {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -165,6 +175,7 @@
 .grafik {
   width: 100%;
   height: auto;
+  max-height: var(--grafik-maks);
 
   & .batang-masuk {
     fill: var(--m-catetin);

@@ -1,10 +1,12 @@
+import { ArrowRightIcon as ArrowRight } from '@phosphor-icons/react/dist/csr/ArrowRight';
 import { CaretRightIcon as CaretRight } from '@phosphor-icons/react/dist/csr/CaretRight';
+import { HourglassMediumIcon as HourglassMedium } from '@phosphor-icons/react/dist/csr/HourglassMedium';
 import { NotepadIcon as Notepad } from '@phosphor-icons/react/dist/csr/Notepad';
 import { persenKesiapan, type ItemChecklist } from '@bantuin/shared';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Link } from 'react-router';
 import { idItemChecklist, LABEL_TUJUAN, panduanPerTujuan } from '../../components/siapin/kb.js';
-import { Kartu } from '../../components/umum/Kartu.js';
+import { KepalaModul } from '../../components/umum/KepalaModul.js';
 import { db } from '../../db/db.js';
 
 type StatusItem = ItemChecklist['status'];
@@ -21,12 +23,25 @@ export function DaftarTujuan() {
 
   return (
     <>
-      <h1>Siapin</h1>
+      <KepalaModul
+        modul="siapin"
+        eyebrow="04 · Siapin"
+        judul="Siapkan berkas,"
+        tekan="satu per satu."
+        lede="Lihat dokumen yang masih kurang untuk tiap tujuan, lalu rangkum usahamu jadi satu halaman."
+      />
       <h2 className="label">Mau siapin berkas untuk apa?</h2>
       {panduan.length === 0 ? (
-        <Kartu>
-          <p>Panduan berkas sedang disiapkan tim dari situs resmi. Cek lagi nanti ya, Kak.</p>
-        </Kartu>
+        <div className="kosong-siapin">
+          <span className="ikon-bulat" aria-hidden="true">
+            <HourglassMedium size={24} weight="duotone" />
+          </span>
+          <p>
+            <strong>Panduan berkas sedang disiapkan.</strong>
+            <br />
+            Tim mengisinya dari situs resmi. Cek lagi nanti ya, Kak.
+          </p>
+        </div>
       ) : (
         <ul className="tumpuk">
           {panduan.map((p) => {
@@ -50,9 +65,17 @@ export function DaftarTujuan() {
           })}
         </ul>
       )}
-      <Link className="tombol tombol-garis tombol-penuh" to="/app/siapin/ringkasan">
-        <Notepad size={20} aria-hidden="true" />
-        Ringkasan Usaha
+      <Link className="kartu kartu-ringkasan warna-siapin" to="/app/siapin/ringkasan">
+        <span className="ikon-bulat" aria-hidden="true">
+          <Notepad size={24} weight="duotone" />
+        </span>
+        <span className="tumpuk-rapat">
+          <strong>Ringkasan Usaha</strong>
+          <span className="teks-kecil teks-muted">
+            Profil, angka penjualan, dan kesiapan berkas dalam satu halaman siap dicetak.
+          </span>
+        </span>
+        <ArrowRight size={20} weight="bold" aria-hidden="true" />
       </Link>
     </>
   );

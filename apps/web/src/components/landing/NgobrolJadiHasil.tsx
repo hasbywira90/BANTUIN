@@ -2,7 +2,7 @@ import { useId, useState } from 'react';
 import { Cilin } from '../cilin/Cilin.js';
 import { GelembungChat } from '../cilin/GelembungChat.js';
 import { LencanaStatus } from '../umum/LencanaStatus.js';
-import { Eyebrow } from './Eyebrow.js';
+import { Eyebrow } from '../umum/Eyebrow.js';
 import { JudulBagian } from './JudulBagian.js';
 import { AREA_CONTOH } from './data.js';
 import { PASANGAN_NGOBROL } from './ngobrol.js';

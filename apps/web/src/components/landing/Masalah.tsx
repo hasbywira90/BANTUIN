@@ -1,7 +1,7 @@
 import { FolderSimpleIcon as FolderSimple } from '@phosphor-icons/react/dist/csr/FolderSimple';
 import { QuestionIcon as Question } from '@phosphor-icons/react/dist/csr/Question';
 import { ReceiptIcon as Receipt } from '@phosphor-icons/react/dist/csr/Receipt';
-import { Eyebrow } from './Eyebrow.js';
+import { Eyebrow } from '../umum/Eyebrow.js';
 import { JudulBagian } from './JudulBagian.js';
 import { KertasMelayang } from './KertasMelayang.js';
 import { MockupHP } from './MockupHP.js';

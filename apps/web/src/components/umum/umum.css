@@ -435,17 +435,24 @@
     font-weight: 600;
     text-decoration: none;
 
+    & .nav-ikon {
+      display: grid;
+      place-items: center;
+      width: var(--s-16);
+      height: var(--s-8);
+      border-radius: var(--r-pill);
+      transition: background-color var(--t-fast);
+    }
+
+    &:hover .nav-ikon {
+      background: var(--sand);
+    }
+
     &[aria-current='page'] {
       color: var(--green-700);
 
-      &::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        inset-inline: 25%;
-        height: var(--garis-modul);
-        border-radius: 0 0 var(--r-sm) var(--r-sm);
-        background: var(--green-700);
+      & .nav-ikon {
+        background: var(--green-50);
       }
     }
   }
@@ -466,11 +473,22 @@
       display: block;
     }
 
-    & .nav-item[aria-current='page']::before {
-      inset: 25% auto 25% 0;
-      width: var(--garis-modul);
-      height: auto;
-      border-radius: 0 var(--r-sm) var(--r-sm) 0;
+    & .nav-item {
+      gap: var(--s-1);
+      min-height: var(--s-16);
+    }
+
+    & .merek-rel {
+      display: block;
+      width: fit-content;
+      margin: 0 auto var(--s-6);
+      padding-bottom: 2px;
+      border-bottom: var(--garis-modul) solid var(--orange-500);
+      font-weight: 800;
+      font-size: var(--fs-kecil);
+      letter-spacing: 0.02em;
+      color: var(--green-700);
+      text-decoration: none;
     }
   }
 }
@@ -524,4 +542,264 @@
     height: var(--s-5);
     accent-color: var(--green-700);
   }
+}
+
+/* ---------- Bahasa visual bersama landing dan aplikasi (design-brief 7) ---------- */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  align-self: flex-start;
+  padding: var(--s-1) var(--s-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green-700);
+}
+.eyebrow-titik {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--orange-500);
+}
+.label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+}
+/* Warna modul sebagai variabel, dipakai ubin, kepala modul, dan titik eyebrow. */
+.warna-cekin {
+  --warna-modul: var(--m-cekin);
+}
+.warna-catetin {
+  --warna-modul: var(--m-catetin);
+}
+.warna-ramein {
+  --warna-modul: var(--m-ramein);
+}
+.warna-siapin {
+  --warna-modul: var(--m-siapin);
+}
+
+/* ---------- Ubin modul ---------- */
+.kisi-modul {
+  display: grid;
+  gap: var(--s-4);
+  grid-template-columns: repeat(2, 1fr);
+}
+@media (min-width: 900px) {
+  .kisi-modul {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.ubin-modul {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-5) var(--s-4) var(--s-4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: var(--garis-modul) solid var(--warna-modul);
+  border-radius: var(--r-lg);
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: var(--shadow-1);
+  transition: transform var(--dur-1) var(--ease-keluar);
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+.ubin-nomor {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
+.ubin-nama {
+  font-weight: 800;
+  font-size: 1.25rem;
+}
+.ubin-isi {
+  font-size: var(--fs-kecil);
+  line-height: var(--lh-kecil);
+  color: var(--ink-muted);
+  padding-right: var(--s-8);
+}
+.ubin-panah {
+  position: absolute;
+  right: var(--s-3);
+  bottom: var(--s-3);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--green-50);
+  color: var(--green-700);
+}
+
+/* ---------- Kepala modul (design-brief 7.1 di aplikasi) ---------- */
+.kepala-modul {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-4);
+  margin-bottom: var(--s-6);
+  padding: var(--s-6) var(--s-5) var(--s-5);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  background: linear-gradient(
+    160deg,
+    var(--surface) 45%,
+    color-mix(in srgb, var(--warna-modul, var(--green-700)) 10%, var(--surface))
+  );
+  box-shadow: var(--shadow-1);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--garis-modul);
+    background: var(--warna-modul, var(--green-700));
+  }
+}
+.kepala-modul-teks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  min-width: 0;
+}
+.kepala-modul-judul {
+  font-size: var(--fs-judul-app);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+
+  & em {
+    font-style: normal;
+    color: var(--green-700);
+  }
+}
+.kepala-modul-lede {
+  max-width: 52ch;
+  color: var(--ink-muted);
+}
+.kepala-modul-aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: var(--s-1);
+}
+.kepala-modul-ikon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--kepala-ikon);
+  height: var(--kepala-ikon);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--green-700);
+
+  @media (max-width: 599px) {
+    width: var(--kepala-ikon-ringkas);
+    height: var(--kepala-ikon-ringkas);
+  }
+}
+.kepala-modul-ringkas {
+  margin-bottom: var(--s-4);
+  padding: var(--s-5) var(--s-4) var(--s-4);
+
+  & .kepala-modul-ikon {
+    width: var(--kepala-ikon-ringkas);
+    height: var(--kepala-ikon-ringkas);
+  }
+  @media (max-width: 599px) {
+    & .kepala-modul-lede {
+      display: none;
+    }
+  }
+}
+.eyebrow-titik {
+  background: var(--warna-modul, var(--orange-500));
+}
+
+/* Judul seksi dua warna di dalam halaman aplikasi. */
+.kepala-seksi {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.judul-seksi {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+
+  & em {
+    font-style: normal;
+    color: var(--green-700);
+  }
+}
+
+/* Kartu aksi: ikon bulat berwarna modul + judul + tombol. */
+.kartu-aksi {
+  border-top: var(--garis-modul) solid var(--warna-modul, var(--green-700));
+}
+.kartu-aksi-kepala {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+.ikon-bulat {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--sentuh);
+  height: var(--sentuh);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--warna-modul, var(--green-700)) 14%, var(--surface));
+  color: var(--green-700);
+}
+
+.tautan-panah {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--s-1);
+  min-height: var(--sentuh);
+  font-weight: 700;
+  color: var(--green-700);
+  text-decoration: none;
+
+  & svg {
+    transition: translate var(--t-fast);
+  }
+  &:hover svg {
+    translate: var(--s-1) 0;
+  }
+}
+
+/* Tombol ikon di atas kartu: lingkaran putih bergaris. */
+.tombol-ikon-kartu {
+  flex: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--btn-garis-bayang);
+}
+
+/* Merek di rel kiri desktop (muncul lewat .nav-utama di ≥ 1024 px). */
+.merek-rel {
+  display: none;
 }

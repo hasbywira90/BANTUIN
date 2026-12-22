@@ -6,6 +6,8 @@ const TINGGI = 120;
 const LEBAR_KELOMPOK = 28;
 const LEBAR_BATANG = 10;
 const RUANG_LABEL = 16;
+/** Lebar minimum sumbu dalam jumlah kelompok: laporan harian tetap berproporsi seperti mingguan. */
+const KELOMPOK_MIN = 7;
 
 /**
  * Grafik batang masuk/keluar per hari, SVG buatan sendiri (ADR-009),
@@ -21,7 +23,8 @@ export function GrafikBatang({
 }) {
   const id = useId();
   const maks = Math.max(1, ...data.flatMap((d) => [d.pemasukan, d.pengeluaran]));
-  const lebar = data.length * LEBAR_KELOMPOK;
+  const lebar = Math.max(data.length, KELOMPOK_MIN) * LEBAR_KELOMPOK;
+  const geser = (lebar - data.length * LEBAR_KELOMPOK) / 2;
   const tinggiBatang = (n: number) => (n / maks) * (TINGGI - RUANG_LABEL);
   const labelHari = data.length <= 7 ? namaHariPendek : (t: string) => t.slice(8);
   const tampilLabel = (i: number) => data.length <= 7 || i % 5 === 0 || i === data.length - 1;
@@ -53,7 +56,7 @@ export function GrafikBatang({
           y2={TINGGI - RUANG_LABEL}
         />
         {data.map((d, i) => {
-          const x = i * LEBAR_KELOMPOK + (LEBAR_KELOMPOK - 2 * LEBAR_BATANG) / 2;
+          const x = geser + i * LEBAR_KELOMPOK + (LEBAR_KELOMPOK - 2 * LEBAR_BATANG) / 2;
           const hMasuk = tinggiBatang(d.pemasukan);
           const hKeluar = tinggiBatang(d.pengeluaran);
           const dasar = TINGGI - RUANG_LABEL;
@@ -77,7 +80,7 @@ export function GrafikBatang({
               />
               {tampilLabel(i) && (
                 <text
-                  x={i * LEBAR_KELOMPOK + LEBAR_KELOMPOK / 2}
+                  x={geser + i * LEBAR_KELOMPOK + LEBAR_KELOMPOK / 2}
                   y={TINGGI - 4}
                   textAnchor="middle"
                 >

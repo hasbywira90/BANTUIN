@@ -3,8 +3,9 @@ import { DeviceMobileIcon as DeviceMobile } from '@phosphor-icons/react/dist/csr
 import { NotebookIcon as Notebook } from '@phosphor-icons/react/dist/csr/Notebook';
 import { WifiSlashIcon as WifiSlash } from '@phosphor-icons/react/dist/csr/WifiSlash';
 import { JudulBagian } from './JudulBagian.js';
-import { Eyebrow } from './Eyebrow.js';
+import { Eyebrow } from '../umum/Eyebrow.js';
 import { FITUR } from './data.js';
+import '../../ilustrasi/ilustrasi.css';
 
 /** Ilustrasi kecil per kartu: HP line-art dengan satu isi. Dekoratif. */
 function GambarFitur({ jenis }: { jenis: (typeof FITUR)[number]['gambar'] }) {

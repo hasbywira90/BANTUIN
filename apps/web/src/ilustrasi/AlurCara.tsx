@@ -4,7 +4,7 @@
  */
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { BARIS_BUKU } from '../components/landing/data.js';
-import { Eyebrow } from '../components/landing/Eyebrow.js';
+import { Eyebrow } from '../components/umum/Eyebrow.js';
 import { JudulBagian } from '../components/landing/JudulBagian.js';
 import { Cilin } from '../components/cilin/Cilin.js';
 import { IkonModul } from './ikon-modul.js';

@@ -97,6 +97,15 @@
   --rel-lebar: 96px;
   --panel-lebar: 360px;
   --konten-maks: 720px;
+  /* Beranda dasbor di desktop: dua kolom, lebih lebar dari halaman modul. */
+  --konten-maks-lebar: 1080px;
+  /* Kepala halaman aplikasi bergaya landing: judul dua warna dan ikon modul. */
+  --fs-judul-app: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+  --kepala-ikon: 64px;
+  --kepala-ikon-ringkas: 48px;
+  --strip-jalan: 96px;
+  --strip-jalan-lebar: 150px;
+  --grafik-maks: 220px;
   --konten-maks-tablet: 640px;
   --fokus: 3px solid var(--green-700);
   --garis-modul: 3px;

@@ -11,6 +11,8 @@ import { useToast } from '../../components/umum/Toast.js';
 import { gantiDenganImpor, hapusSemua, periksaImpor, unduhEkspor } from '../../db/ekspor.js';
 import { tanggalPanjang } from '../../lib/format.js';
 import { TEKS } from '../../lib/teks.js';
+import { KepalaModul } from '../../components/umum/KepalaModul.js';
+import { GearIcon as Gear } from '@phosphor-icons/react/dist/csr/Gear';
 
 const VERSI = '0.1.0';
 
@@ -66,7 +68,13 @@ export function Pengaturan() {
 
   return (
     <div className="tumpuk">
-      <h1>Pengaturan</h1>
+      <KepalaModul
+        ikon={<Gear size={32} weight="duotone" />}
+        eyebrow="Pengaturan"
+        judul="Data Kakak,"
+        tekan="tetap di HP ini."
+        lede="Ekspor cadangan, pulihkan data, atau hapus semuanya kapan saja."
+      />
 
       <Kartu className="tumpuk">
         <h2>Data saya</h2>
