@@ -279,3 +279,50 @@ details summary {
     font-weight: 700;
   }
 }
+
+/* Tutup Toko (CAT-12). */
+.daftar-rekap {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.baris-rekap {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: var(--s-2) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ringkas-hari {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-2);
+  margin: 0;
+
+  & dt {
+    color: var(--ink-muted);
+    font-size: var(--fs-kecil);
+  }
+
+  & dd {
+    margin: 0;
+    font-weight: 700;
+  }
+}
+
+.tutup-toko textarea {
+  width: 100%;
+  padding: var(--s-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  font: inherit;
+}
+
+.tutup-toko .bilah-input {
+  padding-inline: 0;
+  border-top: 0;
+  background: none;
+}

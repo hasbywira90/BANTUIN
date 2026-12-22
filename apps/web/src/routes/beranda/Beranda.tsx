@@ -1,6 +1,7 @@
 import { DownloadSimpleIcon as DownloadSimple } from '@phosphor-icons/react/dist/csr/DownloadSimple';
 import { GearIcon as Gear } from '@phosphor-icons/react/dist/csr/Gear';
 import { InfoIcon as Info } from '@phosphor-icons/react/dist/csr/Info';
+import { StorefrontIcon as Storefront } from '@phosphor-icons/react/dist/csr/Storefront';
 import { mingguBerjalan, susunLaporan, type HasilCekin } from '@bantuin/shared';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
@@ -17,6 +18,7 @@ import { eksporTerakhir, unduhEkspor } from '../../db/ekspor.js';
 import { cekinTerakhir } from '../../db/profil.js';
 import { useAksiTerdeteksi } from '../../hooks/useKemajuan.js';
 import { rupiah } from '../../lib/format.js';
+import { sudahTutupToko } from '../../lib/jejak.js';
 import { TEKS } from '../../lib/teks.js';
 import { hariIni } from '../../lib/waktu.js';
 
@@ -83,6 +85,7 @@ function RingkasanBeranda() {
       </div>
       <PengingatEkspor dataPertama={data.dataPertama} />
       <SaranCilin cekin={data.cekin} />
+      <KartuTutupToko />
       {data.cekin && <KondisiDanRencana cekin={data.cekin} />}
       {data.laporan.jumlahTransaksi > 0 && (
         <Kartu className="tumpuk-rapat">
@@ -201,5 +204,29 @@ function PengingatEkspor({ dataPertama }: { dataPertama: string | null }) {
         </span>
       </span>
     </div>
+  );
+}
+
+/** Pintu masuk ritual harian Tutup Toko (CAT-12). */
+function KartuTutupToko() {
+  const sudah = sudahTutupToko(hariIni());
+  return (
+    <Kartu className="tumpuk-rapat" data-testid="kartu-tutup-toko">
+      <div className="baris">
+        <Storefront size={24} aria-hidden="true" />
+        <h2>{sudah ? 'Toko sudah ditutup hari ini' : 'Tutup toko hari ini'}</h2>
+      </div>
+      <p className="teks-kecil teks-muted">
+        {sudah
+          ? 'Mantap, Kak. Rekap dan promo besok sudah siap.'
+          : 'Lengkapi catatan, lihat untung hari ini, dan siapkan promo buat besok.'}
+      </p>
+      <Link
+        className={sudah ? 'tombol tombol-garis tombol-penuh' : 'tombol tombol-utama tombol-penuh'}
+        to="/app/catetin/tutup"
+      >
+        {sudah ? 'Lihat rekap' : 'Mulai tutup toko'}
+      </Link>
+    </Kartu>
   );
 }

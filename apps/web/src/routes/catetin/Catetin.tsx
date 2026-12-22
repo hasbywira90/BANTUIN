@@ -3,10 +3,12 @@ import { ChartBarIcon as ChartBar } from '@phosphor-icons/react/dist/csr/ChartBa
 import { ChatCircleDotsIcon as ChatCircleDots } from '@phosphor-icons/react/dist/csr/ChatCircleDots';
 import { ClockCounterClockwiseIcon as ClockCounterClockwise } from '@phosphor-icons/react/dist/csr/ClockCounterClockwise';
 import { PencilSimpleIcon as PencilSimple } from '@phosphor-icons/react/dist/csr/PencilSimple';
+import { StorefrontIcon as Storefront } from '@phosphor-icons/react/dist/csr/Storefront';
 import { NavLink, Outlet } from 'react-router';
 
 const TAB = [
   { ke: '/app/catetin', label: 'Catat', Ikon: ChatCircleDots, akhir: true },
+  { ke: '/app/catetin/tutup', label: 'Tutup toko', Ikon: Storefront },
   { ke: '/app/catetin/manual', label: 'Manual', Ikon: PencilSimple },
   { ke: '/app/catetin/riwayat', label: 'Riwayat', Ikon: ClockCounterClockwise },
   { ke: '/app/catetin/laporan', label: 'Laporan', Ikon: ChartBar },

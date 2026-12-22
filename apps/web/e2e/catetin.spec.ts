@@ -41,6 +41,7 @@ for (const lebar of [360, 768, 1280]) {
     await catatLewatChat(page);
     for (const jalur of [
       '/app/catetin',
+      '/app/catetin/tutup',
       '/app/catetin/riwayat',
       '/app/catetin/laporan',
       '/app/catetin/hpp',

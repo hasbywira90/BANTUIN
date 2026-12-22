@@ -16,3 +16,14 @@ export function tandaiJejak(nama: NamaJejak) {
 export function adaJejak(nama: NamaJejak): boolean {
   return localStorage.getItem(JEJAK[nama]) !== null;
 }
+
+const KUNCI_TUTUP_TOKO = 'bantuin:tutupToko';
+
+/** Tutup Toko (CAT-12): tanggal terakhir pengguna menutup toko. Hanya tanggal, tanpa isi. */
+export function tandaiTutupToko(tanggal: string) {
+  localStorage.setItem(KUNCI_TUTUP_TOKO, tanggal);
+}
+
+export function sudahTutupToko(tanggal: string): boolean {
+  return localStorage.getItem(KUNCI_TUTUP_TOKO) === tanggal;
+}

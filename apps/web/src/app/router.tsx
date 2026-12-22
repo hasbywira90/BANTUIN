@@ -37,6 +37,13 @@ export const rute: RouteObject[] = [
             }),
           },
           {
+            path: 'tutup',
+            ErrorBoundary: GalatRute,
+            lazy: async () => ({
+              Component: (await import('../routes/catetin/TutupToko.js')).TutupToko,
+            }),
+          },
+          {
             path: 'manual',
             ErrorBoundary: GalatRute,
             lazy: async () => ({
