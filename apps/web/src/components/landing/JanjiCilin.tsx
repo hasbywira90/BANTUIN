@@ -19,7 +19,10 @@ export function JanjiCilin() {
           <JudulBagian id="judul-janji" awal="Cilin jujur," tekan="dan datamu tetap milikmu." />
           <ul className="kisi-janji" data-muncul-daftar>
             {JANJI.map((j) => (
-              <li key={j.judul} className="kartu">
+              <li key={j.judul}>
+                <span className="janji-cek" aria-hidden="true">
+                  <Check size={16} weight="bold" />
+                </span>
                 <h3>{j.judul}</h3>
                 <p className="teks-muted">{j.isi}</p>
               </li>

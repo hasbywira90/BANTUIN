@@ -79,17 +79,19 @@ export function KartuFitur() {
         <Eyebrow>Ramah untuk semua</Eyebrow>
         <JudulBagian id="judul-fitur" awal="Dipakai sambil" tekan="melayani pembeli." />
         <ul className="kisi-fitur" data-muncul-daftar>
-          {FITUR.map((f) => {
+          {FITUR.map((f, i) => {
             const Ikon = IKON[f.gambar] ?? Notebook;
             return (
-              <li key={f.judul} className="kartu kartu-fitur">
+              <li key={f.judul} className={`kartu kartu-fitur kartu-fitur-${i + 1}`}>
                 <div className="panel-sand">
                   <GambarFitur jenis={f.gambar} />
                 </div>
-                <h3>
-                  <Ikon size={20} weight="regular" aria-hidden="true" /> {f.judul}
-                </h3>
-                <p className="teks-muted">{f.isi}</p>
+                <div className="kartu-fitur-teks">
+                  <h3>
+                    <Ikon size={20} weight="regular" aria-hidden="true" /> {f.judul}
+                  </h3>
+                  <p className="teks-muted">{f.isi}</p>
+                </div>
               </li>
             );
           })}
