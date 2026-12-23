@@ -22,14 +22,30 @@ interface ResponsGemini {
 
 const cacheSkema = new WeakMap<z.ZodType, unknown>();
 
+/**
+ * Keyword yang tidak dikirim ke Gemini. `maxItems` pada larik objek bersarang (mis. 20 transaksi)
+ * membuat Gemini menolak skema dengan 400 "too many states for serving". Batasnya tetap
+ * ditegakkan zod saat memvalidasi keluaran.
+ */
+const KEYWORD_DIBUANG = new Set(['$schema', 'maxItems', 'minItems']);
+
+function buangKeyword(nilai: unknown): unknown {
+  if (Array.isArray(nilai)) return nilai.map(buangKeyword);
+  if (nilai && typeof nilai === 'object') {
+    return Object.fromEntries(
+      Object.entries(nilai)
+        .filter(([k]) => !KEYWORD_DIBUANG.has(k))
+        .map(([k, v]) => [k, buangKeyword(v)]),
+    );
+  }
+  return nilai;
+}
+
 /** Skema zod → JSON Schema untuk `responseJsonSchema`. Keyword yang tak didukung diabaikan Gemini; zod tetap memvalidasi. */
 export function keSkemaJson(schema: z.ZodType): unknown {
   const tersimpan = cacheSkema.get(schema);
   if (tersimpan) return tersimpan;
-  const { $schema: _abaikan, ...json } = z.toJSONSchema(schema, {
-    io: 'input',
-    unrepresentable: 'any',
-  }) as Record<string, unknown>;
+  const json = buangKeyword(z.toJSONSchema(schema, { io: 'input', unrepresentable: 'any' }));
   cacheSkema.set(schema, json);
   return json;
 }

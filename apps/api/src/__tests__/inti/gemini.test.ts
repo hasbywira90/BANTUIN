@@ -117,4 +117,19 @@ describe('PenyediaGemini', () => {
   it('skema JSON di-cache per skema', () => {
     expect(keSkemaJson(Skema)).toBe(keSkemaJson(Skema));
   });
+
+  it('batas jumlah item larik tidak dikirim ke Gemini (400 "too many states"), batas lain tetap', () => {
+    const Daftar = z.object({
+      transaksi: z
+        .array(z.object({ item: z.string().max(80) }))
+        .min(1)
+        .max(20),
+    });
+    const teks = JSON.stringify(keSkemaJson(Daftar));
+    expect(teks).not.toMatch(/maxItems|minItems|\$schema/);
+    expect(teks).toContain('"maxLength":80');
+    // zod tetap menolak lebih dari 20 item.
+    const banyak = { transaksi: Array.from({ length: 21 }, () => ({ item: 'x' })) };
+    expect(Daftar.safeParse(banyak).success).toBe(false);
+  });
 });
