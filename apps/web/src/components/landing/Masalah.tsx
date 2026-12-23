@@ -2,6 +2,7 @@ import { FolderSimpleIcon as FolderSimple } from '@phosphor-icons/react/dist/csr
 import { QuestionIcon as Question } from '@phosphor-icons/react/dist/csr/Question';
 import { ReceiptIcon as Receipt } from '@phosphor-icons/react/dist/csr/Receipt';
 import { Eyebrow } from '../umum/Eyebrow.js';
+import { AngkaHitung } from './AngkaHitung.js';
 import { JudulBagian } from './JudulBagian.js';
 import { KertasMelayang } from './KertasMelayang.js';
 import { MockupHP } from './MockupHP.js';
@@ -38,14 +39,14 @@ export function Masalah() {
             tekan="Sering kurang pembeli."
           />
           <figure className="angka-landing-blok">
-            <p className="angka-landing">70,2%</p>
+            <AngkaHitung className="angka-landing" nilai={70.2} desimal={1} akhiran="%" />
             <figcaption>
               pemilik UMKM bermasalah saat memasarkan produk (DSInnovate, 2023, 1.500 responden)
             </figcaption>
           </figure>
           <ul className="poin-masalah" data-muncul-daftar>
             {POIN.map(({ Ikon, judul, isi }) => (
-              <li key={judul} className="kartu">
+              <li key={judul}>
                 <Ikon size={24} weight="regular" aria-hidden="true" />
                 <div>
                   <h3>{judul}</h3>

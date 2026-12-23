@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { useGulirKe } from '../../hooks/useGulirLanding.js';
 import { Eyebrow } from '../umum/Eyebrow.js';
+import { Kata } from './Kata.js';
 
 /** Hero (design-brief 5.1). Judul adalah elemen LCP; latar ilustrasi dimuat setelahnya di wadah bertinggi tetap. */
 export function Hero({ latar }: { latar?: React.ReactNode }) {
@@ -13,7 +14,10 @@ export function Hero({ latar }: { latar?: React.ReactNode }) {
       <div className="kontainer hero-isi">
         <Eyebrow>Untuk UMKM mikro di Indonesia</Eyebrow>
         <h1 id="judul-hero" className="judul-hero" tabIndex={-1}>
-          Teman cerdik <span>untuk usaha kecilmu.</span>
+          <Kata teks="Teman cerdik" />{' '}
+          <span className="judul-hero-tekan">
+            <Kata teks="untuk usaha kecilmu." mulai={2} />
+          </span>
         </h1>
         <p className="hero-kalimat">
           Ceritakan usahamu ke Cilin. Cilin bantu catat untung-rugi, bikin konten promosi, dan

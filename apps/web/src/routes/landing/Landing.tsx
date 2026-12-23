@@ -12,8 +12,7 @@ import { Malas, useSetelahMuat } from '../../components/landing/Malas.js';
 import { Masalah } from '../../components/landing/Masalah.js';
 import { NgobrolJadiHasil } from '../../components/landing/NgobrolJadiHasil.js';
 import { TanyaJawab } from '../../components/landing/TanyaJawab.js';
-import { UbinModul } from '../../components/umum/UbinModul.js';
-import { MODUL } from '../../components/landing/data.js';
+import { PanelModul } from '../../components/landing/PanelModul.js';
 import { useGulirKe } from '../../hooks/useGulirLanding.js';
 import { useGerakDikurangi } from '../../hooks/useMediaQuery.js';
 import { useMuncul } from '../../hooks/useMuncul.js';
@@ -90,11 +89,7 @@ function IsiLanding() {
           <div className="kontainer tumpuk" data-muncul-daftar>
             <Eyebrow>Empat modul</Eyebrow>
             <JudulBagian id="judul-modul" awal="Satu teman," tekan="empat bantuan." />
-            <div className="kisi-modul" data-muncul-daftar>
-              {MODUL.map((m) => (
-                <UbinModul key={m.id} modul={m} />
-              ))}
-            </div>
+            <PanelModul />
           </div>
         </section>
 
