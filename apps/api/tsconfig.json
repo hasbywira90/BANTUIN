@@ -5,5 +5,5 @@
     "types": ["node"],
     "customConditions": ["source"]
   },
-  "include": ["src"]
+  "include": ["src", "../../eval"]
 }

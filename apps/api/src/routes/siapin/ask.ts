@@ -25,7 +25,8 @@ export function ruteSiapinAsk(kb: readonly EntriKb[]): DefinisiRuteAI<SiapinAskR
     skemaReq: SiapinAskReq,
     skemaRes: SiapinAskRes,
     suhu: 0.1,
-    maksToken: 500,
+    // Jawaban sampai 900 karakter ditambah 3 sumber dengan alamat panjang; 500 token memotong jawaban NIB.
+    maksToken: 900,
     prompt: (req) => promptSiapinAsk(req, konteks(req)),
     demo: demoSiapinAsk,
     tanpaAI: (req) =>

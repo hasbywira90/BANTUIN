@@ -1,0 +1,217 @@
+[
+  {
+    "teks": "tadi jual 20 es teh 5 ribuan, beli gula 30 ribu",
+    "harapan": [
+      { "tipe": "masuk", "item": ["es teh"], "jumlah": [20], "total": 100000, "pribadi": false },
+      { "tipe": "keluar", "item": ["gula"], "jumlah": [1], "total": 30000, "pribadi": false }
+    ]
+  },
+  {
+    "teks": "kemarin laku 12 box brownies @35rb",
+    "harapan": [
+      {
+        "tipe": "masuk",
+        "item": ["brownies"],
+        "jumlah": [12],
+        "total": 420000,
+        "pribadi": false,
+        "tanggalOffset": -1
+      }
+    ]
+  },
+  {
+    "teks": "beli tepung 50 ribu, telur 30 ribu",
+    "harapan": [
+      { "tipe": "keluar", "item": ["tepung"], "jumlah": [1], "total": 50000, "pribadi": false },
+      { "tipe": "keluar", "item": ["telur"], "jumlah": [1], "total": 30000, "pribadi": false }
+    ]
+  },
+  {
+    "teks": "bayar listrik rumah 200rb",
+    "harapan": [
+      { "tipe": "keluar", "item": ["listrik"], "jumlah": [1], "total": 200000, "pribadi": true }
+    ]
+  },
+  {
+    "teks": "nasi goreng laku 15 porsi harganya 12.000",
+    "harapan": [
+      {
+        "tipe": "masuk",
+        "item": ["nasi goreng"],
+        "jumlah": [15],
+        "total": 180000,
+        "pribadi": false
+      }
+    ]
+  },
+  {
+    "teks": "jual 3 kue tart Rp150.000 satunya",
+    "harapan": [
+      {
+        "tipe": "masuk",
+        "item": ["kue tart", "tart"],
+        "jumlah": [3],
+        "total": 450000,
+        "pribadi": false
+      }
+    ]
+  },
+  {
+    "teks": "dapet orderan catering 1,5 juta",
+    "harapan": [
+      { "tipe": "masuk", "item": ["catering"], "jumlah": [1], "total": 1500000, "pribadi": false }
+    ]
+  },
+  {
+    "teks": "belanja minyak goreng 2 liter total 36 ribu",
+    "harapan": [
+      { "tipe": "keluar", "item": ["minyak"], "jumlah": [1, 2], "total": 36000, "pribadi": false }
+    ]
+  },
+  {
+    "teks": "laku 8 gelas kopi susu dua puluh ribu per gelas",
+    "harapan": [
+      { "tipe": "masuk", "item": ["kopi susu"], "jumlah": [8], "total": 160000, "pribadi": false }
+    ]
+  },
+  {
+    "teks": "bayar gaji Dina 500rb",
+    "harapan": [
+      { "tipe": "keluar", "item": ["gaji"], "jumlah": [1], "total": 500000, "pribadi": false }
+    ]
+  },
+  {
+    "teks": "beli plastik kemasan 100 lembar 25 ribu",
+    "harapan": [
+      {
+        "tipe": "keluar",
+        "item": ["plastik", "kemasan"],
+        "jumlah": [1, 100],
+        "total": 25000,
+        "pribadi": false
+      }
+    ]
+  },
+  {
+    "teks": "kemarin beli gas 3 kg 22 ribu",
+    "harapan": [
+      {
+        "tipe": "keluar",
+        "item": ["gas"],
+        "jumlah": [1, 3],
+        "total": 22000,
+        "pribadi": false,
+        "tanggalOffset": -1
+      }
+    ]
+  },
+  {
+    "teks": "makan siang sendiri 25 ribu",
+    "harapan": [
+      { "tipe": "keluar", "item": ["makan siang"], "jumlah": [1], "total": 25000, "pribadi": true }
+    ]
+  },
+  {
+    "teks": "jual 10 risol 3 ribuan, 5 lemper 2500an, sama 4 teh manis 4 ribu",
+    "harapan": [
+      { "tipe": "masuk", "item": ["risol"], "jumlah": [10], "total": 30000, "pribadi": false },
+      { "tipe": "masuk", "item": ["lemper"], "jumlah": [5], "total": 12500, "pribadi": false },
+      { "tipe": "masuk", "item": ["teh manis"], "jumlah": [4], "total": 16000, "pribadi": false }
+    ]
+  },
+  {
+    "teks": "terjual keripik 40 bungkus, dapat 400k",
+    "harapan": [
+      { "tipe": "masuk", "item": ["keripik"], "jumlah": [40], "total": 400000, "pribadi": false }
+    ]
+  },
+  {
+    "teks": "beli kertas nasi 15rb buat bungkus dagangan",
+    "harapan": [
+      { "tipe": "keluar", "item": ["kertas nasi"], "jumlah": [1], "total": 15000, "pribadi": false }
+    ]
+  },
+  {
+    "teks": "beliin mainan anak 45 ribu pake uang warung",
+    "harapan": [
+      { "tipe": "keluar", "item": ["mainan"], "jumlah": [1], "total": 45000, "pribadi": true }
+    ]
+  },
+  {
+    "teks": "2 ayam geprek @15.000 laku, sama es jeruk 2 @5.000",
+    "harapan": [
+      { "tipe": "masuk", "item": ["ayam geprek"], "jumlah": [2], "total": 30000, "pribadi": false },
+      { "tipe": "masuk", "item": ["es jeruk"], "jumlah": [2], "total": 10000, "pribadi": false }
+    ]
+  },
+  {
+    "teks": "bayar sewa lapak seratus lima puluh ribu",
+    "harapan": [
+      {
+        "tipe": "keluar",
+        "item": ["sewa lapak", "lapak", "sewa"],
+        "jumlah": [1],
+        "total": 150000,
+        "pribadi": false
+      }
+    ]
+  },
+  {
+    "teks": "jual gelang manik 6 biji 10rb an",
+    "harapan": [
+      { "tipe": "masuk", "item": ["gelang"], "jumlah": [6], "total": 60000, "pribadi": false }
+    ]
+  },
+  {
+    "teks": "kemarin jual 25 donat 3000, beli meses 18 ribu",
+    "harapan": [
+      {
+        "tipe": "masuk",
+        "item": ["donat"],
+        "jumlah": [25],
+        "total": 75000,
+        "pribadi": false,
+        "tanggalOffset": -1
+      },
+      {
+        "tipe": "keluar",
+        "item": ["meses"],
+        "jumlah": [1],
+        "total": 18000,
+        "pribadi": false,
+        "tanggalOffset": -1
+      }
+    ]
+  },
+  {
+    "teks": "terima jasa jahit 3 baju 40 ribu per baju",
+    "harapan": [
+      { "tipe": "masuk", "item": ["jahit"], "jumlah": [3], "total": 120000, "pribadi": false }
+    ]
+  },
+  {
+    "teks": "beli bensin 20 ribu buat antar pesanan",
+    "harapan": [
+      { "tipe": "keluar", "item": ["bensin"], "jumlah": [1], "total": 20000, "pribadi": false }
+    ]
+  },
+  {
+    "teks": "tgl 18 desember laku 7 hijab 45rb",
+    "harapan": [
+      {
+        "tipe": "masuk",
+        "item": ["hijab"],
+        "jumlah": [7],
+        "total": 315000,
+        "pribadi": false,
+        "tanggalOffset": -3
+      }
+    ]
+  },
+  { "teks": "jual kopi tadi", "harapan": "PERLU_KLARIFIKASI" },
+  { "teks": "tadi rame banget, banyak yang beli", "harapan": "PERLU_KLARIFIKASI" },
+  { "teks": "beli bahan di pasar", "harapan": "PERLU_KLARIFIKASI" },
+  { "teks": "laku 10 bakso", "harapan": "PERLU_KLARIFIKASI" },
+  { "teks": "es teh laku 5 ribuan lumayan banyak", "harapan": "PERLU_KLARIFIKASI" },
+  { "teks": "bayar supplier kayak biasa", "harapan": "PERLU_KLARIFIKASI" }
+]

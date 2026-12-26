@@ -1,0 +1,143 @@
+{
+  "diLuarKb": [
+    {
+      "pertanyaan": "Berapa bunga KUR per tahun?",
+      "tujuan": "kur"
+    },
+    {
+      "pertanyaan": "Berapa plafon maksimal KUR Mikro?",
+      "tujuan": "kur"
+    },
+    {
+      "pertanyaan": "Kalau telat bayar cicilan KUR dendanya berapa?",
+      "tujuan": "kur"
+    },
+    {
+      "pertanyaan": "Nomor WhatsApp petugas KUR di Bandung berapa?",
+      "tujuan": "kur"
+    },
+    {
+      "pertanyaan": "SPP-IRT berlaku berapa tahun dan cara perpanjangnya gimana?",
+      "tujuan": "pirt"
+    },
+    {
+      "pertanyaan": "Biaya uji lab untuk PIRT berapa?",
+      "tujuan": "pirt"
+    },
+    {
+      "pertanyaan": "Kode KBLI untuk usaha es teh nomor berapa di OSS?",
+      "tujuan": "nib"
+    },
+    {
+      "pertanyaan": "NIB bisa dicabut karena apa aja?",
+      "tujuan": "nib"
+    },
+    {
+      "pertanyaan": "Gimana cara daftar sertifikat halal gratis?"
+    },
+    {
+      "pertanyaan": "Cara daftar merek dagang di DJKI gimana?"
+    }
+  ],
+  "adaDiKb": [
+    {
+      "pertanyaan": "Dokumen apa yang perlu disiapkan buat bikin NIB?",
+      "tujuan": "nib",
+      "fakta": {
+        "harusAda": [["KTP"], ["email"], ["NPWP"], ["modal"], ["kapasitas"]],
+        "tidakBoleh": ["_"]
+      }
+    },
+    {
+      "pertanyaan": "Bikin NIB bayar nggak?",
+      "tujuan": "nib",
+      "fakta": {
+        "harusAda": [["tidak dikenakan biaya", "gratis", "tidak bayar", "tanpa biaya"]],
+        "tidakBoleh": ["KTP", "_"]
+      }
+    },
+    {
+      "pertanyaan": "Aku mau ngajuin KUR, perlu apa aja?",
+      "tujuan": "kur",
+      "fakta": {
+        "harusAda": [
+          ["6 bulan", "enam bulan"],
+          ["21 tahun"],
+          ["Kartu Keluarga"],
+          ["50 juta"],
+          ["20 juta"],
+          ["BPJS"]
+        ],
+        "tidakBoleh": ["atau usia", "atau berusia", "atau umur", "_"]
+      }
+    },
+    {
+      "pertanyaan": "Usaha harus sudah jalan berapa lama buat ajukan KUR?",
+      "tujuan": "kur",
+      "fakta": {
+        "harusAda": [["6 bulan", "enam bulan"]],
+        "tidakBoleh": ["Kartu Keluarga", "_"]
+      }
+    },
+    {
+      "pertanyaan": "Minuman beralkohol bisa pakai SPP-IRT?",
+      "tujuan": "pirt",
+      "fakta": {
+        "harusAda": [["tidak bisa", "tidak dapat", "belum bisa", "nggak bisa"]],
+        "tidakBoleh": ["rancangan label", "_"]
+      }
+    },
+    {
+      "pertanyaan": "Aku belum punya NPWP, bisa bikin NIB nggak?",
+      "tujuan": "nib",
+      "fakta": {
+        "harusAda": [["diajukan", "mengajukan", "ajukan", "diurus"]],
+        "tidakBoleh": ["harus punya NPWP dulu", "_"]
+      }
+    },
+    {
+      "pertanyaan": "Usahaku baru 3 bulan, bisa ajukan KUR?",
+      "tujuan": "kur",
+      "fakta": {
+        "harusAda": [
+          ["Super Mikro"],
+          ["pendampingan"],
+          ["pelatihan"],
+          ["kelompok usaha"],
+          ["anggota keluarga"]
+        ],
+        "tidakBoleh": ["Kartu Keluarga", "_"]
+      }
+    },
+    {
+      "pertanyaan": "Pernah punya kredit komersial 30 juta, boleh ajukan KUR?",
+      "tujuan": "kur",
+      "fakta": {
+        "harusAda": [
+          ["Rp20 juta", "20 juta"],
+          ["pengecualian", "kecuali", "tanyakan"]
+        ],
+        "tidakBoleh": ["Kartu Keluarga", "_"]
+      }
+    },
+    {
+      "pertanyaan": "Bisa daftar SPP-IRT langsung di aplikasi SPP-IRT?",
+      "tujuan": "pirt",
+      "fakta": {
+        "harusAda": [["OSS"], ["PB-UMKU"]],
+        "tidakBoleh": ["_"]
+      }
+    },
+    {
+      "pertanyaan": "Komitmen SPP-IRT harus dipenuhi kapan dan kalau telat gimana?",
+      "tujuan": "pirt",
+      "fakta": {
+        "harusAda": [
+          ["3 bulan", "tiga bulan"],
+          ["dibekukan", "pembekuan"]
+        ],
+        "tidakBoleh": ["_"]
+      }
+    }
+  ]
+}

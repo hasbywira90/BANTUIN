@@ -29,7 +29,14 @@ export default defineConfig([
     languageOptions: { globals: globals.browser },
   },
   {
-    files: ['apps/api/**/*.ts', '*.js', 'apps/web/*.config.ts', 'apps/web/scripts/**/*.mjs'],
+    files: [
+      'apps/api/**/*.ts',
+      '*.js',
+      'eval/**/*.ts',
+      'apps/web/*.config.ts',
+      'apps/web/scripts/**/*.mjs',
+      '.github/workflows/*.mjs',
+    ],
     languageOptions: { globals: globals.node },
   },
 ]);

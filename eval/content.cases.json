@@ -1,0 +1,71 @@
+[
+  {
+    "nama": "Keripik singkong",
+    "hargaJual": 15000,
+    "keunggulan": "renyah, bumbu balado",
+    "jenisUsaha": "kuliner",
+    "nada": "santai"
+  },
+  { "nama": "Es teh jumbo", "hargaJual": 5000, "jenisUsaha": "kuliner", "nada": "ceria" },
+  {
+    "nama": "Sambal bawang botol",
+    "hargaJual": 25000,
+    "keunggulan": "dibuat tiap pagi dari cabai segar",
+    "targetPembeli": "anak kos",
+    "jenisUsaha": "kuliner",
+    "nada": "santai"
+  },
+  {
+    "nama": "Ayam geprek",
+    "hargaJual": 13000,
+    "keunggulan": "level pedas bisa pilih",
+    "targetPembeli": "pelajar",
+    "jenisUsaha": "kuliner",
+    "nada": "ceria"
+  },
+  {
+    "nama": "Madu hutan",
+    "hargaJual": 85000,
+    "keunggulan": "dari petani lebah di desa",
+    "jenisUsaha": "pertanian",
+    "nada": "sopan"
+  },
+  {
+    "nama": "Hijab segi empat",
+    "hargaJual": 45000,
+    "keunggulan": "bahan voal, 12 warna",
+    "targetPembeli": "ibu muda",
+    "jenisUsaha": "fashion",
+    "nada": "sopan"
+  },
+  {
+    "nama": "Sabun herbal sereh",
+    "hargaJual": 20000,
+    "keunggulan": "wangi sereh, buatan tangan",
+    "jenisUsaha": "kerajinan",
+    "nada": "sopan"
+  },
+  {
+    "nama": "Tas anyaman pandan",
+    "hargaJual": 120000,
+    "keunggulan": "anyaman tangan",
+    "jenisUsaha": "kerajinan",
+    "nada": "santai"
+  },
+  {
+    "nama": "Jasa cuci sepatu",
+    "hargaJual": 30000,
+    "keunggulan": "selesai 2 hari, bisa jemput",
+    "targetPembeli": "mahasiswa",
+    "jenisUsaha": "jasa",
+    "nada": "ceria"
+  },
+  {
+    "nama": "Bakso sapi beku",
+    "hargaJual": 40000,
+    "keunggulan": "isi 20 butir",
+    "targetPembeli": "ibu rumah tangga",
+    "jenisUsaha": "kuliner",
+    "nada": "santai"
+  }
+]
