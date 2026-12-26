@@ -523,7 +523,7 @@ Mirip layar chat di 8.3 tetapi tanpa batasan modul. Balasan Cilin dapat menyerta
 
 ### 8.9 Pengaturan
 
-Bagian: **Data saya** (Ekspor, Impor, Hapus semua data), **Privasi** (penjelasan singkat), **Tampilan** (ukuran teks, mode gelap bila ada), **Tentang** (versi, tim, lisensi aset, tautan GitHub, penjelasan penggunaan AI).
+Bagian: **Data saya** (Ekspor, Impor, Hapus semua data), **Privasi** (penjelasan singkat), **Pasang di landing page** (panduan dan kode tombol "Kelola usaha" di dalam sheet), **Tampilan** (ukuran teks, mode gelap bila ada), **Tentang** (versi, tim, lisensi aset, tautan GitHub, penjelasan penggunaan AI).
 
 ---
 

@@ -179,3 +179,13 @@ Format: **Konteks** (masalahnya), **Keputusan** (yang dipilih), **Alternatif** (
 **Alternatif.** (1) Rekam audio lalu kirim ke model AI lewat server: menambah endpoint, biaya, dan isi permintaan yang lebih sensitif. (2) Pustaka pengenal suara di perangkat (mis. model WASM): berat untuk HP murah dan akurasi bahasa Indonesia belum teruji.
 
 **Konsekuensi.** Tanpa dependensi dan tanpa perubahan server. Di Chrome, audio diproses layanan Google, bukan oleh BANTUIN; ini dijelaskan ke pengguna. Firefox belum mendukung, sehingga tombol tidak tampil di sana. Kata yang salah dengar tetap aman karena hasilnya bisa diedit sebelum dikirim dan transaksi selalu lewat konfirmasi.
+
+## ADR-019. Tombol pemilik di landing page tanpa skrip dari BANTUIN
+
+**Konteks.** Tim membuatkan landing page untuk UMKM dan ingin pemiliknya bisa membuka BANTUIN dari navbar. Landing page dibuka semua orang, sedangkan BANTUIN tidak punya akun dan datanya tersimpan di browser pemilik.
+
+**Keputusan.** Pengaturan menyediakan kode pendek yang ditempel sekali: tautan ke `/app` dan skrip kecil yang berdiri sendiri. Tombol tersembunyi sampai pemilik membuka landing page dengan `#kelola-usaha`; penandanya disimpan di `localStorage` landing page itu. Penyembunyian hanya soal kerapian. Pengamannya adalah data yang tidak pernah meninggalkan browser pemilik.
+
+**Alternatif.** (1) Skrip yang dimuat dari BANTUIN: bisa diperbarui dari jauh, tetapi landing page ikut bergantung pada server BANTUIN dan harus memercayai skrip dari luar. (2) Membenamkan BANTUIN dengan `iframe`: penyimpanannya dipisah oleh browser sehingga catatan pemilik tampak kosong, dan perlu melonggarkan `frame-ancestors 'none'`. (3) Tombol untuk pembeli berisi produk dan harga: ditunda, karena pemilik memilih tombol khusus untuknya. (4) Login: butuh akun dan database (PRD 6, Won't).
+
+**Konsekuensi.** Tanpa perubahan server dan tanpa dependensi. Perbaikan pada kode harus ditempel ulang. Pemilik harus memakai browser yang sama dengan yang dipakai untuk BANTUIN, dan mengulang link khusus bila data browser terhapus.

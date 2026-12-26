@@ -177,7 +177,7 @@ bantuin/
 | `/app/ramein` | Formulir terpandu, hasil, riwayat konten | |
 | `/app/siapin` | Checklist, panduan, Ringkasan Usaha | |
 | `/app/cilin` | Chat umum Cilin | |
-| `/app/pengaturan` | Ekspor, impor, hapus data, tentang | |
+| `/app/pengaturan` | Ekspor, impor, hapus data, tombol untuk landing page, tentang | |
 
 ### 5.2 Manajemen state
 
