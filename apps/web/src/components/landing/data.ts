@@ -10,15 +10,6 @@ export const NAV = [
 
 export { MODUL, type InfoModul } from '../../lib/modul.js';
 
-export const ANGKA_MASALAH = [
-  { angka: '51%', teks: 'UMKM terkendala akses modal', sumber: 'Apindo, 2023, 1.083 responden' },
-  {
-    angka: '>\u00a090%',
-    teks: 'UMKM disebut belum memanfaatkan AI dalam bisnis',
-    sumber: 'Menteri UMKM, Juli 2026',
-  },
-] as const;
-
 export const KERTAS = [
   'utang Bu\u00a0Ijah 20rb?',
   'harga naik lagi',
@@ -69,8 +60,9 @@ export const JANJI = [
   },
 ] as const;
 
+/** Satu-satunya penafian di landing (footer). Penjelasan AI dan pinjaman ada di Tanya jawab. */
 export const PENAFIAN =
-  'BANTUIN adalah alat bantu, bukan penasihat keuangan, pajak, atau hukum. Tidak menjamin pinjaman atau persetujuan apa pun. Syarat bisa berubah, periksa persyaratan resmi sebelum mengurus legalitas atau pembiayaan.';
+  'BANTUIN adalah alat bantu berbasis AI, bukan penasihat keuangan, pajak, atau hukum.';
 
 export const FITUR = [
   {
@@ -121,9 +113,6 @@ export const TANYA_JAWAB = [
     j: 'Pencatatan manual dan laporan tetap bisa dipakai. Fitur yang memakai AI butuh internet.',
   },
 ] as const;
-
-export const PENJELASAN_AI =
-  'Fitur AI di BANTUIN memakai model bahasa pihak ketiga lewat server BANTUIN; kunci tidak ada di aplikasi. Angka, status, dan rencana dihitung kode. Pembuatan produk ini juga dibantu alat AI untuk pemrograman, dan tim memeriksa hasilnya.';
 
 /** Ringkasan Kartu Kondisi contoh untuk mockup HP dan bagian Ngobrol. Dicocokkan dengan mesin shared di uji. */
 export const AREA_CONTOH = [

@@ -2,9 +2,9 @@ import { CheckIcon as Check } from '@phosphor-icons/react/dist/csr/Check';
 import { Cilin } from '../cilin/Cilin.js';
 import { Eyebrow } from '../umum/Eyebrow.js';
 import { JudulBagian } from './JudulBagian.js';
-import { JANJI, PENAFIAN } from './data.js';
+import { JANJI } from './data.js';
 
-/** Janji Cilin (design-brief 5.6): 4 poin, papan klip, dan penafian. */
+/** Janji Cilin (design-brief 5.6): 4 poin dan papan klip. */
 export function JanjiCilin() {
   return (
     <section
@@ -28,7 +28,6 @@ export function JanjiCilin() {
               </li>
             ))}
           </ul>
-          <p className="teks-kecil teks-muted">{PENAFIAN}</p>
         </div>
         <div className="papan-wadah" aria-hidden="true" data-muncul="gambar">
           <div className="papan">

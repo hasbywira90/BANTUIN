@@ -218,7 +218,7 @@ Format: **ID**, kebutuhan, prioritas (M = Must, S = Should, C = Could), dan krit
 
 | ID | Kebutuhan | Prio | Kriteria penerimaan |
 |---|---|---|---|
-| LAN-01 | Menjelaskan masalah dengan 3 angka berikut tahun dan sumbernya | M | Setiap angka memiliki sumber dan tahun yang tertera |
+| LAN-01 | Menjelaskan masalah dengan angka berikut tahun dan sumbernya. _Dulu 3 angka; jadi satu angka utama pada 26 Des 2026 supaya teks tidak menumpuk_ | M | Setiap angka yang tampil memiliki sumber dan tahun yang tertera |
 | LAN-02 | Memperkenalkan Cilin dan keempat modul | M | Tiap modul memiliki satu kalimat manfaat dan ikon |
 | LAN-03 | Menampilkan demo (video atau cuplikan) dan tombol **Coba BANTUIN** | M | Tombol membuka aplikasi dalam 1 klik |
 | LAN-06 | **Demo interaktif** di bawah hero: pengunjung mencoba Catetin, Cekin, Ramein, dan Siapin dengan data contoh, tanpa memanggil AI dan tanpa menyimpan data | S | Angka di demo dihitung oleh fungsi `packages/shared` yang sama dengan aplikasi; label "Mode demo · tanpa AI" selalu tampil; dapat dipakai dengan keyboard |
