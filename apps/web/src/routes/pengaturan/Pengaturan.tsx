@@ -4,6 +4,8 @@ import { TrashIcon as Trash } from '@phosphor-icons/react/dist/csr/Trash';
 import { UploadSimpleIcon as UploadSimple } from '@phosphor-icons/react/dist/csr/UploadSimple';
 import type { BerkasEkspor } from '@bantuin/shared';
 import { useRef, useState, type ChangeEvent } from 'react';
+import '../../components/pengaturan/pengaturan.css';
+import { PasangTombol } from '../../components/pengaturan/PasangTombol.js';
 import { Kartu } from '../../components/umum/Kartu.js';
 import { Sheet } from '../../components/umum/Sheet.js';
 import { Tombol } from '../../components/umum/Tombol.js';
@@ -125,6 +127,8 @@ export function Pengaturan() {
           </h2>
           <p>{TEKS.privasi}</p>
         </Kartu>
+
+        <PasangTombol />
 
         <Kartu className="tumpuk">
           <h2>Tentang</h2>

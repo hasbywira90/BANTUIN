@@ -74,7 +74,9 @@ export function dataContoh(langkah: ReadonlySet<LangkahContoh>): DataUsaha {
     checklist: ada('berkas') ? [{ status: 'siap' }] : [],
     ringkasanUsaha: false,
     terdeteksi: aksiTerdeteksi({
-      adaTransaksi: transaksi.length > 0,
+      hariPenjualanTercatat: new Set(
+        transaksi.filter((t) => t.tipe === 'masuk').map((t) => t.tanggal),
+      ).size,
       adaTransaksiChat: transaksi.length > 0,
       adaTransaksiPribadi: false,
       adaHpp: false,

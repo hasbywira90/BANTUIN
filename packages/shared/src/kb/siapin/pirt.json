@@ -3,16 +3,53 @@
     "id": "pirt-dasar",
     "tujuan": "pirt",
     "judul": "Mengurus PIRT",
-    "ringkasan": "[ISI dari sumber resmi]",
-    "langkah": ["[ISI dari sumber resmi]"],
-    "dokumen": [{ "id": "[ISI id dokumen]", "nama": "[ISI dari sumber resmi]" }],
-    "sumber": [
+    "ringkasan": "SPP-IRT adalah izin untuk pangan olahan rumahan yang dijual dalam kemasan eceran. Yang tidak wajib punya izin ini adalah pangan siap saji, pangan olahan yang umur simpannya kurang dari 7 hari, dan pangan yang belum diolah yang bisa langsung dikonsumsi atau menjadi bahan baku.",
+    "langkah": [
+      "Cek dulu jenis produknya di Lampiran I Peraturan BPOM Nomor 4 Tahun 2024.",
+      "Pastikan produknya bukan yang dikecualikan. Yang tidak bisa memakai SPP-IRT: bahan tambahan pangan (BTP), bahan penolong, produk wajib SNI, produk yang butuh penanganan khusus, produk yang mencantumkan klaim, pangan untuk keperluan gizi khusus, minuman beralkohol, dan produk nonpangan.",
+      "Pastikan tempat produksi ada di rumah atau ruko yang ditinggali pemilik, dan alatnya manual sampai semi otomatis. Produk yang dibuat dengan alat otomatis tidak bisa memakai SPP-IRT.",
+      "Urus NIB dulu kalau belum punya.",
+      "Ajukan dari oss.go.id: buka PB-UMKU, pilih Permohonan Baru, lalu pilih SPP-IRT. Jangan mendaftar langsung di aplikasi SPP-IRT.",
+      "Dari OSS, prosesnya berlanjut ke sppirt.pom.go.id. Unggah pernyataan komitmen, isi data produk dan label, lalu unggah rancangan labelnya.",
+      "Kalau produknya sesuai ketentuan dan datanya lengkap serta benar, SPP-IRT terbit paling lama 1 hari sejak permohonan diterima.",
+      "Penuhi komitmen paling lambat 3 bulan sejak SPP-IRT terbit: ikut penyuluhan keamanan pangan, penuhi cara produksi yang baik dan kebersihan, penuhi aturan label, serta penuhi keamanan dan mutu pangan. Dinas Kesehatan setempat yang mengawasi.",
+      "Kalau hasil pengawasan menyatakan komitmen belum terpenuhi, ada perpanjangan paling lama 3 bulan. Kalau tetap tidak dipenuhi, SPP-IRT bisa dibekukan. SPP-IRT dibatalkan kalau komitmen masih belum dipenuhi dalam 6 bulan sejak pembekuan."
+    ],
+    "dokumen": [
       {
-        "judul": "[nama halaman resmi]",
-        "url": "[URL resmi, diverifikasi]",
-        "diverifikasiPada": "2026-12-DD"
+        "id": "nib",
+        "nama": "NIB"
+      },
+      {
+        "id": "komitmen",
+        "nama": "Surat pernyataan pemenuhan komitmen (ikuti format BPOM)"
+      },
+      {
+        "id": "data-produk",
+        "nama": "Data produk yang didaftarkan"
+      },
+      {
+        "id": "label",
+        "nama": "Data label dan rancangan label kemasan"
       }
     ],
-    "catatan": "Persyaratan dapat berubah. Periksa ulang di situs resmi."
+    "sumber": [
+      {
+        "judul": "Peraturan BPOM Nomor 4 Tahun 2024",
+        "url": "https://sppirt.pom.go.id/uploads/regulasi/d3d1e90656c16eeb17745d28f933ff3c.pdf",
+        "diverifikasiPada": "2026-12-26"
+      },
+      {
+        "judul": "BPOM: Tanya jawab SPP-IRT",
+        "url": "https://pmpupo.pom.go.id/layanan",
+        "diverifikasiPada": "2026-12-26"
+      },
+      {
+        "judul": "Balai Besar POM di Yogyakarta: Layanan",
+        "url": "https://yogyakarta.pom.go.id/layanan",
+        "diverifikasiPada": "2026-12-26"
+      }
+    ],
+    "catatan": "Beda jenis pangan, nama jenis pangan, rasa, jenis kemasan, rancangan label, nama dagang, atau nama dan alamat tempat produksi perlu pengajuan sendiri. Persyaratan dapat berubah. Periksa ulang di situs resmi."
   }
 ]

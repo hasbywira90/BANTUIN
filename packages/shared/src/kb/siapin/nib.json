@@ -3,16 +3,72 @@
     "id": "nib-dasar",
     "tujuan": "nib",
     "judul": "Mengurus NIB",
-    "ringkasan": "[ISI dari sumber resmi]",
-    "langkah": ["[ISI dari sumber resmi]"],
-    "dokumen": [{ "id": "[ISI id dokumen]", "nama": "[ISI dari sumber resmi]" }],
-    "sumber": [
+    "ringkasan": "NIB adalah Nomor Induk Berusaha yang terbit lewat situs OSS milik pemerintah. Pengurusannya tidak dikenakan biaya. Panduan ini untuk usaha perseorangan skala mikro berisiko rendah, yaitu nilai investasi maksimal Rp1 miliar dan pendapatan setahun tidak lebih dari Rp2 miliar.",
+    "langkah": [
+      "Buka oss.go.id, klik DAFTAR, pilih jenis pelaku usaha, lalu isi NIK dan email. Masukkan kode verifikasi dari email, buat kata sandi, dan lengkapi profil sesuai KTP elektronik.",
+      "Klik MASUK, buka menu Perizinan Berusaha, pilih Kelola Usaha, lalu Lokasi Usaha.",
+      "Pilih Tambah Lokasi, lalu Tambah Posisi Lokasi. Centang permohonan persyaratan dasar dengan kategori Mikro Rendah.",
+      "Tentukan titik lokasi di peta, isi luas lahan dan alamat lengkap, unggah dokumen lokasi administratif dan foto tampak depan, lalu klik Simpan Posisi Lokasi.",
+      "Kembali ke Kelola Usaha, pilih Kegiatan Usaha, lalu Tambah Kegiatan Usaha. Pilih lokasi yang tadi disimpan dan jawab pertanyaannya.",
+      "Pilih jenis kegiatan, bidang usaha (KBLI), dan ruang lingkupnya, lalu klik Tambah Bidang Usaha. Isi nama usaha dan jawab pertanyaan soal lahan.",
+      "Baca dan centang Pernyataan Mandiri, lalu klik Proses. Cek statusnya secara berkala. Setelah terbit, buka tab Perizinan Berusaha dan klik Lanjut.",
+      "Isi perkiraan mulai beroperasi, data investasi, modal kerja 3 bulan, sumber pembiayaan, tenaga kerja, serta produk atau jasa.",
+      "Periksa hasil risiko usaha, lalu jawab pertanyaan soal persetujuan lingkungan. Kalau belum punya, ikuti proses di OSS dan Amdalnet sampai persetujuannya terbit.",
+      "Buka lagi tab Perizinan Berusaha, klik Lanjut, dan centang Pernyataan Mandiri. Periksa draf NIB, lalu klik Terbitkan."
+    ],
+    "dokumen": [
       {
-        "judul": "[nama halaman resmi]",
-        "url": "[URL resmi, diverifikasi]",
-        "diverifikasiPada": "2026-12-DD"
+        "id": "ktp",
+        "nama": "KTP elektronik (untuk NIK dan data diri)"
+      },
+      {
+        "id": "email",
+        "nama": "Email aktif"
+      },
+      {
+        "id": "npwp",
+        "nama": "NPWP pribadi (kalau belum punya, bisa diajukan saat mengisi data di OSS)"
+      },
+      {
+        "id": "lokasi",
+        "nama": "Dokumen lokasi administratif dan foto tampak depan tempat usaha"
+      },
+      {
+        "id": "data-usaha",
+        "nama": "Data usaha: nama, alamat, luas lahan, nilai investasi, modal kerja 3 bulan, dan jumlah tenaga kerja"
+      },
+      {
+        "id": "data-produk",
+        "nama": "Data produk atau jasa: jenis dan kapasitas per tahun"
       }
     ],
-    "catatan": "Persyaratan dapat berubah. Periksa ulang di situs resmi."
+    "sumber": [
+      {
+        "judul": "OSS: Pengajuan Perizinan Berusaha Skala Mikro Rendah",
+        "url": "https://oss.go.id/id/panduan/691013fe842735f0df698830",
+        "diverifikasiPada": "2026-12-26"
+      },
+      {
+        "judul": "OSS: Pendaftaran Hak Akses OSS RBA (UMK)",
+        "url": "https://oss.go.id/id/panduan/635970086345c7d71a814496",
+        "diverifikasiPada": "2026-12-26"
+      },
+      {
+        "judul": "Peraturan Menteri Investasi dan Hilirisasi Nomor 5 Tahun 2025 (Pasal 32 dan 33)",
+        "url": "https://jdih-storage.bkpm.go.id/jdih/jdih/2025Permeninvesthil005-.pdf",
+        "diverifikasiPada": "2026-12-26"
+      },
+      {
+        "judul": "OSS: Perizinan UMK Perseorangan melalui Aplikasi OSS Indonesia",
+        "url": "https://oss.go.id/id/panduan/635970086345c7d71a814499",
+        "diverifikasiPada": "2026-12-26"
+      },
+      {
+        "judul": "BKPM: Standar Pelayanan Penerbitan NIB di Sistem OSS",
+        "url": "https://bkpm.go.id/id/info/pengumuman/standar-pelayanan-penerbitan-nib-di-sistem-oss",
+        "diverifikasiPada": "2026-12-26"
+      }
+    ],
+    "catatan": "BPJS Kesehatan dan BPJS Ketenagakerjaan diisi kalau sudah punya. Kalau skala atau risiko usahanya berbeda, langkahnya juga berbeda. Lihat panduan lain di oss.go.id. Persyaratan dapat berubah. Periksa ulang di situs resmi."
   }
 ]

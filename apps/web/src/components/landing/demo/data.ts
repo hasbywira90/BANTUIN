@@ -71,11 +71,11 @@ export const CONTOH_CATETIN: readonly ContohCatetin[] = [
 /** Contoh hanya memakai dua tanggal: hari ini dan kemarin. */
 export const namaHari = (tanggal: string) => (tanggal === HARI_INI ? 'Hari ini' : 'Kemarin');
 
-/** Jawaban Cilin atas pertanyaan hero. Labanya dari `susunLaporan`, bukan dari AI. */
-export function kabarUntung(laba: number, tanggal: string = HARI_INI): string {
+/** Kabar sisa uang hari itu dari `susunLaporan`, bukan dari AI. Bukan untung: modalnya tidak diketahui. */
+export function kabarSisa(sisa: number, tanggal: string = HARI_INI): string {
   const hari = namaHari(tanggal);
-  if (laba > 0) return `Untung ${hari.toLowerCase()} ${rupiah(laba)}, Kak.`;
-  if (laba < 0) return `${hari} masih minus ${rupiah(-laba)}, Kak.`;
+  if (sisa > 0) return `Sisa uang ${hari.toLowerCase()} ${rupiah(sisa)}, Kak.`;
+  if (sisa < 0) return `${hari} masih minus ${rupiah(-sisa)}, Kak.`;
   return '';
 }
 

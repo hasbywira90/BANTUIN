@@ -59,7 +59,7 @@ export function mejaKasir(k: Keadaan['catetin']): Benda {
     laci,
     taruh(tulisanKasir(), 3.24, 3.365, 0.56),
     taruh(
-      layarKasir(k.laporan.jumlahTransaksi > 0 ? rupiahRingkas(k.laporan.labaBersih) : null),
+      layarKasir(k.laporan.jumlahTransaksi > 0 ? rupiahRingkas(k.laporan.selisihKas) : null),
       4.04,
       2.765,
       1.9,

@@ -69,6 +69,8 @@ describe('POST /api/ai/siapin/ask', () => {
     expect(res.body.sumber).toEqual([sumberResmi]);
     expect(res.body.yakin).toBe(true);
     expect(penyedia.panggilan[0]?.user).toContain('<konteks>');
+    expect(penyedia.panggilan[0]?.system).toContain('Kamu adalah Cilin,');
+    expect(penyedia.panggilan[0]?.system).not.toMatch(/kancil/i);
   });
 
   it('tanpa sumber terverifikasi, jawaban tidak boleh yakin', async () => {
@@ -94,5 +96,27 @@ describe('POST /api/ai/siapin/ask', () => {
       .send({ pertanyaan: 'Syarat mengajukan KUR apa?', tujuan: 'kur' });
     expect(res.status).toBe(200);
     expect(res.body).toMatchObject({ yakin: false, sumber: [] });
+  });
+
+  it('produksi: draf yang belum diverifikasi tidak dikirim ke AI', async () => {
+    const draf: EntriKb = {
+      ...kbUji[0]!,
+      dokumen: [{ id: 'ktp', nama: 'KTP' }],
+      sumber: [{ ...sumberResmi, diverifikasiPada: '2026-12-DD' }],
+    };
+    const tanya = async (entri: EntriKb) => {
+      const penyedia = new PenyediaTiruan([{ jawaban: 'x', yakin: false, sumber: [] }]);
+      const { app } = appUji({ penyedia, kb: [entri], konfigurasi: { produksi: true } });
+      const res = await request(app)
+        .post('/api/ai/siapin/ask')
+        .send({ pertanyaan: 'Cara daftar NIB?', tujuan: 'nib' });
+      return { body: res.body, panggilan: penyedia.panggilan.length };
+    };
+    expect(await tanya(draf)).toEqual({
+      body: { jawaban: JAWABAN_TIDAK_YAKIN, yakin: false, sumber: [] },
+      panggilan: 0,
+    });
+    // Pembanding: entri yang sama dengan tanggal lengkap tetap dipakai.
+    expect((await tanya({ ...draf, sumber: [sumberResmi] })).panggilan).toBe(1);
   });
 });

@@ -10,7 +10,7 @@ import { Chip } from '../../umum/Chip.js';
 import { Tombol } from '../../umum/Tombol.js';
 import { rupiah } from '../../../lib/format.js';
 import { AngkaAnimasi } from './AngkaAnimasi.js';
-import { CONTOH_CATETIN, HARI_INI, kabarUntung, namaHari, type ContohCatetin } from './data.js';
+import { CONTOH_CATETIN, HARI_INI, kabarSisa, namaHari, type ContohCatetin } from './data.js';
 import { KerangkaTab } from './KerangkaTab.js';
 
 const JEDA_BERPIKIR = 700;
@@ -35,7 +35,7 @@ export function TabCatetin() {
   const [pesan, setPesan] = useState<Pesan[]>([
     {
       peran: 'cilin',
-      teks: 'Ketuk cerita Bu Rina di bawah, nanti ketahuan untungnya.',
+      teks: 'Ketuk cerita Bu Rina di bawah, nanti ketahuan sisa uangnya.',
     },
   ]);
   const [berpikir, setBerpikir] = useState(false);
@@ -67,7 +67,7 @@ export function TabCatetin() {
     }
     const semua = [...tersimpan, ...baru];
     const tanggal = hariTerakhir(semua);
-    const kabar = kabarUntung(susunLaporan(semua, 'harian', tanggal).labaBersih, tanggal);
+    const kabar = kabarSisa(susunLaporan(semua, 'harian', tanggal).selisihKas, tanggal);
     setTersimpan(semua);
     setDraf(null);
     tambah({
@@ -162,9 +162,9 @@ export function TabCatetin() {
               </dd>
             </div>
             <div className="demo-untung">
-              <dt>Untung</dt>
+              <dt>Sisa uang</dt>
               <dd>
-                <AngkaAnimasi nilai={harian.labaBersih} testId="demo-untung" />
+                <AngkaAnimasi nilai={harian.selisihKas} testId="demo-sisa" />
               </dd>
             </div>
           </dl>

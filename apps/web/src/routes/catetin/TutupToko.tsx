@@ -2,16 +2,11 @@ import { ArrowClockwiseIcon as ArrowClockwise } from '@phosphor-icons/react/dist
 import { CopyIcon as Copy } from '@phosphor-icons/react/dist/csr/Copy';
 import { StorefrontIcon as Storefront } from '@phosphor-icons/react/dist/csr/Storefront';
 import { WarningCircleIcon as WarningCircle } from '@phosphor-icons/react/dist/csr/WarningCircle';
-import {
-  normalisasiItem,
-  pilihAndalan,
-  rekapPenjualan,
-  susunLaporan,
-  type Andalan,
-} from '@bantuin/shared';
+import { normalisasiItem, pilihAndalan, type Andalan } from '@bantuin/shared';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useId, useState } from 'react';
 import { Link } from 'react-router';
+import { RingkasKas, RingkasUntung } from '../../components/catetin/RingkasUang.js';
 import { SheetKonfirmasi } from '../../components/catetin/SheetKonfirmasi.js';
 import { drafDariTerurai, keTransaksi, type DrafTransaksi } from '../../components/catetin/draf.js';
 import { BilahInputChat } from '../../components/cilin/BilahInputChat.js';
@@ -22,7 +17,7 @@ import { PenandaAI } from '../../components/umum/PenandaAI.js';
 import { Tombol } from '../../components/umum/Tombol.js';
 import { useToast } from '../../components/umum/Toast.js';
 import { db } from '../../db/db.js';
-import { hppPerNama } from '../../db/hpp.js';
+import { muatKeuangan } from '../../db/keuangan.js';
 import { ambilProfil } from '../../db/profil.js';
 import { useAI } from '../../hooks/useAI.js';
 import { useDaring } from '../../hooks/useDaring.js';
@@ -51,20 +46,7 @@ export function teksAlasanAndalan(a: Andalan): string {
 export function TutupToko() {
   const tanggal = hariIni();
   const [selesai, setSelesai] = useState(() => sudahTutupToko(tanggal));
-  const data = useLiveQuery(async () => {
-    const [transaksi, hpp] = await Promise.all([
-      db.transaksi.where('tanggal').equals(tanggal).toArray(),
-      hppPerNama(),
-    ]);
-    const hppAngka = new Map([...hpp].map(([k, v]) => [k, v.hppPerUnit]));
-    const rekap = rekapPenjualan(transaksi, tanggal, hppAngka);
-    return {
-      laporan: susunLaporan(transaksi, 'harian', tanggal),
-      rekap,
-      andalan: pilihAndalan(rekap),
-      hpp,
-    };
-  }, [tanggal]);
+  const data = useLiveQuery(() => muatKeuangan('harian', tanggal), [tanggal]);
 
   const tutup = () => {
     tandaiTutupToko(tanggal);
@@ -72,7 +54,8 @@ export function TutupToko() {
   };
 
   if (!data) return null;
-  const { laporan, rekap, andalan } = data;
+  const { laporan, rekap, untung } = data;
+  const andalan = pilihAndalan(rekap);
   const produkAndalan = andalan ? data.hpp.get(normalisasiItem(andalan.produk.item)) : undefined;
 
   return (
@@ -99,23 +82,8 @@ export function TutupToko() {
             ))}
           </ul>
         )}
-        <dl className="ringkas-hari">
-          <div>
-            <dt>Masuk</dt>
-            <dd className="uang">{rupiah(laporan.pemasukan)}</dd>
-          </div>
-          <div>
-            <dt>Keluar</dt>
-            <dd className="uang">{rupiah(laporan.pengeluaran)}</dd>
-          </div>
-          <div>
-            <dt>{laporan.labaBersih >= 0 ? 'Untung bersih' : 'Rugi bersih'}</dt>
-            <dd className="uang" data-testid="untung-hari-ini">
-              {rupiah(Math.abs(laporan.labaBersih))}
-            </dd>
-          </div>
-        </dl>
-        <p className="teks-kecil teks-muted">{TEKS.pribadiTidakDihitung}</p>
+        <RingkasUntung untung={untung} />
+        <RingkasKas laporan={laporan} />
         <TambahCatatan />
       </Kartu>
 

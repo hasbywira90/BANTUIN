@@ -36,11 +36,11 @@ export const DEMO_PARSE: ContohDemo<ParseReq, ParseRes> = {
 export const DEMO_EXPLAIN: ContohDemo<ExplainReq, ExplainRes> = {
   masukan: {
     jenis: 'laporan',
-    angka: { pemasukan: 520_000, pengeluaran: 122_000, labaBersih: 398_000, jumlahHari: 7 },
+    angka: { pemasukan: 520_000, pengeluaran: 122_000, selisihKas: 398_000, jumlahHari: 7 },
     konteks: { periode: 'mingguan' },
   },
   respons: {
     penjelasan:
-      'Minggu ini uang masuk Rp520.000 dan keluar Rp122.000, jadi untung bersih Rp398.000, Kak. Mantap, catatan 7 hari ini sudah menunjukkan usaha Kakak untung.',
+      'Minggu ini uang masuk Rp520.000 dan keluar Rp122.000, jadi sisa uangnya Rp398.000, Kak. Ini belum tentu untung, karena belanja stok ikut terhitung. Hitung HPP biar untungnya kelihatan ya.',
   },
 };

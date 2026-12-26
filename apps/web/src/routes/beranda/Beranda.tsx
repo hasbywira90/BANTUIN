@@ -8,8 +8,8 @@ import {
   mingguBerjalan,
   type HasilCekin,
   type KodeAksi,
-  type Laporan,
   type Minggu,
+  type Temuan,
 } from '@bantuin/shared';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { lazy, Suspense, useState } from 'react';
@@ -29,6 +29,7 @@ import { Tombol } from '../../components/umum/Tombol.js';
 import { useToast } from '../../components/umum/Toast.js';
 import '../../components/beranda/beranda.css';
 import { db } from '../../db/db.js';
+import { muatTemuan, type Keuangan } from '../../db/keuangan.js';
 import { cekinTerakhir } from '../../db/profil.js';
 import { kumpulkanFakta } from '../../hooks/useKemajuan.js';
 import { IkonModul } from '../../ilustrasi/ikon-modul.js';
@@ -98,10 +99,10 @@ function SapaanPertama() {
 function RingkasanBeranda() {
   const hari = hariIni();
   const awal = useLoaderData<typeof muatRingkasan>();
-  const laporan = useLiveQuery(
+  const keuangan = useLiveQuery(
     () => bacaMinggu(hari),
     [hari],
-    awal?.hari === hari ? awal.laporan : undefined,
+    awal?.hari === hari ? awal.keuangan : undefined,
   );
 
   return (
@@ -119,18 +120,18 @@ function RingkasanBeranda() {
           <Gear size={24} aria-hidden />
         </Link>
       </header>
-      {laporan === null ? (
+      {keuangan === null ? (
         <GagalBaca />
       ) : (
         <div className="beranda-kolom">
-          <BukuWarung laporan={laporan} />
+          <BukuWarung keuangan={keuangan} />
           <Pintasan sudah={sudahTutupToko(hari)} />
         </div>
       )}
-      {laporan && (
+      {keuangan && (
         <Aktivitas
           hari={hari}
-          laporan={laporan}
+          keuangan={keuangan}
           kosong={awal?.hari === hari && awal?.kosong === true}
         />
       )}
@@ -150,21 +151,40 @@ function GagalBaca() {
 
 /** Tanggal pembuatan pertama serta jejak tugas mencakup semua minggu, termasuk data pribadi.
  * Riwayat ini tidak ikut menentukan angka buku kas. */
-async function bacaAktivitas() {
-  const [riwayat, cekin] = await Promise.all([db.transaksi.toArray(), cekinTerakhir()]);
+async function bacaAktivitas(hari: string) {
+  const [riwayat, cekin, temuan] = await Promise.all([
+    db.transaksi.toArray(),
+    cekinTerakhir(),
+    muatTemuan(hari),
+  ]);
   const dataPertama = riwayat.reduce<string | null>(
     (min, t) => (min === null || t.dibuatPada < min ? t.dibuatPada : min),
     null,
   );
   const terdeteksi = cekin ? aksiTerdeteksi(await kumpulkanFakta(riwayat)) : new Set<KodeAksi>();
-  return { cekin, dataPertama, terdeteksi };
+  return { cekin, dataPertama, terdeteksi, temuan };
 }
 
-function Aktivitas({ hari, laporan, kosong }: { hari: string; laporan: Laporan; kosong: boolean }) {
+const AKTIVITAS_KOSONG = {
+  cekin: undefined,
+  dataPertama: null,
+  terdeteksi: new Set<KodeAksi>(),
+  temuan: [] as Temuan[],
+};
+
+function Aktivitas({
+  hari,
+  keuangan,
+  kosong,
+}: {
+  hari: string;
+  keuangan: Keuangan;
+  kosong: boolean;
+}) {
   const data = useLiveQuery(
-    () => bacaAktivitas().catch(() => null),
-    [],
-    kosong ? { cekin: undefined, dataPertama: null, terdeteksi: new Set<KodeAksi>() } : undefined,
+    () => bacaAktivitas(hari).catch(() => null),
+    [hari],
+    kosong ? AKTIVITAS_KOSONG : undefined,
   );
   if (data === null) return <GagalBaca />;
   if (!data)
@@ -173,14 +193,14 @@ function Aktivitas({ hari, laporan, kosong }: { hari: string; laporan: Laporan; 
         Memuat saran Cilin…
       </p>
     );
-  const { cekin, terdeteksi, dataPertama } = data;
+  const { cekin, terdeteksi, dataPertama, temuan } = data;
   const minggu = cekin ? mingguBerjalan(cekin.dibuatPada.slice(0, 10), hari) : 1;
-  const saran = pilihSaran(cekin?.rencana ?? null, terdeteksi, minggu);
+  const saran = pilihSaran(cekin?.rencana ?? null, terdeteksi, minggu, temuan);
   return (
     <>
       <div className="beranda-kolom">
         {cekin && <Rencana cekin={cekin} minggu={minggu} terdeteksi={terdeteksi} />}
-        <SaranCilin saran={saran} adaPenjualan={laporan.pemasukan > 0} />
+        <SaranCilin saran={saran} adaPenjualan={keuangan.laporan.pemasukan > 0} />
       </div>
       <PengingatEkspor dataPertama={dataPertama} />
       <nav className="modul-beranda" aria-labelledby="judul-modul">

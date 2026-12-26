@@ -6,9 +6,13 @@ import type { Minggu } from '../../schemas/cekin/data.js';
 import { keNomorHari } from '../umum/tanggal.js';
 import { JUMLAH_MINGGU, type KodeAksi } from './aksi.js';
 
+/** Syarat CAT-A1: banyaknya hari penjualan tercatat. */
+export const HARI_CATAT_PENJUALAN = 7;
+
 /** Fakta dari data lokal yang dipakai untuk mendeteksi aksi selesai. */
 export interface FaktaKemajuan {
-  adaTransaksi: boolean;
+  /** Jumlah tanggal berbeda yang punya catatan penjualan usaha. */
+  hariPenjualanTercatat: number;
   adaTransaksiChat: boolean;
   adaTransaksiPribadi: boolean;
   adaHpp: boolean;
@@ -23,8 +27,8 @@ export interface FaktaKemajuan {
 }
 
 /**
- * Aksi katalog yang terdeteksi selesai. CAT-A1 dianggap tercatat sejak transaksi pertama
- * (berkas tugas PR-004), agar pengguna langsung melihat kemajuan.
+ * Aksi katalog yang terdeteksi selesai. CAT-A1 ("selama 7 hari") baru selesai setelah penjualan
+ * tercatat di 7 tanggal berbeda.
  */
 export function aksiTerdeteksi(f: FaktaKemajuan): Set<KodeAksi> {
   const hasil = new Set<KodeAksi>();
@@ -34,7 +38,7 @@ export function aksiTerdeteksi(f: FaktaKemajuan): Set<KodeAksi> {
   tandai('RAM-A1', f.konten.deskripsi && f.konten.caption);
   tandai('RAM-A2', f.konten.wa);
   tandai('RAM-A3', f.konten.kalender);
-  tandai('CAT-A1', f.adaTransaksi);
+  tandai('CAT-A1', f.hariPenjualanTercatat >= HARI_CATAT_PENJUALAN);
   tandai('CAT-A2', f.adaTransaksiPribadi);
   tandai('CAT-A3', f.adaHpp);
   tandai('CAT-A4', f.adaHargaDibandingkan);

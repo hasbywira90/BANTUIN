@@ -4,19 +4,28 @@ import { CaretRightIcon as CaretRight } from '@phosphor-icons/react/dist/csr/Car
 import { CheckCircleIcon as CheckCircle } from '@phosphor-icons/react/dist/csr/CheckCircle';
 import { NotePencilIcon as NotePencil } from '@phosphor-icons/react/dist/csr/NotePencil';
 import { StorefrontIcon as Storefront } from '@phosphor-icons/react/dist/csr/Storefront';
-import type { Laporan } from '@bantuin/shared';
 import { Link } from 'react-router';
+import type { Keuangan } from '../../db/keuangan.js';
 import { rupiah } from '../../lib/format.js';
+import { labelSelisih } from '../catetin/RingkasUang.js';
 
-export function BukuWarung({ laporan }: { laporan: Laporan | undefined }) {
-  const terisi = laporan && laporan.jumlahTransaksi > 0;
-  const rugi = laporan && laporan.labaBersih < 0;
+/** Untung hanya ditulis bila modalnya diketahui; selain itu sisa uang, dengan label jujur. */
+function angkaMinggu({ laporan, untung }: Keuangan) {
+  if (untung.untung === null)
+    return { label: labelSelisih(laporan.selisihKas), nilai: laporan.selisihKas, tanpaHpp: 0 };
+  const nilai = Math.round(untung.untung);
+  // Lebih pendek dari label di laporan supaya sebaris dengan tautannya di HP.
+  const label = nilai < 0 ? 'Perkiraan rugi' : 'Perkiraan untung';
+  return { label, nilai, tanpaHpp: untung.tanpaHpp.length };
+}
+
+export function BukuWarung({ keuangan }: { keuangan: Keuangan | undefined }) {
+  const laporan = keuangan?.laporan;
+  const angka = keuangan && laporan!.jumlahTransaksi > 0 ? angkaMinggu(keuangan) : null;
   return (
     <section className="sampul-buku statistik-minggu" aria-labelledby="judul-buku">
       <div className="baris-buku">
-        <h2 id="judul-buku">
-          {terisi ? (rugi ? 'Rugi bersih' : 'Untung bersih') : 'Catatan'} minggu ini
-        </h2>
+        <h2 id="judul-buku">{angka?.label ?? 'Catatan'} minggu ini</h2>
         <Link to="/app/catetin/laporan" aria-label="Lihat laporan">
           Laporan <CaretRight size={16} weight="bold" aria-hidden />
         </Link>
@@ -25,12 +34,15 @@ export function BukuWarung({ laporan }: { laporan: Laporan | undefined }) {
         <div className="buku-memuat" role="status">
           <span className="sr-only">Memuat catatan minggu ini…</span>
         </div>
-      ) : terisi ? (
+      ) : angka ? (
         <>
           <p className="nominal-buku" data-testid="untung-minggu">
-            {rupiah(Math.abs(laporan.labaBersih))}
-            {!rugi && laporan.labaBersih > 0 && <span aria-hidden />}
+            {rupiah(Math.abs(angka.nilai))}
+            {angka.nilai > 0 && <span aria-hidden />}
           </p>
+          {angka.tanpaHpp > 0 && (
+            <p className="teks-kecil">Belum termasuk {angka.tanpaHpp} produk tanpa HPP</p>
+          )}
           <dl>
             <div>
               <dt>

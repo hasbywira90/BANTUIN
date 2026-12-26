@@ -1,6 +1,6 @@
-import { susunRencana, type KodeAksi } from '@bantuin/shared';
+import { susunRencana, type KodeAksi, type Temuan } from '@bantuin/shared';
 import { describe, expect, it } from 'vitest';
-import { perluPengingatEkspor, pilihSaran } from '../../components/beranda/saran.js';
+import { isiTemuan, perluPengingatEkspor, pilihSaran } from '../../components/beranda/saran.js';
 
 const rencana = susunRencana({
   pemasaran: 'prioritas',
@@ -29,6 +29,36 @@ describe('saran Cilin', () => {
         4,
       ),
     ).toEqual({ jenis: 'beres' });
+  });
+});
+
+describe('temuan dari catatan (UMU-11)', () => {
+  const rugi: Temuan = { jenis: 'harga_rugi', item: 'es teh', harga: 1_500, hppPerUnit: 1_926.25 };
+  const belum: Temuan = { jenis: 'belum_hpp', item: 'es teh' };
+
+  it('temuan mendahului langkah rencana', () => {
+    expect(pilihSaran(rencana, new Set(), 1, [rugi, belum])).toEqual({
+      jenis: 'temuan',
+      temuan: rugi,
+    });
+    expect(pilihSaran(rencana, new Set(), 1, [belum])).toEqual({ jenis: 'temuan', temuan: belum });
+  });
+
+  it('sebelum Cekin: masalah mendesak tampil, ajakan hitung HPP tidak menutupi Cekin', () => {
+    expect(pilihSaran(null, new Set(), 1, [rugi]).jenis).toBe('temuan');
+    expect(pilihSaran(null, new Set(), 1, [belum])).toEqual({ jenis: 'cekin' });
+  });
+
+  it('kalimat memuat angka dari kode dan tombol ke produknya', () => {
+    const isi = isiTemuan(rugi);
+    expect(isi.teks.replace(/\s/g, ' ')).toBe(
+      'Es teh dijual Rp 1.500, padahal modalnya Rp 1.926. Tiap laku malah rugi, Kak.',
+    );
+    expect(isi.ke).toBe('/app/catetin/hpp?produk=es+teh');
+    expect(isiTemuan({ jenis: 'penjualan_turun', persen: 30, andalan: 'keripik' })).toMatchObject({
+      ke: '/app/ramein?produk=keripik',
+      aksi: 'Bikin promo',
+    });
   });
 });
 

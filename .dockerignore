@@ -1,0 +1,14 @@
+# `.env` berisi kunci AI: tidak boleh ikut masuk ke image.
+.env
+.env.*
+.git
+.github
+.claude
+**/node_modules
+**/dist
+**/*.tsbuildinfo
+**/test-results
+**/playwright-report
+docs
+eval
+*.pdf

@@ -31,7 +31,7 @@ describe('alasan Kartu Kondisi', () => {
 });
 
 const faktaKosong: FaktaKemajuan = {
-  adaTransaksi: false,
+  hariPenjualanTercatat: 0,
   adaTransaksiChat: false,
   adaTransaksiPribadi: false,
   adaHpp: false,
@@ -49,9 +49,14 @@ describe('kemajuan rencana', () => {
     expect(aksiTerdeteksi(faktaKosong).size).toBe(0);
   });
 
-  it('transaksi pertama → CAT-A1; lewat chat → DIG-A2', () => {
-    const hasil = aksiTerdeteksi({ ...faktaKosong, adaTransaksi: true, adaTransaksiChat: true });
-    expect([...hasil].sort()).toEqual(['CAT-A1', 'DIG-A2']);
+  it('CAT-A1 baru selesai setelah 7 hari penjualan; lewat chat → DIG-A2', () => {
+    const pada = (hari: number) =>
+      [
+        ...aksiTerdeteksi({ ...faktaKosong, hariPenjualanTercatat: hari, adaTransaksiChat: true }),
+      ].sort();
+    expect(pada(1)).toEqual(['DIG-A2']);
+    expect(pada(6)).toEqual(['DIG-A2']);
+    expect(pada(7)).toEqual(['CAT-A1', 'DIG-A2']);
   });
 
   it('RAM-A1 butuh deskripsi dan caption; RAM-A4 tidak pernah otomatis', () => {

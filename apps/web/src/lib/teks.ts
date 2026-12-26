@@ -19,6 +19,7 @@ export const TEKS = {
   sebelumHapusSemua:
     'Semua catatan, produk, dan konten di HP ini akan terhapus dan tidak bisa dikembalikan. Sudah ekspor cadangan?',
   galatUmum: 'Wah, ada yang tidak beres. Coba lagi ya, Kak.',
+  kasBukanUntung: 'Belanja stok ikut terhitung keluar, jadi sisa uang belum tentu untung.',
   gagalSalin: 'Belum bisa menyalin otomatis, Kak. Blok teksnya, lalu salin sendiri ya.',
   pribadiTidakDihitung: 'Uang pribadi tidak dihitung.',
 } as const;

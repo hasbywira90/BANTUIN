@@ -1,0 +1,81 @@
+# CI BANTUIN (SDD 14.3, PR-006 bagian A). Tidak memakai kunci AI: semua uji berjalan tanpa jaringan AI.
+# Push ke main yang lolos semua cek langsung dipasang di VPS (docs/DEPLOY.md).
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # Pemasangan ke VPS tidak boleh terputus di tengah jalan.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  periksa:
+    name: Lint, tipe, uji, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm audit --audit-level=high
+
+      # Rilis diblokir bila ada berkas Siapin yang belum diperiksa tim (ADR-017).
+      # Hanya untuk main, agar pengembangan tidak terhambat.
+      - name: Basis pengetahuan Siapin sudah diverifikasi
+        if: github.ref == 'refs/heads/main' || github.base_ref == 'main'
+        run: node .github/workflows/periksa-kb.mjs
+
+  rahasia:
+    name: Pindai rahasia
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      VERSI: 8.30.1
+      SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Pasang gitleaks
+        run: |
+          berkas="gitleaks_${VERSI}_linux_x64.tar.gz"
+          curl -sSfLO "https://github.com/gitleaks/gitleaks/releases/download/v${VERSI}/${berkas}"
+          echo "${SHA256}  ${berkas}" | sha256sum -c -
+          tar -xzf "${berkas}" -C "${RUNNER_TEMP}" gitleaks
+      - run: '"${RUNNER_TEMP}/gitleaks" git . --redact --no-banner'
+
+  pasang:
+    name: Pasang di VPS
+    needs: [periksa, rahasia]
+    # Dilewati selama variabel VPS_HOST belum diisi di pengaturan repositori.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.VPS_HOST != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    steps:
+      - name: Jalankan deploy/pasang.sh di VPS
+        env:
+          VPS_HOST: ${{ vars.VPS_HOST }}
+          VPS_PORT: ${{ vars.VPS_PORT || '22' }}
+          VPS_KNOWN_HOSTS: ${{ vars.VPS_KNOWN_HOSTS }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          (umask 077 && printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/kunci)
+          ssh -i ~/.ssh/kunci -p "$VPS_PORT" -o BatchMode=yes -o StrictHostKeyChecking=yes -o ServerAliveInterval=30 \
+            "deploy@$VPS_HOST" "$GITHUB_SHA"

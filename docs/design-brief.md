@@ -191,7 +191,7 @@ Gambar utama hero sejak Phase E1. Keputusan teknisnya di ADR-022.
 |---|---|
 | Isi | Warung beratap genteng hijau dan kanopi oranye-putih; di dalamnya meja kasir dan buku kas, etalase es teh, papan kondisi usaha, dan rak berkas; Cilin di meja kasir; papan promosi, gerobak es teh, bangku, pot, dan kucing di depannya; papan nama Jl. Cilin di sudut. Benda yang mewakili modul: kasir (Catetin), papan kondisi (Cekin), papan promosi (Ramein), rak berkas (Siapin) |
 | Gaya | Bentuk membulat, satu warna per bidang, tanpa garis tepi dan tanpa tekstur gambar. Bayangan lembut dari satu matahari. Warnanya dari palet ilustrasi (`toko/tata.ts`) |
-| Tulisan | Nama usaha dan angkanya sama dengan demo: Rp5.000 per gelas dan untung Rp70.000 (diuji terhadap `DEMO_PARSE`) |
+| Tulisan | Nama usaha dan angkanya sama dengan demo: Rp5.000 per gelas dan sisa uang Rp70.000 (diuji terhadap `DEMO_PARSE`) |
 | Letak | Di bawah 900 px warung berada di bawah teks dan tombol. Mulai 900 px teks di kiri dan warung di kanan, boleh melewati wadah sampai 130 px. Tidak pernah ada teks di atas gambar |
 | Poster | Gambar diam dari adegan yang sama, sudut isometrik. Selalu tampil lebih dulu, dan tetap dipakai bila 3D tidak bisa atau tidak perlu dijalankan |
 | Kamera | Lensa sempit. Berayun ± 2,4° mendatar dan ± 0,7° tegak; tetikus menambah paling banyak 4,5° dan 2°. Tidak pernah berputar dan tidak menangkap gulir |
@@ -265,10 +265,10 @@ Jendela aplikasi selebar konten (maks 1120 px) yang menimpa bagian bawah hero.
 │ [Catetin] [Cekin] [Ramein] [Siapin]  ← tab modul                            │
 ├──────────────────────────────────────────────┬──────────────────────────────┤
 │ [Cilin] Ketuk cerita Bu Rina di bawah,       │ HASIL                        │
-│         nanti ketahuan untungnya.            │ Hari ini · 21 Des            │
+│         nanti ketahuan sisa uangnya.         │ Hari ini · 21 Des            │
 │                 ┌──────────────────────────┐ │ Masuk     Rp100.000          │
 │                 │jual 20 es teh 5 ribuan,  │ │ Keluar    Rp30.000           │
-│                 │beli gula 30 ribu         │ │ Untung    Rp70.000           │
+│                 │beli gula 30 ribu         │ │ Sisa uang Rp70.000           │
 │                 └──────────────────────────┘ │ [batang ▂▅]                  │
 │ [Cilin berpikir → berhasil]                  │                              │
 │ ┌ Aku catat begini, benar Kak? ───────────┐  │ Angka dihitung kode,         │
@@ -276,8 +276,8 @@ Jendela aplikasi selebar konten (maks 1120 px) yang menimpa bagian bawah hero.
 │ │ ↓ gula                  Rp30.000        │  │                              │
 │ │ ( Simpan 2 transaksi )  ( Batal )       │  │                              │
 │ └─────────────────────────────────────────┘  │                              │
-│ [Cilin] Beres! Sudah kucatat. Untung hari    │                              │
-│         ini Rp70.000, Kak.                   │                              │
+│ [Cilin] Beres! Sudah kucatat. Sisa uang      │                              │
+│         hari ini Rp70.000, Kak.              │                              │
 │ (jual 20 es teh 5 ribuan…) (beli tepung 50rb) (kemarin laku 12 brownies @35rb)│
 └──────────────────────────────────────────────┴──────────────────────────────┘
   Contoh data. Di aplikasi, kalimat bebasmu diproses AI dan selalu kamu cek dulu.
@@ -285,7 +285,7 @@ Jendela aplikasi selebar konten (maks 1120 px) yang menimpa bagian bawah hero.
 
 Aturan demo:
 - **Tidak memanggil AI dan tidak menyimpan apa pun.** Pengunjung memilih chip contoh kalimat (bukan mengetik bebas). Hasil urai diambil dari fixture yang sama dengan mode demo (API.md bagian 6), lalu diubah ke angka oleh `parseRupiah()` dan dihitung oleh fungsi laporan asli dari `packages/shared`. Jadi demo memperlihatkan logika sungguhan tanpa biaya dan tanpa risiko.
-- Urutan per kalimat: gelembung pengguna → Cilin *berpikir* 700 ms → kartu konfirmasi → **Simpan** → Cilin *berhasil* menyebut untungnya, panel Hasil diperbarui dengan animasi angka singkat. **Batal** membuang draf. Kalimat untung memakai angka dari fungsi laporan; bila rugi atau nol, kalimatnya mengikuti.
+- Urutan per kalimat: gelembung pengguna → Cilin *berpikir* 700 ms → kartu konfirmasi → **Simpan** → Cilin *berhasil* menyebut sisa uangnya, panel Hasil diperbarui dengan animasi angka singkat. **Batal** membuang draf. Kalimat sisa uang memakai angka dari fungsi laporan; bila minus atau nol, kalimatnya mengikuti.
 - Pesan dan kartu konfirmasi terbaru selalu digulir ke dalam panel, dan fokus pindah ke kartu konfirmasi, sehingga tombol Simpan langsung terlihat di semua ukuran layar.
 - Tab modul mengganti isi jendela:
 

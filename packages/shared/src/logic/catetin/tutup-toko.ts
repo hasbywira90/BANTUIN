@@ -3,7 +3,7 @@
  * besok. Semua angka dihitung di sini, bukan oleh AI.
  */
 import type { Transaksi } from '../../schemas/catetin/data.js';
-import { normalisasiItem } from './laporan.js';
+import { normalisasiItem, type Rentang } from './laporan.js';
 
 export type TransaksiRekap = Pick<
   Transaksi,
@@ -11,30 +11,29 @@ export type TransaksiRekap = Pick<
 >;
 
 export interface PenjualanItem {
-  /** Nama seperti ditulis pertama kali hari itu. */
+  /** Nama seperti ditulis pertama kali dalam rentang. */
   item: string;
   jumlah: number;
   pemasukan: number;
-  /** Rata-rata harga per unit hari itu (pemasukan / jumlah). */
+  /** Rata-rata harga per unit dalam rentang (pemasukan / jumlah). */
   hargaRataRata: number;
   /** Untung kotor `pemasukan − HPP × jumlah`; `null` bila HPP produk belum dihitung. */
   untung: number | null;
 }
 
 /**
- * Penjualan per item pada `tanggal`: hanya `masuk`, kategori `penjualan`, bukan pribadi.
+ * Penjualan per item dalam rentang (inklusif): hanya `masuk`, kategori `penjualan`, bukan pribadi.
  * `hppPerItem` dikunci dengan `normalisasiItem(nama)`. Urut: pemasukan terbesar dulu.
  */
 export function rekapPenjualan(
   transaksi: readonly TransaksiRekap[],
-  tanggal: string,
+  { mulai, selesai }: Rentang,
   hppPerItem: ReadonlyMap<string, number> = new Map(),
 ): PenjualanItem[] {
   const kelompok = new Map<string, { item: string; jumlah: number; pemasukan: number }>();
   for (const t of transaksi) {
-    if (t.tanggal !== tanggal || t.tipe !== 'masuk' || t.pribadi || t.kategori !== 'penjualan') {
-      continue;
-    }
+    if (t.tanggal < mulai || t.tanggal > selesai) continue;
+    if (t.tipe !== 'masuk' || t.pribadi || t.kategori !== 'penjualan') continue;
     const kunci = normalisasiItem(t.item);
     const k = kelompok.get(kunci) ?? { item: t.item.trim(), jumlah: 0, pemasukan: 0 };
     k.jumlah += t.jumlah;

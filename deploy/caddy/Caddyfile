@@ -1,0 +1,16 @@
+{
+	servers {
+		# VPS ber-IP bersama: semua koneksi datang dari gerbang penyedia (10.10.0.1). Alamat asli
+		# pengunjung dibaca dari Cloudflare, supaya batas laju berlaku per orang (docs/DEPLOY.md).
+		trusted_proxies static private_ranges
+		client_ip_headers CF-Connecting-IP
+	}
+}
+
+# HTTPS otomatis untuk DOMAIN, lalu diteruskan ke aplikasi.
+{$DOMAIN} {
+	encode zstd gzip
+	reverse_proxy app:3000 {
+		header_up X-Forwarded-For {client_ip}
+	}
+}

@@ -1,0 +1,24 @@
+/* Pengaturan: kode tombol untuk landing page (DESIGN 8.9). */
+.langkah-pasang {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0;
+  padding-left: var(--s-5);
+}
+
+.langkah-pasang code {
+  overflow-wrap: anywhere;
+}
+
+.kode-pasang {
+  max-height: var(--grafik-maks);
+  margin: 0;
+  padding: var(--s-3);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: var(--fs-kecil);
+  font-variant-ligatures: none;
+}

@@ -15,6 +15,8 @@ export * from './logic/catetin/transaksi.js';
 export * from './logic/catetin/laporan.js';
 export * from './logic/catetin/hpp.js';
 export * from './logic/catetin/tutup-toko.js';
+export * from './logic/catetin/untung.js';
+export * from './logic/catetin/temuan.js';
 
 // Cekin
 export * from './schemas/cekin/data.js';

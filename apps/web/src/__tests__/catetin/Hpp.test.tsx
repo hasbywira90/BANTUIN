@@ -147,3 +147,43 @@ describe('Kalkulator HPP (contoh SDD 7.3)', () => {
     expect(screen.getByText(/Langkah 1 dari 4/)).toBeInTheDocument();
   });
 });
+
+describe('HPP dari tautan ?produk=', () => {
+  const rute = (nama: string) => `/app/catetin/hpp?${new URLSearchParams({ produk: nama })}`;
+
+  it('produk yang pernah dihitung langsung terbuka di hasil, bahan tidak diketik ulang', async () => {
+    await db.produk.add({ id: 'p1', nama: 'Es teh', hargaJual: 1_500 });
+    await db.hpp.add({
+      id: 'h1',
+      produkId: 'p1',
+      hasilPerBatch: 20,
+      bahan: [
+        {
+          nama: 'Gula',
+          hargaBeli: 16_000,
+          jumlahBeli: 1,
+          satuanBeli: 'kg',
+          jumlahPakai: 2,
+          satuanPakai: 'kg',
+        },
+      ],
+      tenagaKerja: 8_000,
+      overhead: 0,
+      kemasanPerUnit: 0,
+      penyusutan: [],
+      markup: 0.5,
+      hppPerUnit: 2_000,
+      hargaSaran: 3_000,
+      dibuatPada: '2026-12-22T09:00:00.000+07:00',
+    });
+    renderDiRute(<Hpp />, rute('es teh'), '/app/catetin/hpp');
+    expect(await screen.findByText(/Langkah 4 dari 4/)).toBeInTheDocument();
+    expect(screen.getByText(/Harga jual Kakak di bawah modal per produk/)).toBeInTheDocument();
+  });
+
+  it('produk baru: nama sudah terisi di langkah 1', async () => {
+    renderDiRute(<Hpp />, rute('keripik'), '/app/catetin/hpp');
+    expect(await screen.findByLabelText('Nama produk')).toHaveValue('keripik');
+    expect(screen.getByText(/Langkah 1 dari 4/)).toBeInTheDocument();
+  });
+});

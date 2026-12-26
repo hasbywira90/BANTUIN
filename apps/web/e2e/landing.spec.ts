@@ -30,7 +30,7 @@ test('demo ponsel menempatkan semua pilihan dan draf sebelum hasil', async ({ pa
   await expect(panel.getByRole('button', { name: 'Simpan 2 transaksi' })).toBeVisible();
   await periksa();
   await panel.getByRole('button', { name: 'Simpan 2 transaksi' }).tap();
-  await expect(panel.getByTestId('demo-untung')).toHaveAttribute('data-nilai', '70000');
+  await expect(panel.getByTestId('demo-sisa')).toHaveAttribute('data-nilai', '70000');
 });
 
 test('hero → Coba BANTUIN membuka /app dalam satu klik (LAN-03)', async ({ page }) => {
@@ -81,7 +81,7 @@ test('demo Catetin: cerita es teh terjawab Rp70.000 dengan keyboard saja (LAN-06
   await expect(demo.getByRole('region', { name: 'Konfirmasi catatan' })).toBeFocused();
   await tabKe(demo.getByRole('button', { name: 'Simpan 2 transaksi' }));
   await page.keyboard.press('Enter');
-  await expect(demo.getByRole('log')).toContainText(/Untung hari ini Rp\s?70\.000, Kak\./);
+  await expect(demo.getByRole('log')).toContainText(/Sisa uang hari ini Rp\s?70\.000, Kak\./);
   expect(permintaanAi).toEqual([]);
 });
 
@@ -118,7 +118,7 @@ test('demo Catetin: chip → Simpan → Rp100.000/Rp30.000/Rp70.000, tanpa permi
   await expect(demo.getByTestId('demo-masuk')).toHaveAttribute('data-nilai', '100000');
   await expect(demo.getByTestId('demo-masuk')).toHaveText(/Rp\s?100\.000/);
   expect(teksAngka(await demo.getByTestId('demo-keluar').textContent())).toMatch(/Rp 30\.000/);
-  await expect(demo.getByTestId('demo-untung')).toHaveText(/Rp\s?70\.000/);
+  await expect(demo.getByTestId('demo-sisa')).toHaveText(/Rp\s?70\.000/);
   expect(permintaanAi).toEqual([]);
 });
 

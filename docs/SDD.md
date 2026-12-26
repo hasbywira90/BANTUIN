@@ -119,7 +119,7 @@ bantuin/
 │  └─ shared/                   # skema zod, tipe, fungsi murni (dipakai klien dan server)
 │     ├─ src/schemas/           # per modul: umum/ (dasar, data, api), catetin/, cekin/, ramein/, siapin/ (data.ts + api.ts);
 │     │                         #   pilihan.ts = daftar pilihan polos, dipakai formulir tanpa memuat zod
-│     ├─ src/logic/             # per modul: catetin/ (rupiah, transaksi, laporan, hpp), cekin/ (cekin, aksi), siapin/ (kb, kesiapan), umum/ (tanggal, ekspor)
+│     ├─ src/logic/             # per modul: catetin/ (rupiah, transaksi, laporan, untung, temuan, hpp, tutup-toko), cekin/ (cekin, aksi), siapin/ (kb, kesiapan), umum/ (tanggal, ekspor)
 │     ├─ src/kb/siapin/         # basis pengetahuan Siapin (JSON: nib, kur, pirt), dipakai server dan klien (ADR-017)
 │     ├─ src/demo/              # fixture mode demo (data murni) per modul: umum, catetin, cekin, ramein, siapin
 │     └─ src/__tests__/         # mengikuti modul: catetin/, cekin/, ramein/, siapin/, umum/ (tiap modul punya schemas.test.ts)
@@ -171,9 +171,10 @@ bantuin/
 └─ eval/
 │  ├─ parse.cases.json          # 30 kalimat uji + hasil yang diharapkan
 │  ├─ content.cases.json        # 10 produk tanpa klaim
-│  ├─ siapin.cases.json         # 10 pertanyaan di luar basis pengetahuan
-│  ├─ penilai.ts                # mengirim kasus lewat rute API sungguhan dan menilainya
-│  └─ run.ts                    # npm run eval: membaca .env, menulis last-run.md
+│  ├─ siapin.cases.json         # 10 pertanyaan di luar KB + 10 pembanding
+│  ├─ nilai.ts                  # penilaian (fungsi murni)
+│  ├─ run.ts                    # skrip evaluasi
+│  └─ last-run.md               # hasil terakhir
 ```
 
 ---
@@ -191,7 +192,7 @@ bantuin/
 | `/app/ramein` | Formulir terpandu, hasil, riwayat konten | |
 | `/app/siapin` | Checklist, panduan, Ringkasan Usaha | |
 | `/app/cilin` | Chat umum Cilin | |
-| `/app/pengaturan` | Ekspor, impor, hapus data, tentang | |
+| `/app/pengaturan` | Ekspor, impor, hapus data, tombol untuk landing page, tentang | |
 
 ### 5.2 Manajemen state
 
@@ -382,7 +383,7 @@ Mengubah teks uang bahasa Indonesia menjadi bilangan bulat. Dipakai setelah AI m
 
 Aturan:
 1. Huruf kecil; buang `rp`, `idr`, `.-`, dan spasi berlebih.
-2. Pola `angka + satuan`: `juta` atau `jt` = ×1.000.000; `ribu`, `rb`, `k` = ×1.000; `ribuan` = ×1.000.
+2. Pola `angka + satuan`: `juta` atau `jt` = ×1.000.000; `ribu`, `rb`, `k` = ×1.000; `ribuan` = ×1.000. Akhiran lisan `an` diabaikan (`2500an`, `10rb an`).
 3. Pemisah ribuan titik (`5.000`) dan desimal koma (`1,5 juta`). Bila ada satuan dan pecahan ≤ 2 digit, pecahan dianggap desimal. Tanpa satuan, tepat 3 digit setelah pemisah berarti ribuan.
 4. Kata bilangan (`satu` sampai `sembilan`, `sepuluh`, `sebelas`, `belas`, `puluh`, `ratus`, `ribu`, `juta`, `seribu` atau `seribuan`, `seratus`) ditafsirkan sampai 999.999.999.
 5. Hasil harus bilangan bulat ≥ 0; di luar rentang, atau tak terbaca, mengembalikan `null` (klien menandai baris untuk diperbaiki pengguna).
@@ -392,6 +393,7 @@ Kasus uji wajib (Vitest):
 | Masukan | Hasil |
 |---|---|
 | `"5 ribuan"` | 5000 |
+| `"2500an"` | 2500 |
 | `"5rb"` | 5000 |
 | `"5k"` | 5000 |
 | `"lima ribu"` | 5000 |
@@ -415,12 +417,27 @@ Kasus uji wajib (Vitest):
 // Hanya transaksi usaha (pribadi === false) dalam rentang tanggal
 pemasukan = Σ total   untuk tipe 'masuk'
 pengeluaran = Σ total untuk tipe 'keluar'
-labaBersih = pemasukan − pengeluaran
+selisihKas = pemasukan − pengeluaran        // sisa uang, BUKAN untung
+
+// Terpisah, dari HPP produk yang terjual dalam rentang yang sama
+perkiraanUntung = Σ (pemasukan item − jumlah × hppPerUnit)   untuk item yang punya HPP
 ```
 
 - Periode harian, mingguan (Senin sampai Minggu), dan bulanan menurut tanggal transaksi.
 - "5 pengeluaran terbesar" dikelompokkan per `item` (huruf kecil, spasi dirapikan) dan diurutkan menurun.
 - Total transaksi: bila `hargaSatuan` ada, `total = jumlah × hargaSatuan`. Bila pengguna menyebut total langsung, total itu dipakai dan `hargaSatuan = total / jumlah` hanya jika habis dibagi.
+- `perkiraanUntung` bernilai `null` bila belum ada item terjual yang punya HPP; antarmuka menulis "Belum ketahuan" dan menyebut item yang belum dihitung. Kedua angka tidak pernah digabung.
+
+**Temuan Cilin** (`cariTemuan` di `logic/catetin/temuan.ts`, PRD UMU-11), diurutkan dari yang paling mendesak:
+
+| Temuan | Syarat |
+|---|---|
+| `harga_rugi` | Produk yang terjual dalam 7 hari terakhir berharga di bawah HPP (status `rugi`, 7.3) |
+| `penjualan_turun` | Penjualan 7 hari penuh sampai kemarin turun ≥ 20% dari 7 hari sebelumnya, dan kedua sisi punya ≥ 4 hari berisi penjualan |
+| `harga_tipis` | Seperti `harga_rugi`, tetapi status `tipis` |
+| `belum_hpp` | Produk dengan pemasukan terbesar belum punya HPP |
+
+Kenaikan harga bahan tidak dideteksi karena transaksi tidak menyimpan satuan belanja; membandingkan totalnya akan memberi peringatan palsu.
 
 ### 7.3 HPP dan harga jual
 
@@ -572,7 +589,7 @@ interface AIProvider {
 | `content` | 0,8 | 1.200 |
 | `cekin/interpret` | 0 | 400 |
 | `cekin/plan` | 0,4 | 1.000 |
-| `siapin/ask` | 0,1 | 700 |
+| `siapin/ask` | 0,1 | 900 |
 | `siapin/summary` | 0,4 | 500 |
 | `chat` | 0,5 | 400 |
 
@@ -583,7 +600,7 @@ Semua prompt berbahasa Indonesia, disimpan berversi di `apps/api/src/ai/prompts/
 **Blok persona (ringkas, dipakai di semua prompt):**
 
 ```
-Kamu adalah Cilin, kancil kecil yang cerdik dan ramah, asisten untuk pemilik UMKM di Indonesia.
+Kamu adalah Cilin, asisten yang cerdik dan ramah untuk pemilik UMKM di Indonesia.
 Gaya: bahasa Indonesia sehari-hari, kalimat pendek, menyapa dengan "Kak", sabar, tidak menggurui.
 Aturan keras:
 - Jangan menghitung angka. Angka yang kamu terima sudah dihitung; sebut apa adanya.
@@ -613,7 +630,7 @@ Tugas: ekstrak transaksi usaha dari kalimat pengguna.
 
 **Prompt `content` (inti):** tulis atas nama penjual untuk calon pembelinya, tanpa menyebut Cilin; tulis sesuai `jenis` yang diminta; nada bahasa sesuai `nada`; hanya gunakan fakta dari `produk`; klaim hanya dari `klaimDiberikanPengguna`; larang kata "terlaris", "terbaik", "asli", "halal", "BPOM", "tanpa pengawet" kecuali ada di klaim pengguna; kalender 7 hari harus bervariasi (maksimal 2 hari berjenis `promo`); hari `testimoni` hanya mengajak pembeli bercerita, tidak pernah menulis nama, kutipan, atau pendapat pembeli.
 
-**Prompt `siapin/ask` (inti):** jawab hanya dari `<konteks>` (potongan basis pengetahuan). Jika konteks tidak memuat jawaban, set `yakin=false`, jawab bahwa kamu belum yakin, dan sarankan memeriksa situs resmi. Selalu sertakan `sumber` dari potongan yang dipakai.
+**Prompt `siapin/ask` (inti):** jawab hanya dari `<konteks>` (potongan basis pengetahuan). Jika konteks tidak memuat jawaban, set `yakin=false`, jawab bahwa kamu belum yakin, dan sarankan memeriksa situs resmi. Jawab hanya yang ditanyakan; untuk pertanyaan umum "perlu apa aja", sebutkan syarat kelayakan dan semua `dokumen`. Selalu sertakan `sumber` dari potongan yang dipakai.
 
 **Prompt `cekin/plan` (inti):** terima profil, status area, dan daftar aksi terpilih (ID tetap). Tulis `ringkasan` (≤ 2 kalimat, menyemangati, tanpa janji hasil) dan satu `alasan` (≤ 20 kata) per ID aksi. Dilarang menambah, menghapus, atau mengubah aksi.
 
@@ -635,9 +652,9 @@ Dengan `DEMO_MODE=true` (atau saat `quota_exceeded`/`ai_unavailable` pada alur d
 `npm run eval` menjalankan:
 - `eval/parse.cases.json`: 30 kalimat (format uang beragam, beberapa transaksi per kalimat, kata "kemarin", transaksi pribadi, dan **kalimat ambigu**). Menghitung akurasi per field (tipe, item, jumlah, total setelah `parseRupiah`, pribadi). **Target ≥ 90%**. Kalimat ambigu dinilai benar bila `perluKlarifikasi` terisi.
 - `eval/content.cases.json`: 10 produk tanpa klaim. Lulus bila **nol** kata terlarang muncul.
-- `eval/siapin.cases.json`: 10 pertanyaan di luar basis pengetahuan harus menghasilkan `yakin=false`.
-
-Semua kasus dikirim lewat rute API yang dipakai aplikasi, dengan jeda 5 detik agar muat di kuota gratis Gemini. Jawaban mode demo dihitung gagal. Satu putaran memakan sekitar lima menit.
+- Tugas Siapin: 10 pertanyaan di luar basis pengetahuan harus menghasilkan `yakin=false`. Sebagai pembanding, 10 pertanyaan yang ada di basis pengetahuan diperiksa faktanya (`harusAda`, `tidakBoleh`), supaya AI yang selalu menolak atau membalik syarat ikut ketahuan.
+- Konten dinilai pada hasil akhir dan pada keluaran mentah AI, karena server menyaring kata terlarang.
+- Bila layanan AI gagal di tengah jalan, hasil tidak disimpan.
 
 Hasil evaluasi disimpan di `eval/last-run.md` dan dirujuk di README sebagai bukti kualitas.
 
@@ -684,7 +701,7 @@ Dibuat di klien dari data Catetin: rata-rata pemasukan bulanan, jumlah bulan ter
 | Ancaman | Kontrol |
 |---|---|
 | Kunci API bocor | Kunci hanya di variabel lingkungan server; `.env` di `.gitignore`; pemindaian rahasia (`gitleaks`) di CI dan sebelum repositori dijadikan publik; **jangan pernah** menaruh kunci di kode klien atau `VITE_*` |
-| Penyalahgunaan endpoint AI | Batas laju, anggaran harian, batas ukuran isi, CORS daftar putih asal (`ALLOWED_ORIGIN`). Di balik proxy hosting, set `app.set('trust proxy', 1)` agar batas laju membaca IP asli, bukan IP proxy |
+| Penyalahgunaan endpoint AI | Batas laju, anggaran harian, batas ukuran isi, CORS daftar putih asal (`ALLOWED_ORIGIN`). Di balik proxy hosting, set `app.set('trust proxy', 1)` agar batas laju membaca IP asli, bukan IP proxy. Di VPS ber-IP bersama, IP asli dibaca Caddy dari `CF-Connecting-IP`. Header ini bisa dipalsukan bila Cloudflare dilewati, jadi anggaran harian tetap menjadi batas terakhir |
 | Injeksi prompt | Teks pengguna dibungkus penanda dan diperlakukan sebagai data; keluaran harus lolos skema; `niat` daftar putih; server tidak menjalankan aksi atas permintaan teks |
 | XSS | Semua teks dirender sebagai teks; tidak ada `dangerouslySetInnerHTML`; CSP ketat |
 | Kebocoran data | Log server hanya memuat metode, jalur, status, durasi, dan kode galat; **tidak** memuat isi permintaan atau respons |
@@ -750,6 +767,8 @@ Bila video demo dibenamkan dari YouTube, tambahkan `frame-src https://www.youtub
 | **A (disarankan)** | Satu layanan Node yang menyajikan API dan berkas statis hasil build | Paling sederhana; satu URL; periksa kebijakan layanan gratis (tidur saat tidak dipakai) |
 | B | Frontend statis di hosting statis, API sebagai fungsi serverless | Tidak ada proses yang tidur, tetapi konfigurasi lebih banyak |
 
+Dipilih opsi A di VPS Ubuntu 24.04: `Dockerfile` dan `compose.yaml` menjalankan aplikasi di belakang Caddy yang mengurus HTTPS. Langkahnya ada di [DEPLOY.md](DEPLOY.md).
+
 Siapkan tautan aplikasi **dan** cadangan rekaman video demo agar penilaian tidak bergantung pada satu layanan.
 
 ### 14.2 Variabel lingkungan (`.env.example`)
@@ -764,10 +783,11 @@ Siapkan tautan aplikasi **dan** cadangan rekaman video demo agar penilaian tidak
 | `DEMO_MODE` | `false` | `true` memakai jawaban tersimpan |
 | `DAILY_AI_BUDGET` | `500` | Batas permintaan AI per hari |
 | `VITE_API_BASE` | `/api` | Basis URL API di klien (bukan rahasia) |
+| `DOMAIN` | `bantuin.example` | Domain di VPS, dipakai Caddy untuk HTTPS |
 
 ### 14.3 CI (`.github/workflows/ci.yml`)
 
-Langkah: pasang dependensi → `lint` → `typecheck` → `test` (unit dan kontrak) → `build` → `gitleaks` → `npm audit --audit-level=high`. Evaluasi AI dijalankan manual (membutuhkan kunci) dan hasilnya disimpan di `eval/last-run.md`.
+Langkah: pasang dependensi → `lint` → `typecheck` → `test` (unit dan kontrak) → `build` → `gitleaks` → `npm audit --audit-level=high`. Khusus `main`, CI gagal bila ada entri Siapin yang belum terverifikasi (`periksa-kb.mjs`). Push ke `main` yang lolos semuanya langsung dipasang di VPS lewat `deploy/pasang.sh` ([DEPLOY.md](DEPLOY.md) langkah 7). Evaluasi AI dijalankan manual (membutuhkan kunci) dan hasilnya disimpan di `eval/last-run.md`.
 
 ---
 

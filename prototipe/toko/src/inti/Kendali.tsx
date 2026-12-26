@@ -47,7 +47,7 @@ const Baris = ({ label, children }: { label: string; children: ReactNode }) => (
 
 function Isi({ k, id }: { k: Keadaan; id: ObjekId }) {
   if (id === 'catetin' && k.catetin.baris.length > 0) {
-    const { pemasukan, pengeluaran, labaBersih } = k.catetin.laporan;
+    const { pemasukan, pengeluaran, selisihKas } = k.catetin.laporan;
     return (
       <>
         <ul className="rinci">
@@ -64,8 +64,8 @@ function Isi({ k, id }: { k: Keadaan; id: ObjekId }) {
         <dl className="rinci rinci-total">
           <Baris label="Uang masuk">{rupiah(pemasukan)}</Baris>
           <Baris label="Uang keluar">{rupiah(pengeluaran)}</Baris>
-          <Baris label={labaBersih < 0 ? 'Rugi hari ini' : 'Untung hari ini'}>
-            {rupiah(Math.abs(labaBersih))}
+          <Baris label={selisihKas < 0 ? 'Lebih banyak keluar' : 'Sisa uang hari ini'}>
+            {rupiah(Math.abs(selisihKas))}
           </Baris>
         </dl>
       </>

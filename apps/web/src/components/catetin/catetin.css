@@ -144,25 +144,12 @@
   & .angka-rugi {
     color: var(--warn-bg);
   }
-  & dl {
-    display: flex;
-    gap: var(--s-3);
-    flex-wrap: wrap;
-    margin: var(--s-4) 0 0;
-    padding-top: var(--s-3);
-    border-top: 1px solid color-mix(in srgb, var(--white) 35%, transparent);
-  }
-  & dl > div {
-    flex: 1 1 max-content;
-    max-width: 100%;
-  }
-  & dt {
-    font-size: var(--fs-kecil);
+  & .teks-muted {
     color: var(--green-50);
   }
-  & dd {
-    margin: 0;
-    font-weight: 700;
+  & a {
+    color: var(--white);
+    outline-color: var(--cream);
   }
 }
 .terbesar {

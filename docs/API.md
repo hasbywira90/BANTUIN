@@ -50,7 +50,7 @@ Server BANTUIN adalah **proxy AI tanpa status**. Server tidak punya basis data, 
 | `POST /api/ai/content` | Deskripsi, caption, teks WA, kalender | 4 KB | 0,8 | 1.200 | Ramein |
 | `POST /api/ai/cekin/interpret` | Tafsir kalimat bebas menjadi jawaban Cekin | 2 KB | 0 | 400 | Cekin |
 | `POST /api/ai/cekin/plan` | Ringkasan dan alasan per aksi rencana | 4 KB | 0,4 | 1.000 | Cekin |
-| `POST /api/ai/siapin/ask` | Tanya jawab berbasis basis pengetahuan | 1 KB | 0,1 | 700 | Siapin |
+| `POST /api/ai/siapin/ask` | Tanya jawab berbasis basis pengetahuan | 1 KB | 0,1 | 900 | Siapin |
 | `POST /api/ai/siapin/summary` | Narasi Ringkasan Usaha | 4 KB | 0,4 | 500 | Siapin |
 | `POST /api/ai/chat` | Chat umum Cilin dengan klasifikasi niat | 8 KB | 0,5 | 400 | Umum |
 
@@ -146,7 +146,7 @@ Klien mengirim angka yang **sudah dihitung**. AI hanya merangkai kalimat.
 export const ExplainReq = z.object({
   jenis: z.enum(['laporan', 'hpp']),
   angka: z.record(z.string().max(40), z.number()).refine(o => Object.keys(o).length <= 20),
-  // contoh laporan: { pemasukan, pengeluaran, labaBersih, jumlahHari }
+  // contoh laporan: { pemasukan, pengeluaran, selisihKas, jumlahHari, perkiraanUntung? }
   // contoh hpp:     { hppPerUnit, hargaSaran, hargaSekarang, markupSekarangPersen }
   konteks: z.object({
     periode: z.enum(['harian', 'mingguan', 'bulanan']).optional(),

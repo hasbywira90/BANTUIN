@@ -25,6 +25,25 @@ const transaksi = (ubah: Partial<Transaksi> = {}): Transaksi => ({
   ...ubah,
 });
 
+async function simpanHpp(nama: string, hargaJual: number, hppPerUnit: number) {
+  const produkId = buatId();
+  await db.produk.add({ id: produkId, nama, hargaJual });
+  await db.hpp.add({
+    id: buatId(),
+    produkId,
+    hasilPerBatch: 1,
+    bahan: [],
+    tenagaKerja: 0,
+    overhead: 0,
+    kemasanPerUnit: 0,
+    penyusutan: [],
+    markup: 0.5,
+    hppPerUnit,
+    hargaSaran: hppPerUnit * 2,
+    dibuatPada: waktuIso(),
+  });
+}
+
 beforeEach(async () => {
   await kosongkanDb();
   localStorage.setItem(KUNCI_SAPAAN, '1');
@@ -67,7 +86,7 @@ describe('Buku Warung', () => {
   });
 
   it('saat menunggu data tidak menampilkan nol atau menyimpulkan catatan kosong', () => {
-    renderDiRute(<BukuWarung laporan={undefined} />);
+    renderDiRute(<BukuWarung keuangan={undefined} />);
     expect(screen.getByText('Memuat catatan minggu ini…')).toBeInTheDocument();
     expect(screen.queryByText(/Belum ada|Rp/)).not.toBeInTheDocument();
   });
@@ -85,14 +104,29 @@ describe('Buku Warung', () => {
     renderDiRute(<Beranda />, '/app');
     const laba = await screen.findByTestId('untung-minggu');
     expect(laba).toHaveTextContent('2.500');
-    expect(screen.getByRole('heading', { name: 'Rugi bersih minggu ini' })).toBeVisible();
+    expect(screen.getByRole('heading', { name: 'Lebih banyak keluar minggu ini' })).toBeVisible();
     expect(screen.getByRole('link', { name: 'Lihat laporan' }).closest('dl')).toBeNull();
     await db.transaksi.update(penjualan.id, { total: 40000 });
     await waitFor(() => expect(laba).toHaveTextContent('25.000'));
-    expect(screen.getByRole('heading', { name: 'Untung bersih minggu ini' })).toBeVisible();
+    expect(screen.getByRole('heading', { name: 'Sisa uang minggu ini' })).toBeVisible();
     await db.transaksi.clear();
     expect(await screen.findByText('Belum ada catatan usaha.')).toBeVisible();
     expect(screen.queryByTestId('untung-minggu')).not.toBeInTheDocument();
+  });
+
+  it('dengan HPP menampilkan perkiraan untung, dan harga rugi menjadi saran pertama', async () => {
+    await simpanHpp('Roti', 2_000, 2_500);
+    await db.transaksi.bulkAdd([
+      transaksi({ jumlah: 10, total: 20_000 }),
+      transaksi({ item: 'Donat', total: 5_000 }),
+    ]);
+    renderDiRute(<Beranda />, '/app');
+    expect(await screen.findByRole('heading', { name: 'Perkiraan rugi minggu ini' })).toBeVisible();
+    expect(screen.getByTestId('untung-minggu')).toHaveTextContent('5.000');
+    expect(screen.getByText('Belum termasuk 1 produk tanpa HPP')).toBeVisible();
+    const saran = await screen.findByTestId('saran-cilin');
+    expect(saran).toHaveTextContent('Tiap laku malah rugi');
+    expect(within(saran).getByRole('link')).toHaveAttribute('href', '/app/catetin/hpp?produk=Roti');
   });
 
   it('pengingat cadangan tetap memakai tanggal pencatatan pertama di luar minggu ini', async () => {
@@ -121,12 +155,17 @@ describe('Buku Warung', () => {
       nyamanPonsel: 0,
     });
     await db.cekin.add(cekin);
-    await db.transaksi.add(transaksi({ tanggal: tambahHari(hariIni(), -8) }));
+    // Enam hari penjualan lama; hari ketujuh dicatat hari ini dan menyelesaikan "catat 7 hari".
+    await db.transaksi.bulkAdd(
+      [15, 16, 17, 18, 19, 20].map((n) => transaksi({ tanggal: tambahHari(hariIni(), -n) })),
+    );
     renderDiRute(<Beranda />, '/app');
     const saran = await screen.findByTestId('saran-cilin');
     expect(saran).toHaveTextContent('kenalkan produk');
     expect(within(saran).getByRole('link')).toHaveAttribute('href', '/app/ramein');
     await db.transaksi.add(transaksi());
+    await waitFor(() => expect(saran).toHaveTextContent('untungnya belum ketahuan'));
+    await simpanHpp('Roti', 12_500, 5_000);
     await waitFor(() => expect(saran).toHaveTextContent('promosikan jualan'));
     const ringkasan = screen.getByText('Rencana minggu ini').closest('summary')!;
     expect(ringkasan).toHaveTextContent('1 dari 3');

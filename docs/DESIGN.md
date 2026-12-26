@@ -352,14 +352,15 @@ Pilihan jawaban berupa tombol radio besar (area sentuh ≥ 48 px). Kolom cerita 
 │ Rencana 30 hari  Minggu 1 dari 4 │
 │  ☐ Catat semua penjualan 7 hari  │
 │  ☐ Buat 3 caption produk andalan │
-│ Minggu ini: Untung Rp 320.000    │
+│ Perkiraan untung minggu ini      │
+│ Rp 320.000                       │
 ├──────────────────────────────────┤
 │ 🏠   📝    📣    📁    💬        │
 │Beranda Catetin Ramein Siapin Cilin│
 └──────────────────────────────────┘
 ```
 
-Tiap kartu area memuat lencana status (ikon + teks), satu kalimat alasan, dan dapat diketuk menuju modul terkait. Langkah rencana yang selesai ditandai otomatis bila aksinya terdeteksi (misalnya transaksi pertama tercatat).
+Tiap kartu area memuat lencana status (ikon + teks), satu kalimat alasan, dan dapat diketuk menuju modul terkait. Langkah rencana yang selesai ditandai otomatis bila aksinya terdeteksi (misalnya penjualan sudah tercatat di 7 hari berbeda).
 
 ### 8.3 Catetin: catat lewat chat
 
@@ -414,11 +415,14 @@ Bila AI mengajukan pertanyaan balik, bilah chip menampilkan jawaban cepat dan **
 │ ← Laporan     [Hari|Minggu|Bulan]│
 │ Minggu ini, 15 - 21 Des          │
 │                                  │
-│ Untung bersih      Rp 320.000    │
-│ ┌──────────────┐ ┌─────────────┐ │
-│ │ Masuk        │ │ Keluar      │ │
-│ │ Rp 1.250.000 │ │ Rp 930.000  │ │
-│ └──────────────┘ └─────────────┘ │
+│ Perkiraan untung jualan          │
+│ Rp 410.000                       │
+│ Belum termasuk keripik karena    │
+│ modalnya belum dihitung. [Hitung]│
+│                                  │
+│ Masuk      Keluar     Sisa uang  │
+│ 1.250.000  930.000    320.000    │
+│ Belanja stok ikut terhitung...   │
 │ [Grafik batang per hari  ▂▅▃▇▂]  │
 │ Pengeluaran terbesar             │
 │  1. Tepung   Rp 400.000          │
@@ -519,7 +523,7 @@ Mirip layar chat di 8.3 tetapi tanpa batasan modul. Balasan Cilin dapat menyerta
 
 ### 8.9 Pengaturan
 
-Bagian: **Data saya** (Ekspor, Impor, Hapus semua data), **Privasi** (penjelasan singkat), **Tampilan** (ukuran teks, mode gelap bila ada), **Tentang** (versi, tim, lisensi aset, tautan GitHub, penjelasan penggunaan AI).
+Bagian: **Data saya** (Ekspor, Impor, Hapus semua data), **Privasi** (penjelasan singkat), **Pasang di landing page** (panduan dan kode tombol "Kelola usaha" di dalam sheet), **Tampilan** (ukuran teks, mode gelap bila ada), **Tentang** (versi, tim, lisensi aset, tautan GitHub, penjelasan penggunaan AI).
 
 ---
 
@@ -537,7 +541,8 @@ Bagian: **Data saya** (Ekspor, Impor, Hapus semua data), **Privasi** (penjelasan
 |---|---|
 | Input transaksi | Catat penjualan |
 | Terjadi kesalahan sistem | Wah, ada yang tidak beres. Coba lagi ya, Kak. |
-| Laba bersih | Untung bersih |
+| Laba bersih | Perkiraan untung jualan (dari HPP) |
+| Selisih kas | Sisa uang (jangan disebut untung) |
 | Harga pokok produksi | Modal per produk (HPP) |
 | Validasi gagal | Ada yang perlu dicek dulu |
 | Skor kelayakan kredit | *(tidak dipakai)* |
@@ -606,7 +611,7 @@ Urutan, tata letak, gerak, dan teks setiap bagian ditetapkan di **[`design-brief
 | No | Bagian | Isi |
 |---|---|---|
 | 1 | **Hero** | Pesan utama "Teman cerdik untuk usaha kecilmu." dengan warung Bu Rina dalam 3D dan Cilin di kasirnya; tombol **Coba BANTUIN** dan **Lihat cara kerja** |
-| 2 | **Demo: coba Cilin** | Jendela aplikasi interaktif dengan tab 4 modul; cerita Bu Rina → konfirmasi → untungnya terjawab; tanpa AI. Diikuti daftar **Empat modul** |
+| 2 | **Demo: coba Cilin** | Jendela aplikasi interaktif dengan tab 4 modul; cerita Bu Rina → konfirmasi → sisa uangnya terjawab; tanpa AI. Diikuti daftar **Empat modul** |
 | 3 | **Masalah** | Angka besar 70,2% + 3 poin masalah + angka pendukung, semuanya dengan sumber dan tahun |
 | 4 | **Cara kerja (jalan Bu Rina)** | Gerobak melaju mengikuti gulir melewati empat langkah, satu langkah per modul; nomornya terisi saat dilewati |
 | 5 | **Ngobrol jadi hasil** | Percakapan contoh di kiri → Kartu Kondisi / Laporan / Caption di kanan |

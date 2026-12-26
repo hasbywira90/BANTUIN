@@ -79,10 +79,10 @@ export function MejaKasir({ k }: { k: Keadaan['catetin'] }) {
             x="16"
             y="13.4"
             className="tulisan"
-            fontSize={ukuranMuat(rupiahRingkas(k.laporan.labaBersih), 7.4, 5)}
+            fontSize={ukuranMuat(rupiahRingkas(k.laporan.selisihKas), 7.4, 5)}
             fill={W.hijau}
           >
-            {rupiahRingkas(k.laporan.labaBersih)}
+            {rupiahRingkas(k.laporan.selisihKas)}
           </text>
         )}
       </Datar>

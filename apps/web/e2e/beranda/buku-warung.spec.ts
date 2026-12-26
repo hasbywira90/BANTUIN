@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 
 test.use({ serviceWorkers: 'block' });
 
-test('Beranda dari kosong ke rugi, angka tetap ada setelah muat ulang dan daftar valid', async ({
+test('Beranda dari kosong ke uang keluar, angka tetap ada setelah muat ulang dan daftar valid', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 568 });
@@ -25,7 +25,7 @@ test('Beranda dari kosong ke rugi, angka tetap ada setelah muat ulang dan daftar
   await page.getByRole('button', { name: 'Simpan', exact: true }).tap();
   await expect(page.getByText('Beres! Sudah kucatat.')).toBeVisible();
   await page.goto('/app');
-  const buku = page.getByRole('region', { name: 'Rugi bersih minggu ini' });
+  const buku = page.getByRole('region', { name: 'Lebih banyak keluar minggu ini' });
   await expect(buku.getByTestId('untung-minggu')).toHaveText(/42\.000/);
   await page.reload();
   await expect(buku.getByTestId('untung-minggu')).toHaveText(/42\.000/);

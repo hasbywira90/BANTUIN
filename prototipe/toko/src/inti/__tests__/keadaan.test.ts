@@ -36,9 +36,9 @@ describe('susunKeadaan', () => {
     expect(k.catetin.tanggalTerakhir).toBeNull();
   });
 
-  it('menghitung untung contoh: 20 es teh dikurangi gula', () => {
-    expect(susunKeadaan(contoh('jual')).catetin.laporan.labaBersih).toBe(100_000);
-    expect(susunKeadaan(contoh('jual', 'beli')).catetin.laporan.labaBersih).toBe(70_000);
+  it('menghitung sisa uang contoh: 20 es teh dikurangi gula', () => {
+    expect(susunKeadaan(contoh('jual')).catetin.laporan.selisihKas).toBe(100_000);
+    expect(susunKeadaan(contoh('jual', 'beli')).catetin.laporan.selisihKas).toBe(70_000);
   });
 
   it('tidak memasukkan catatan pribadi atau hari lain ke buku hari ini', () => {
@@ -51,7 +51,7 @@ describe('susunKeadaan', () => {
       ],
     });
     expect(k.catetin.baris).toEqual([]);
-    expect(k.catetin.laporan.labaBersih).toBe(0);
+    expect(k.catetin.laporan.selisihKas).toBe(0);
     expect(k.catetin.tanggalTerakhir).toBe('2026-12-22');
   });
 
@@ -92,9 +92,9 @@ describe('bandingkan', () => {
     }
   });
 
-  it('menyebut untung dari laporan', () => {
+  it('menyebut sisa uang dari laporan', () => {
     const [p] = bandingkan(susunKeadaan(contoh('jual')), susunKeadaan(contoh('jual', 'beli')));
-    expect(p!.teks).toBe(`Beres! Untung hari ini ${rupiah(70_000)}, Kak.`);
+    expect(p!.teks).toBe(`Beres! Sisa uang hari ini ${rupiah(70_000)}, Kak.`);
   });
 
   it('diam bila tidak ada yang berubah atau data dihapus', () => {

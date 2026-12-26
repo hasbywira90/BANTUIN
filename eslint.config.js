@@ -31,10 +31,11 @@ export default defineConfig([
   {
     files: [
       'apps/api/**/*.ts',
-      'eval/*.ts',
       '*.js',
+      'eval/**/*.ts',
       'apps/web/*.config.ts',
       'apps/web/scripts/**/*.mjs',
+      '.github/workflows/*.mjs',
     ],
     languageOptions: { globals: globals.node },
   },

@@ -97,10 +97,10 @@ export function susunKeadaan(d: DataUsaha): Keadaan {
   };
 }
 
-export function kabarUntung({ jumlahTransaksi, labaBersih }: Laporan): string {
+export function kabarSisa({ jumlahTransaksi, selisihKas }: Laporan): string {
   if (jumlahTransaksi === 0) return 'Belum ada catatan hari ini, Kak.';
-  if (labaBersih > 0) return `Untung hari ini ${rupiah(labaBersih)}, Kak.`;
-  if (labaBersih < 0) return `Hari ini masih minus ${rupiah(-labaBersih)}, Kak.`;
+  if (selisihKas > 0) return `Sisa uang hari ini ${rupiah(selisihKas)}, Kak.`;
+  if (selisihKas < 0) return `Hari ini masih minus ${rupiah(-selisihKas)}, Kak.`;
   return 'Hari ini impas, Kak.';
 }
 
@@ -113,7 +113,7 @@ export interface Peristiwa {
 export function bandingkan(lama: Keadaan, baru: Keadaan): Peristiwa[] {
   const hasil: Peristiwa[] = [];
   if (baru.catetin.baris.length > lama.catetin.baris.length) {
-    hasil.push({ objek: 'catetin', teks: `Beres! ${kabarUntung(baru.catetin.laporan)}` });
+    hasil.push({ objek: 'catetin', teks: `Beres! ${kabarSisa(baru.catetin.laporan)}` });
   }
   if (baru.cekin && baru.cekin.id !== lama.cekin?.id) {
     hasil.push({ objek: 'cekin', teks: 'Kondisi usahanya sudah kupasang di papan, Kak.' });
@@ -160,7 +160,7 @@ export function pecahTeks(teks: string, perBaris: number): string[] {
 export function ceritakan(k: Keadaan, objek: ObjekId): string {
   switch (objek) {
     case 'catetin':
-      return kabarUntung(k.catetin.laporan);
+      return kabarSisa(k.catetin.laporan);
     case 'cekin': {
       if (!k.cekin) return 'Papannya masih kosong. Usahanya belum dicek, Kak.';
       const perlu = k.cekin.area.filter((a) => a.status === 'prioritas');

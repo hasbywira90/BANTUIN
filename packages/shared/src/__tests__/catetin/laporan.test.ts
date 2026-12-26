@@ -72,7 +72,7 @@ describe('susunLaporan: cocok dengan hitungan manual', () => {
     const l = susunLaporan(DATA, 'harian', '2026-12-21');
     expect(l.pemasukan).toBe(100_000);
     expect(l.pengeluaran).toBe(30_000);
-    expect(l.labaBersih).toBe(70_000);
+    expect(l.selisihKas).toBe(70_000);
     expect(l.jumlahTransaksi).toBe(2);
     expect(l.perHari).toEqual([{ tanggal: '2026-12-21', pemasukan: 100_000, pengeluaran: 30_000 }]);
   });
@@ -83,7 +83,7 @@ describe('susunLaporan: cocok dengan hitungan manual', () => {
     expect(l.pemasukan).toBe(520_000);
     // keluar: 30.000 + 22.000 + 15.000 + 10.000 + 25.000 + 8.000 + 12.000
     expect(l.pengeluaran).toBe(122_000);
-    expect(l.labaBersih).toBe(398_000);
+    expect(l.selisihKas).toBe(398_000);
     // 2 masuk + 7 keluar usaha; 2 transaksi pribadi tidak dihitung
     expect(l.jumlahTransaksi).toBe(9);
     expect(l.perHari).toHaveLength(7);
@@ -111,7 +111,7 @@ describe('susunLaporan: cocok dengan hitungan manual', () => {
     expect(l.pemasukan).toBe(730_000);
     // keluar: 30.000 + 122.000
     expect(l.pengeluaran).toBe(152_000);
-    expect(l.labaBersih).toBe(578_000);
+    expect(l.selisihKas).toBe(578_000);
     expect(l.perHari).toHaveLength(31);
     expect(l.pengeluaranTerbesar[0]).toEqual({ item: 'gula', total: 75_000 });
     expect(l.pengeluaranTerbesar.map((p) => p.item)).not.toContain('listrik rumah');
@@ -122,11 +122,11 @@ describe('susunLaporan: cocok dengan hitungan manual', () => {
     expect(susunLaporan(DATA, 'harian', '2026-12-29')).toMatchObject({
       pemasukan: 0,
       pengeluaran: 0,
-      labaBersih: 0,
+      selisihKas: 0,
       pengeluaranTerbesar: [],
     });
     const rugi = susunLaporan([t('2026-12-22', 'keluar', 'gas', 22_000)], 'harian', '2026-12-22');
-    expect(rugi.labaBersih).toBe(-22_000);
+    expect(rugi.selisihKas).toBe(-22_000);
   });
 
   it('seri pengeluaran diurutkan menurun, seri sama menurut nama', () => {

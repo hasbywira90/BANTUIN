@@ -1,15 +1,6 @@
 import { createApp } from './app.js';
-import { PenyediaGemini } from './ai/gemini.js';
-import { penyediaNonaktif, type AIProvider } from './ai/provider.js';
+import { buatPenyedia } from './ai/buat-penyedia.js';
 import { GalatKonfigurasi, muatKonfigurasi, type Konfigurasi } from './konfigurasi.js';
-
-function buatPenyedia(konfigurasi: Konfigurasi): AIProvider {
-  if (!konfigurasi.ai) return penyediaNonaktif;
-  switch (konfigurasi.ai.penyedia) {
-    case 'gemini':
-      return new PenyediaGemini({ kunci: konfigurasi.ai.kunci, model: konfigurasi.ai.model });
-  }
-}
 
 let konfigurasi: Konfigurasi;
 try {

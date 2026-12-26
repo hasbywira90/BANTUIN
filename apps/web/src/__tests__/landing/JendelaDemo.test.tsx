@@ -3,7 +3,7 @@ import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { CONTOH_CATETIN, kabarUntung } from '../../components/landing/demo/data.js';
+import { CONTOH_CATETIN, kabarSisa } from '../../components/landing/demo/data.js';
 import JendelaDemo from '../../components/landing/demo/JendelaDemo.js';
 import type { ModulId } from '../../ilustrasi/ikon-modul.js';
 import { renderDiRute } from '../bantu.js';
@@ -33,7 +33,9 @@ describe('JendelaDemo (LAN-06, ADR-015)', () => {
     );
     expect(konfirmasi).toHaveFocus();
     await user.click(within(konfirmasi).getByRole('button', { name: 'Simpan 2 transaksi' }));
-    expect(teks(screen.getByText(/Untung hari ini/))).toContain('Untung hari ini Rp 70.000, Kak.');
+    expect(teks(screen.getByText(/Sisa uang hari ini/))).toContain(
+      'Sisa uang hari ini Rp 70.000, Kak.',
+    );
 
     await waitFor(() =>
       expect(teks(screen.getByTestId('demo-masuk'))).toBe(
@@ -41,7 +43,7 @@ describe('JendelaDemo (LAN-06, ADR-015)', () => {
       ),
     );
     expect(teks(screen.getByTestId('demo-keluar'))).toBe(formatRupiah(30_000).replace(/\s/g, ' '));
-    expect(teks(screen.getByTestId('demo-untung'))).toBe(formatRupiah(70_000).replace(/\s/g, ' '));
+    expect(teks(screen.getByTestId('demo-sisa'))).toBe(formatRupiah(70_000).replace(/\s/g, ' '));
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
@@ -49,9 +51,9 @@ describe('JendelaDemo (LAN-06, ADR-015)', () => {
     for (const c of CONTOH_CATETIN) expect(ParseRes.safeParse(c.hasil).success).toBe(true);
   });
 
-  it('kabar untung jujur saat rugi dan diam saat hari ini belum ada catatan', () => {
-    expect(kabarUntung(-50_000).replace(/\s/g, ' ')).toBe('Hari ini masih minus Rp 50.000, Kak.');
-    expect(kabarUntung(0)).toBe('');
+  it('kabar sisa uang jujur saat minus dan diam saat hari ini belum ada catatan', () => {
+    expect(kabarSisa(-50_000).replace(/\s/g, ' ')).toBe('Hari ini masih minus Rp 50.000, Kak.');
+    expect(kabarSisa(0)).toBe('');
   });
 
   it('catatan kemarin memindahkan panel Hasil ke hari kemarin, tidak berhenti di Rp 0', async () => {
@@ -62,9 +64,11 @@ describe('JendelaDemo (LAN-06, ADR-015)', () => {
     await user.click(
       await screen.findByRole('button', { name: 'Simpan 1 transaksi' }, { timeout: 3000 }),
     );
-    expect(teks(screen.getByText(/Untung kemarin/))).toContain('Untung kemarin Rp 420.000, Kak.');
+    expect(teks(screen.getByText(/Sisa uang kemarin/))).toContain(
+      'Sisa uang kemarin Rp 420.000, Kak.',
+    );
     expect(screen.getByText(/^Kemarin · /)).toBeInTheDocument();
-    expect(screen.getByTestId('demo-untung').dataset.nilai).toBe('420000');
+    expect(screen.getByTestId('demo-sisa').dataset.nilai).toBe('420000');
   });
 
   it('Batal tidak mengubah angka', async () => {

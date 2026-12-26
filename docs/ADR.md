@@ -28,6 +28,7 @@ Format: **Konteks** (masalahnya), **Keputusan** (yang dipilih), **Alternatif** (
 | 020 | Pengiriman berkas web: entri kecil, berkas berkelompok, kompresi saat build | Implementasi diterima, teks menunggu pengesahan owner | 23 Des 2026 |
 | 021 | Anggaran JavaScript awal landing 170 KB, diukur di browser | Anggaran disetujui owner, teks menunggu pengesahan. Aturan 3D diperbarui ADR-022 | 24 Des 2026 |
 | 022 | Toko 3D di hero landing: poster lebih dulu, three.js di pekerja | Implementasi E1 selesai, menunggu pengesahan owner | 24 Des 2026 |
+| 023 | Tombol pemilik di landing page tanpa skrip dari BANTUIN | Diterima | 26 Des 2026 |
 
 ---
 
@@ -168,7 +169,7 @@ Format: **Konteks** (masalahnya), **Keputusan** (yang dipilih), **Alternatif** (
 
 **Konteks.** Klien Siapin butuh isi basis pengetahuan untuk checklist dokumen, panduan langkah, tautan sumber, dan tanggal verifikasi, termasuk saat offline. Sebelumnya KB hanya ada di `apps/api/src/kb/` dan tidak ada endpoint untuk mengambilnya.
 
-**Keputusan.** Berkas JSON KB dipindah ke `packages/shared/src/kb/siapin/`, dengan skema `EntriKb` dan fungsi `muatKb`, `entriTerverifikasi`, `entriTampil`, `persenKesiapan` di `packages/shared`. Server memakainya untuk `siapin/ask` (pencari tetap di `apps/api/src/kb/cari.ts`); klien memakainya untuk checklist dan panduan. Entri yang masih memuat penanda `[...]` hanya tampil di mode pengembangan dengan label "Contoh, belum diverifikasi".
+**Keputusan.** Berkas JSON KB dipindah ke `packages/shared/src/kb/siapin/`, dengan skema `EntriKb` dan fungsi `muatKb`, `entriTerverifikasi`, `entriTampil`, `persenKesiapan` di `packages/shared`. Server memakainya untuk `siapin/ask` (pencari tetap di `apps/api/src/kb/cari.ts`); klien memakainya untuk checklist dan panduan. Entri yang masih memuat penanda `[...]` hanya tampil di mode pengembangan dengan label "Contoh, belum diverifikasi". Hal yang sama berlaku untuk draf yang `diverifikasiPada`-nya belum berupa tanggal lengkap (mis. `2026-12-DD`). Di produksi, server juga menyaring entri itu sehingga tidak menjadi bahan jawaban `siapin/ask`.
 
 **Alternatif.** (1) Endpoint `GET /api/siapin/kb`: menambah kontrak dan bergantung pada cache service worker untuk offline. (2) Klien mengimpor JSON dari `apps/api` lewat alias: impor lintas workspace yang rapuh.
 
@@ -190,7 +191,7 @@ Format: **Konteks** (masalahnya), **Keputusan** (yang dipilih), **Alternatif** (
 
 **Keputusan.**
 - Pesan utama landing memakai versi sebelum C3: judul "Teman cerdik untuk usaha kecilmu." beserta deskripsi dan keunggulan produknya. Cerita es teh tidak menggantikannya.
-- Cerita es teh dipakai di gambar dan demo. Bu Rina menjual 20 es teh seharga Rp5.000 dan membeli gula Rp30.000, lalu demo Catetin menghitung untungnya, Rp70.000, lewat fungsi laporan yang asli (ADR-015 tetap berlaku).
+- Cerita es teh dipakai di gambar dan demo. Bu Rina menjual 20 es teh seharga Rp5.000 dan membeli gula Rp30.000, lalu demo Catetin menghitung sisa uangnya, Rp70.000, lewat fungsi laporan yang asli (ADR-015 tetap berlaku).
 - Gerobak es teh (`ilustrasi/Lapak.tsx`) menjadi gambar pendukung di hero dan kembali di "Cara kerja", menggantikan buku catatan dan kertas melayang.
 - Gerak yang mengikuti gulir memakai CSS `animation-timeline` di dalam `@supports` dan hanya saat gerak tidak dikurangi. Lenis tetap dipakai untuk menghaluskan gulir roda dan tautan jangkar.
 
@@ -250,3 +251,12 @@ Format: **Konteks** (masalahnya), **Keputusan** (yang dipilih), **Alternatif** (
 **Alternatif.** (1) Memasang prototype apa adanya di utas utama: lebih sedikit kode baru, tetapi halaman tertahan sekitar 0,6 detik di HP. (2) React Three Fiber: tambahan 121 KB untuk satu adegan yang isinya tidak berubah. (3) Warung 2.5D SVG dari Phase D sebagai cadangan: gaya garisnya berbeda, sehingga gambarnya tampak berganti saat 3D muncul. (4) Video: tidak bisa menanggapi pengunjung di tahap berikutnya, dan berkasnya lebih besar.
 
 **Konsekuensi.** Satu dependensi klien baru. JavaScript awal landing 153 KB dari batas 170 KB, dan bundel 3D 144 KB dari batas 150 KB, keduanya setelah gzip. Poster harus dibuat ulang bila bentuk, warna, atau cahaya adegannya berubah. Safari sebelum versi 17 hanya melihat poster. Kecepatan di HP sungguhan belum diuji.
+## ADR-023. Tombol pemilik di landing page tanpa skrip dari BANTUIN
+
+**Konteks.** Tim membuatkan landing page untuk UMKM dan ingin pemiliknya bisa membuka BANTUIN dari navbar. Landing page dibuka semua orang, sedangkan BANTUIN tidak punya akun dan datanya tersimpan di browser pemilik.
+
+**Keputusan.** Pengaturan menyediakan kode pendek yang ditempel sekali: tautan ke `/app` dan skrip kecil yang berdiri sendiri. Tombol tersembunyi sampai pemilik membuka landing page dengan `#kelola-usaha`; penandanya disimpan di `localStorage` landing page itu. Penyembunyian hanya soal kerapian. Pengamannya adalah data yang tidak pernah meninggalkan browser pemilik.
+
+**Alternatif.** (1) Skrip yang dimuat dari BANTUIN: bisa diperbarui dari jauh, tetapi landing page ikut bergantung pada server BANTUIN dan harus memercayai skrip dari luar. (2) Membenamkan BANTUIN dengan `iframe`: penyimpanannya dipisah oleh browser sehingga catatan pemilik tampak kosong, dan perlu melonggarkan `frame-ancestors 'none'`. (3) Tombol untuk pembeli berisi produk dan harga: ditunda, karena pemilik memilih tombol khusus untuknya. (4) Login: butuh akun dan database (PRD 6, Won't).
+
+**Konsekuensi.** Tanpa perubahan server dan tanpa dependensi. Perbaikan pada kode harus ditempel ulang. Pemilik harus memakai browser yang sama dengan yang dipakai untuk BANTUIN, dan mengulang link khusus bila data browser terhapus.
