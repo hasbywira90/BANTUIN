@@ -25,7 +25,7 @@ export function ruteSiapinAsk(kb: readonly EntriKb[]): DefinisiRuteAI<SiapinAskR
     skemaReq: SiapinAskReq,
     skemaRes: SiapinAskRes,
     suhu: 0.1,
-    maksToken: 500,
+    maksToken: 700,
     prompt: (req) => promptSiapinAsk(req, konteks(req)),
     demo: demoSiapinAsk,
     tanpaAI: (req) =>

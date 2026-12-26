@@ -26,6 +26,8 @@ export interface DefinisiRuteAI<Req, Res> {
   batasIsi: string;
   skemaReq: z.ZodType<Req, unknown>;
   skemaRes: z.ZodType<Res, unknown>;
+  /** Skema untuk AI bila lebih ketat daripada kontrak responsnya; bawaannya `skemaRes`. */
+  skemaAI?: (req: Req) => z.ZodType<Res, unknown>;
   suhu: number;
   maksToken: number;
   prompt: (req: Req) => Prompt;
@@ -85,7 +87,7 @@ export function ruteAI<Req, Res>(def: DefinisiRuteAI<Req, Res>, deps: DepsRuteAI
     try {
       hasil = await jalankanAI(deps.penyedia, {
         ...def.prompt(data),
-        schema: def.skemaRes,
+        schema: def.skemaAI?.(data) ?? def.skemaRes,
         maxTokens: def.maksToken,
         temperature: def.suhu,
         periksa: def.periksa ? (h) => def.periksa!(h, data) : undefined,

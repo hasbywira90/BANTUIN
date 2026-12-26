@@ -33,7 +33,7 @@ describe('POST /api/ai/parse-transactions', () => {
     expect(res.status).toBe(200);
     expect(res.body.transaksi[0]).toMatchObject({ hargaSatuanTeks: '5 ribuan', yakin: true });
     expect(res.body.transaksi[1].yakin).toBe(false);
-    expect(penyedia.panggilan[0]).toMatchObject({ temperature: 0, maxTokens: 600 });
+    expect(penyedia.panggilan[0]).toMatchObject({ temperature: 0, maxTokens: 2200 });
   });
 
   it('teks pengguna dibungkus sebagai data dan tag penutup dibuang', () => {

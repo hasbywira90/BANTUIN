@@ -10,7 +10,8 @@ export const ruteParse: DefinisiRuteAI<ParseReq, ParseRes> = {
   skemaReq: ParseReq,
   skemaRes: ParseRes,
   suhu: 0,
-  maksToken: 600,
+  // Sekitar 100 token per transaksi, cukup untuk 20 transaksi (batas skema).
+  maksToken: 2200,
   prompt: promptParse,
   demo: demoParse,
   // Transaksi tanpa teks harga sama sekali ditandai ragu; server tidak mengubah teks jadi angka.

@@ -22,13 +22,24 @@ interface ResponsGemini {
 
 const cacheSkema = new WeakMap<z.ZodType, unknown>();
 
-/** Skema zod → JSON Schema untuk `responseJsonSchema`. Keyword yang tak didukung diabaikan Gemini; zod tetap memvalidasi. */
+/**
+ * Skema zod → JSON Schema untuk `responseJsonSchema`. Batas angka dan batas atas daftar panjang tidak
+ * ikut dikirim: dengan keduanya Gemini menolak skema Catetin ("too many states for serving").
+ * zod tetap memeriksa semuanya pada jawaban.
+ */
 export function keSkemaJson(schema: z.ZodType): unknown {
   const tersimpan = cacheSkema.get(schema);
   if (tersimpan) return tersimpan;
   const { $schema: _abaikan, ...json } = z.toJSONSchema(schema, {
     io: 'input',
     unrepresentable: 'any',
+    override: ({ jsonSchema: s }) => {
+      delete s.minimum;
+      delete s.maximum;
+      delete s.exclusiveMinimum;
+      delete s.exclusiveMaximum;
+      if (Number(s.maxItems) > 12) delete s.maxItems;
+    },
   }) as Record<string, unknown>;
   cacheSkema.set(schema, json);
   return json;

@@ -5,7 +5,7 @@ import express, { type Express } from 'express';
 import helmet from 'helmet';
 import type { AIProvider } from './ai/provider.js';
 import type { Konfigurasi } from './konfigurasi.js';
-import { muatKb, type EntriKb } from '@bantuin/shared';
+import { EntriKb, muatKb } from '@bantuin/shared';
 import { AnggaranHarian } from './middleware/anggaran.js';
 import { BATAS_AI_PER_MENIT, BATAS_API_PER_MENIT, batasLaju } from './middleware/batas-laju.js';
 import { jalurTidakDikenal, penanganGalat } from './middleware/galat.js';
@@ -40,6 +40,9 @@ const CSP = {
   objectSrc: ["'none'"],
   baseUri: ["'self'"],
   frameAncestors: ["'none'"],
+  // Bawaan helmet memaksa semua berkas lewat HTTPS, sehingga aplikasi kosong di http://alamat-wifi.
+  // Semua berkas sudah satu asal dengan halamannya, jadi di HTTPS perintah ini tidak menambah apa pun.
+  upgradeInsecureRequests: null,
 };
 
 export function createApp(deps: DepsApp): Express {
@@ -75,7 +78,7 @@ export function createApp(deps: DepsApp): Express {
         modeDemo: konfigurasi.modeDemo,
         anggaran: new AnggaranHarian(konfigurasi.anggaranHarian, deps.sekarang),
       },
-      deps.kb ?? muatKb(),
+      deps.kb ?? EntriKb.array().parse(muatKb()),
     ),
   );
   app.use('/api', jalurTidakDikenal);

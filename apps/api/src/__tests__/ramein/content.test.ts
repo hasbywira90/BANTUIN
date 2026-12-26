@@ -1,6 +1,7 @@
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
 import { DEMO_CONTENT_TUTUP, DEMO_CONTENT_TUTUP_PROMO } from '@bantuin/shared';
+import { keSkemaJson } from '../../ai/gemini.js';
 import { PenyediaTiruan, appDemo, appUji } from '../bantu.js';
 
 const produk = { nama: 'Sambal bawang', hargaJual: 25_000, klaimDiberikanPengguna: [] as string[] };
@@ -61,7 +62,16 @@ describe('POST /api/ai/content', () => {
     const res = await kirim(penyedia, { produk, jenis: ['deskripsi', 'wa'] });
     expect(res.status).toBe(200);
     expect(res.body).toEqual({ deskripsi: 'Sambal enak.', wa: 'Halo Kak', perluTinjau: false });
-    expect(penyedia.panggilan[1]?.user).toContain('wa belum diisi');
+    expect(penyedia.panggilan).toHaveLength(2);
+    expect(penyedia.panggilan[1]?.user).toContain('<perbaikan>');
+  });
+
+  it('AI hanya ditawari bagian yang diminta, dan semuanya wajib', async () => {
+    const penyedia = new PenyediaTiruan([{ deskripsi: 'Sambal enak.', wa: 'Halo Kak' }]);
+    await kirim(penyedia, { produk, jenis: ['deskripsi', 'wa'] });
+    const skema = keSkemaJson(penyedia.panggilan[0]!.schema) as Record<string, object>;
+    expect(Object.keys(skema.properties!)).toEqual(['deskripsi', 'wa', 'perluTinjau']);
+    expect(skema.required).toEqual(['deskripsi', 'wa']);
   });
 
   it('kalender dengan lebih dari 2 hari promo ditolak', async () => {

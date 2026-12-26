@@ -1,3 +1,10 @@
+import {
+  CekinInterpretRes,
+  CekinPlanRes,
+  ContentRes,
+  ParseRes,
+  SiapinAskRes,
+} from '@bantuin/shared';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { PenyediaGemini, keSkemaJson } from '../../ai/gemini.js';
@@ -112,6 +119,18 @@ describe('PenyediaGemini', () => {
       sebab: 'waktu_habis',
       bisaDiulang: false,
     });
+  });
+
+  // Dengan batas ini Gemini menjawab 400 "too many states for serving", dan Catetin selalu gagal.
+  it('skema keluaran tidak membawa batas angka atau daftar panjang yang ditolak Gemini', () => {
+    for (const skema of [ParseRes, ContentRes, CekinInterpretRes, CekinPlanRes, SiapinAskRes]) {
+      const teks = JSON.stringify(keSkemaJson(skema));
+      expect(teks).not.toMatch(/"(exclusive)?(min|max)imum"/i);
+      for (const [, n] of teks.matchAll(/"maxItems":(\d+)/g)) expect(Number(n)).toBeLessThan(13);
+    }
+    // Panjang yang pasti tetap dikirim: 7 hari kalender, 12 aksi rencana.
+    expect(JSON.stringify(keSkemaJson(ContentRes))).toContain('"minItems":7,"maxItems":7');
+    expect(JSON.stringify(keSkemaJson(CekinPlanRes))).toContain('"minItems":12,"maxItems":12');
   });
 
   it('skema JSON di-cache per skema', () => {

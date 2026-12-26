@@ -26,7 +26,7 @@ export const ruteCekinPlan: DefinisiRuteAI<CekinPlanReq, CekinPlanRes> = {
   skemaReq: CekinPlanReq,
   skemaRes: CekinPlanRes,
   suhu: 0.4,
-  maksToken: 700,
+  maksToken: 1000,
   prompt: promptCekinPlan,
   demo: demoCekinPlan,
   periksa: (res, req) => {
