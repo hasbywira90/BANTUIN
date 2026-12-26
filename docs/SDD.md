@@ -741,6 +741,8 @@ Bila video demo dibenamkan dari YouTube, tambahkan `frame-src https://www.youtub
 | **A (disarankan)** | Satu layanan Node yang menyajikan API dan berkas statis hasil build | Paling sederhana; satu URL; periksa kebijakan layanan gratis (tidur saat tidak dipakai) |
 | B | Frontend statis di hosting statis, API sebagai fungsi serverless | Tidak ada proses yang tidur, tetapi konfigurasi lebih banyak |
 
+Dipilih opsi A di VPS Ubuntu 24.04: `Dockerfile` dan `compose.yaml` menjalankan aplikasi di belakang Caddy yang mengurus HTTPS. Langkahnya ada di [DEPLOY.md](DEPLOY.md).
+
 Siapkan tautan aplikasi **dan** cadangan rekaman video demo agar penilaian tidak bergantung pada satu layanan.
 
 ### 14.2 Variabel lingkungan (`.env.example`)
@@ -755,10 +757,11 @@ Siapkan tautan aplikasi **dan** cadangan rekaman video demo agar penilaian tidak
 | `DEMO_MODE` | `false` | `true` memakai jawaban tersimpan |
 | `DAILY_AI_BUDGET` | `500` | Batas permintaan AI per hari |
 | `VITE_API_BASE` | `/api` | Basis URL API di klien (bukan rahasia) |
+| `DOMAIN` | `bantuin.example` | Domain di VPS, dipakai Caddy untuk HTTPS |
 
 ### 14.3 CI (`.github/workflows/ci.yml`)
 
-Langkah: pasang dependensi → `lint` → `typecheck` → `test` (unit dan kontrak) → `build` → `gitleaks` → `npm audit --audit-level=high`. Khusus `main`, CI gagal bila ada entri Siapin yang belum terverifikasi (`periksa-kb.mjs`). Evaluasi AI dijalankan manual (membutuhkan kunci) dan hasilnya disimpan di `eval/last-run.md`.
+Langkah: pasang dependensi → `lint` → `typecheck` → `test` (unit dan kontrak) → `build` → `gitleaks` → `npm audit --audit-level=high`. Khusus `main`, CI gagal bila ada entri Siapin yang belum terverifikasi (`periksa-kb.mjs`). Push ke `main` yang lolos semuanya langsung dipasang di VPS lewat `deploy/pasang.sh` ([DEPLOY.md](DEPLOY.md) langkah 7). Evaluasi AI dijalankan manual (membutuhkan kunci) dan hasilnya disimpan di `eval/last-run.md`.
 
 ---
 

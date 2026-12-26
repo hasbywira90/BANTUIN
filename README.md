@@ -30,6 +30,7 @@ Karya untuk **VibeIT 2026 (Vibe Coding Landing Page UMKM), Informatics Expo UII 
 | [`docs/DESIGN.md`](docs/DESIGN.md) | Desain antarmuka: maskot, token, komponen, layar, microcopy, aksesibilitas, poster, video |
 | [`docs/design-brief.md`](docs/design-brief.md) | Tema visual "Jalan Cilin" dan spesifikasi landing page |
 | `BANTUIN_Dokumen_Konsep.pdf` | Konsep, riset masalah, dan daftar sumber (bernomor [1] sampai [23]) |
+| [`docs/DEPLOY.md`](docs/DEPLOY.md) | Panduan memasang BANTUIN di VPS |
 | [`docs/tasks/`](docs/tasks/README.md) | Pembagian kerja: 6 PR dengan target tanggal dan kriteria penerimaan |
 | [`AGENTS.md`](AGENTS.md) | Aturan untuk agen koding |
 
@@ -90,10 +91,11 @@ CI di `main` gagal selama masih ada entri yang belum diverifikasi.
 | `DEMO_MODE` | `false` | `true` memakai jawaban tersimpan |
 | `DAILY_AI_BUDGET` | `500` | Batas permintaan AI per hari |
 | `VITE_API_BASE` | `/api` | Basis URL API di klien (bukan rahasia) |
+| `DOMAIN` | `bantuin.example` | Domain di VPS, hanya dipakai Caddy |
 
 ## Penerapan
 
-Satu layanan Node yang menyajikan API dan berkas statis hasil build (SDD 14.1, opsi A). Kunci API disimpan di pengaturan lingkungan layanan hosting. Panggil `/api/health` beberapa menit sebelum penjurian bila layanan bisa tertidur.
+Satu layanan Node yang menyajikan API dan berkas statis hasil build (SDD 14.1, opsi A). Dipasang di VPS memakai Docker, dengan HTTPS otomatis dari Caddy. Langkahnya ada di [`docs/DEPLOY.md`](docs/DEPLOY.md). Kunci API hanya diisi di `.env` pada VPS.
 
 ## Penggunaan AI
 
