@@ -87,7 +87,8 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
         // Adegan 3D landing hanya diunduh saat dibutuhkan, tidak untuk semua pengguna aplikasi.
-        globIgnores: ['**/{dunia,toko3d}*.js'],
+        // `pasang.js` dipakai landing page UMKM, bukan aplikasi ini.
+        globIgnores: ['**/{dunia,toko3d}*.js', 'pasang.js'],
         navigateFallback: '/index.html',
         // Permintaan AI tidak pernah di-cache.
         navigateFallbackDenylist: [/^\/api\//],

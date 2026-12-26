@@ -10,6 +10,9 @@ import express, { Router } from 'express';
 /** `apps/web/dist`, dihitung dari `apps/api/src` maupun `apps/api/dist`. */
 export const DIREKTORI_WEB_BAWAAN = fileURLToPath(new URL('../../../web/dist', import.meta.url));
 
+/** Plugin tombol untuk landing page UMKM: satu-satunya berkas yang boleh dimuat situs lain (ADR-024). */
+const PLUGIN = '/pasang.js';
+
 /** Versi terkompresi dibuat saat build (`apps/web/scripts/kompres.mjs`), yang terkecil lebih dulu. */
 const SANDI = [
   ['br', '.br'],
@@ -23,6 +26,10 @@ export function sajikanWeb(direktori: string = DIREKTORI_WEB_BAWAAN): Router | n
     readdirSync(direktori, { recursive: true }).map((f) => `/${String(f).replaceAll('\\', '/')}`),
   );
   const router = Router();
+  router.use(PLUGIN, (_req, res, next) => {
+    res.set('Cross-Origin-Resource-Policy', 'cross-origin');
+    next();
+  });
   router.use((req, res, next) => {
     if (!berkas.has(`${req.path}.br`)) return next();
     res.vary('Accept-Encoding');

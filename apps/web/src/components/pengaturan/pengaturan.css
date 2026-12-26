@@ -21,4 +21,6 @@
   font-family: var(--font-mono);
   font-size: var(--fs-kecil);
   font-variant-ligatures: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }

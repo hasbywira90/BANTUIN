@@ -230,12 +230,19 @@ describe('penyajian web produksi', () => {
     mkdirSync(path.join(dir, 'assets'));
     writeFileSync(path.join(dir, 'index.html'), '<!doctype html><title>BANTUIN</title>');
     writeFileSync(path.join(dir, 'assets', 'a.js'), 'console.log(1)');
+    writeFileSync(path.join(dir, 'pasang.js'), 'console.log(2)');
     const { app } = appUji({
       konfigurasi: { modeDemo: true, ai: null, produksi: true },
       direktoriWeb: dir,
     });
 
-    expect((await request(app).get('/assets/a.js')).text).toBe('console.log(1)');
+    const aset = await request(app).get('/assets/a.js');
+    expect(aset.text).toBe('console.log(1)');
+    // Hanya plugin tombol yang boleh dimuat landing page UMKM di domain lain (ADR-024).
+    expect(aset.headers['cross-origin-resource-policy']).toBe('same-origin');
+    const plugin = await request(app).get('/pasang.js');
+    expect(plugin.text).toBe('console.log(2)');
+    expect(plugin.headers['cross-origin-resource-policy']).toBe('cross-origin');
     const spa = await request(app).get('/app/catetin');
     expect(spa.status).toBe(200);
     expect(spa.text).toContain('BANTUIN');

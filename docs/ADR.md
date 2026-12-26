@@ -28,7 +28,8 @@ Format: **Konteks** (masalahnya), **Keputusan** (yang dipilih), **Alternatif** (
 | 020 | Pengiriman berkas web: entri kecil, berkas berkelompok, kompresi saat build | Implementasi diterima, teks menunggu pengesahan owner | 23 Des 2026 |
 | 021 | Anggaran JavaScript awal landing 170 KB, diukur di browser | Anggaran disetujui owner, teks menunggu pengesahan. Aturan 3D diperbarui ADR-022 | 24 Des 2026 |
 | 022 | Toko 3D di hero landing: poster lebih dulu, three.js di pekerja | Implementasi E1 selesai, menunggu pengesahan owner | 24 Des 2026 |
-| 023 | Tombol pemilik di landing page tanpa skrip dari BANTUIN | Diterima | 26 Des 2026 |
+| 023 | Tombol pemilik di landing page tanpa skrip dari BANTUIN | Cara pasang digantikan ADR-024 | 26 Des 2026 |
+| 024 | Tombol pemilik dipasang dengan satu baris plugin | Diterima owner, perlu dikabarkan ke tim | 26 Des 2026 |
 
 ---
 
@@ -260,3 +261,17 @@ Format: **Konteks** (masalahnya), **Keputusan** (yang dipilih), **Alternatif** (
 **Alternatif.** (1) Skrip yang dimuat dari BANTUIN: bisa diperbarui dari jauh, tetapi landing page ikut bergantung pada server BANTUIN dan harus memercayai skrip dari luar. (2) Membenamkan BANTUIN dengan `iframe`: penyimpanannya dipisah oleh browser sehingga catatan pemilik tampak kosong, dan perlu melonggarkan `frame-ancestors 'none'`. (3) Tombol untuk pembeli berisi produk dan harga: ditunda, karena pemilik memilih tombol khusus untuknya. (4) Login: butuh akun dan database (PRD 6, Won't).
 
 **Konsekuensi.** Tanpa perubahan server dan tanpa dependensi. Perbaikan pada kode harus ditempel ulang. Pemilik harus memakai browser yang sama dengan yang dipakai untuk BANTUIN, dan mengulang link khusus bila data browser terhapus.
+
+## ADR-024. Tombol pemilik dipasang dengan satu baris plugin
+
+**Konteks.** Kode ADR-023 harus ditempel tepat di dalam navbar, tidak bisa ditempel ke JSX, dan setiap perbaikan berarti menempel ulang di semua landing page. Owner ingin pemasangan tanpa mengubah kode navbar, untuk HTML biasa, React, Next.js, Vue, dan WordPress.
+
+**Keputusan.** Landing page cukup memuat `<script src="https://alamat-bantuin/pasang.js" defer></script>`. Skrip mencari menu, meniru gaya tautannya, lalu menyisipkan tombol. Bila navbar tidak ditemukan atau tautannya disembunyikan di layar kecil, tombol melayang di kiri bawah. Navbar yang tidak dikenali bisa ditunjuk dengan `data-navbar`. Aturan pemilik dari ADR-023 tetap: tersembunyi sampai dibuka dengan `#kelola-usaha`, dan data usaha tidak pernah ada di landing page.
+
+**Alternatif.** (1) Tetap menempel kode ADR-023: tidak bergantung pada server BANTUIN, tetapi repot dan mudah salah tempat. (2) Menyisipkan lewat Cloudflare: berkas landing page tidak berubah, tetapi hanya untuk domain yang ada di sana dan harus diatur satu per satu.
+
+**Konsekuensi.**
+- Perbaikan `pasang.js` langsung berlaku di semua landing page, paling lama satu jam karena cache. Begitu juga kesalahannya, jadi berkas ini dijaga uji Vitest dan Playwright.
+- **Landing page mempercayai BANTUIN.** Siapa pun yang menguasai server, repo, atau domain BANTUIN bisa menjalankan skrip di semua landing page itu. Bila domainnya tidak dipakai lagi, baris ini harus dicabut lebih dulu.
+- Setiap pengunjung landing page mengunduh satu berkas kecil dari BANTUIN, jadi alamat IP-nya terlihat oleh server. Skrip tidak mengirim data apa pun. Bila BANTUIN mati, landing page tetap normal dan hanya tombolnya yang tidak muncul.
+- Hanya `/pasang.js` yang dikirim dengan `Cross-Origin-Resource-Policy: cross-origin`; berkas lain tetap `same-origin`.
