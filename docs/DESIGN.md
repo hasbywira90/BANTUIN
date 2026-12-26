@@ -612,14 +612,14 @@ Urutan, tata letak, gerak, dan teks setiap bagian ditetapkan di **[`design-brief
 |---|---|---|
 | 1 | **Hero** | Pesan utama "Teman cerdik untuk usaha kecilmu." dengan warung Bu Rina dalam 3D dan Cilin di kasirnya; tombol **Coba BANTUIN** dan **Lihat cara kerja** |
 | 2 | **Demo: coba Cilin** | Jendela aplikasi interaktif dengan tab 4 modul; cerita Bu Rina → konfirmasi → sisa uangnya terjawab; tanpa AI. Diikuti daftar **Empat modul** |
-| 3 | **Masalah** | Angka besar 70,2% + 3 poin masalah + angka pendukung, semuanya dengan sumber dan tahun |
+| 3 | **Masalah** | Angka besar 70,2% dengan sumber dan tahun + 3 poin masalah |
 | 4 | **Cara kerja (jalan Bu Rina)** | Gerobak melaju mengikuti gulir melewati empat langkah, satu langkah per modul; nomornya terisi saat dilewati |
 | 5 | **Ngobrol jadi hasil** | Percakapan contoh di kiri → Kartu Kondisi / Laporan / Caption di kanan |
-| 6 | **Janji Cilin** | 4 janji (konfirmasi dulu, angka dihitung kode, jujur kalau tidak yakin, data di HP) + penafian |
+| 6 | **Janji Cilin** | 4 janji (konfirmasi dulu, angka dihitung kode, jujur kalau tidak yakin, data di HP) |
 | 7 | **Kartu fitur** | 4 kartu berilustrasi: ngobrol atau ketuk, bahasa sehari-hari, tanpa sinyal, pasang di HP |
 | 8 | **Tanya jawab** | 6 pertanyaan dalam akordeon |
 | 9 | **CTA akhir + panorama** | "Mulai dari satu catatan." + panorama Jalan Cilin dengan 4 gelembung |
-| 10 | **Footer** | Modul, tentang, karya (GitHub, video bila sudah ada), tim dan sekolah, lisensi aset, penafian |
+| 10 | **Footer** | Modul, tentang, karya (GitHub, video bila sudah ada), tim dan sekolah, penafian satu baris |
 
 "Kenalan dengan Cilin" dibagi ke kalimat hero, demo (ekspresi Cilin), dan Janji Cilin. "Tentang tim" dan "AI, privasi, dan batasan" berada di Janji Cilin, Tanya jawab, dan footer.
 
@@ -638,8 +638,8 @@ Urutan, tata letak, gerak, dan teks setiap bagian ditetapkan di **[`design-brief
 | Angka | Keterangan | Sumber |
 |---|---|---|
 | **70,2%** | pemilik UMKM bermasalah saat memasarkan produk | DSInnovate, 2023, 1.500 pemilik UMKM |
-| **51%** | UMKM terkendala akses modal | Apindo, 2023, 1.083 responden |
-| **> 90%** | UMKM disebut belum memanfaatkan AI dalam bisnis | Menteri UMKM, Juli 2026 |
+
+Landing hanya menampilkan satu angka supaya teksnya tidak menumpuk (26 Desember 2026). Cadangan untuk poster, video, atau presentasi: **51%** UMKM terkendala akses modal (Apindo, 2023, 1.083 responden) dan **> 90%** UMKM disebut belum memanfaatkan AI dalam bisnis (Menteri UMKM, Juli 2026).
 
 Kalimat akar masalah: *"Masalah UMKM sering berakar dari minimnya pembeli. Karena itu BANTUIN mulai dari pemasaran dan catatan usaha."*
 
@@ -656,7 +656,7 @@ Kalimat akar masalah: *"Masalah UMKM sering berakar dari minimnya pembeli. Karen
 
 **Janji Cilin:** *Aku jujur kalau tidak tahu. Aku tanya dulu sebelum menyimpan. Aku tidak pernah minta nomor rekening atau PIN.*
 
-**Penafian (footer):** *BANTUIN adalah alat bantu, bukan penasihat keuangan, pajak, atau hukum. Periksa persyaratan resmi sebelum mengurus legalitas atau pembiayaan.*
+**Penafian (footer):** *BANTUIN adalah alat bantu berbasis AI, bukan penasihat keuangan, pajak, atau hukum.* Cukup sekali di footer; soal data yang diproses AI, kemungkinan salah, dan pinjaman dijawab di Tanya jawab.
 
 ### 12.3 Tata letak
 

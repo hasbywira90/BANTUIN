@@ -1,9 +1,9 @@
 import { Link } from 'react-router';
 import { useGulirKe } from '../../hooks/useGulirLanding.js';
-import { MODUL, PENAFIAN, PENJELASAN_AI } from './data.js';
+import { MODUL, PENAFIAN } from './data.js';
 import { IDENTITAS, adaTautan } from './identitas.js';
 
-/** Footer (design-brief 5.10): identitas tim, modul, tentang, karya, penjelasan AI, penafian. */
+/** Footer (design-brief 5.10): identitas tim, modul, tentang, karya, dan penafian satu baris. */
 export function FooterLanding() {
   const gulirKe = useGulirKe();
   const jangkar = (id: string, label: string) => (
@@ -43,7 +43,6 @@ export function FooterLanding() {
             <li>{jangkar('cara-kerja', 'Cara kerja')}</li>
             <li>{jangkar('janji', 'Janji Cilin')}</li>
             <li>{jangkar('tanya-jawab', 'Tanya jawab')}</li>
-            <li>{jangkar('sumber', 'Sumber data')}</li>
           </ul>
         </nav>
         <nav aria-label="Karya">
@@ -70,13 +69,8 @@ export function FooterLanding() {
         </nav>
       </div>
       <div className="kontainer footer-bawah teks-kecil">
-        <p>{PENJELASAN_AI}</p>
         <p>{PENAFIAN}</p>
         <p>© 2026 Tim BANTUIN · Informatics Expo UII 2026</p>
-        <p>
-          Gaya tampilan terinspirasi dari lokerin.site sebagai acuan suasana. Semua ilustrasi, ikon,
-          dan teks dibuat sendiri oleh tim.
-        </p>
       </div>
     </footer>
   );

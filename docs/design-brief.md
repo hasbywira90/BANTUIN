@@ -312,7 +312,6 @@ Dua kolom (ponsel: bertumpuk).
 | Angka besar **70,2%** + keterangan "pemilik UMKM bermasalah saat memasarkan produk (DSInnovate, 2023, 1.500 responden)" | |
 | 3 kartu poin, masing-masing ikon kecil + judul + satu kalimat: **Bingung mulai dari mana** · **Untung-rugi tidak tercatat** · **Berkas belum siap** | |
 | Paragraf akar masalah: "Masalah UMKM sering berakar dari minimnya pembeli [5]. Karena itu BANTUIN mulai dari promosi dan catatan usaha." | |
-| Baris sumber kecil: 51% terkendala modal (Apindo, 2023) · > 90% belum memakai AI (Menteri UMKM, Juli 2026) | |
 
 Semua angka wajib menyertakan sumber dan tahun (PRD LAN-01). Kertas catatan diam dan tidak boleh menutupi tulisan di layar HP: di samping HP bila kolomnya cukup lebar, di atas dan bawahnya pada 900 sampai 1199 px.
 
@@ -382,8 +381,6 @@ Dua kolom: kiri judul + kisi 2 × 2 poin; kanan ilustrasi papan.
 | Poin 4 | **Data di HP-mu.** Tidak ada akun. Nomor rekening, PIN, dan KTP tidak pernah diminta. |
 | Ilustrasi | Papan klip line-art berisi 3 baris janji dengan centang hijau, stempel miring **"JANJI CILIN"** bergaris hijau, dan Cilin kecil menempel di pojok papan. Satu label gantung oranye kecil: "Draf, boleh diedit" |
 
-Bagian ini juga memuat penafian singkat dari PDF: bukan pengganti akuntan, tidak menjamin pinjaman, syarat bisa berubah.
-
 ### 5.7 Kartu fitur (ramah untuk semua)
 
 H2: "Dipakai sambil **melayani pembeli.**" Empat kartu sejajar (ponsel 1 kolom, tablet 2 kolom), masing-masing ilustrasi kecil di panel `--sand` + judul + satu kalimat.
@@ -420,7 +417,7 @@ Teks rata tengah di atas panorama Jalan Cilin penuh (4.3):
 
 ### 5.10 Footer
 
-Krem `--sand`. Kolom: logotype + satu kalimat + nama tim dan sekolah · **Modul** (Cekin, Ramein, Catetin, Siapin) · **Tentang** (Cara kerja, Janji Cilin, Tanya jawab, Sistem desain) · **Karya** (GitHub, VibeIT 2026, dan Video demo setelah tautannya ada). Baris bawah: "© 2026 Tim BANTUIN · Informatics Expo UII 2026" dan penafian singkat. Tautan sumber data menuju daftar sumber.
+Krem `--sand`. Kolom: logotype + satu kalimat + nama tim dan sekolah · **Modul** (Cekin, Ramein, Catetin, Siapin) · **Tentang** (Cara kerja, Janji Cilin, Tanya jawab, Sistem desain) · **Karya** (GitHub, VibeIT 2026, dan Video demo setelah tautannya ada). Baris bawah: "© 2026 Tim BANTUIN · Informatics Expo UII 2026" dan penafian satu kalimat.
 
 ---
 
