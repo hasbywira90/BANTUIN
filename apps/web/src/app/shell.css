@@ -1,7 +1,38 @@
 /* Kerangka aplikasi (DESIGN 11). */
+.shell {
+  --inset-nav: max(var(--safe-bottom), var(--papan-ketik, 0px));
+  --chip-tinggi: var(--sentuh);
+  --tombol-tinggi-sm: var(--sentuh);
+  overflow-wrap: anywhere;
+  container: layar / inline-size;
+}
+
+/* Fokus keyboard berhenti di atas navigasi bawah, bukan di baliknya (WCAG 2.4.11).
+   Dihitung untuk dua baris label, supaya tetap cukup saat teks diperbesar. */
+html:has(.shell) {
+  --gulir-bawah: calc(var(--s-10) + 2 * var(--lh-catatan) + var(--safe-bottom));
+  scroll-padding-bottom: var(--gulir-bawah);
+
+  @media (min-width: 1024px) {
+    scroll-padding-bottom: 0;
+  }
+}
+
+/* Sisakan dua baris label ketika ukuran teks diperbesar. */
+@container layar (width < 19em) {
+  .nav-utama,
+  .shell-utama {
+    --nav-tinggi: calc(var(--s-10) + 2 * var(--lh-catatan));
+  }
+
+  .nav-utama .nav-item > span:last-child {
+    word-break: break-all;
+  }
+}
+
 .shell-utama {
   min-height: 100dvh;
-  padding-bottom: calc(var(--nav-tinggi) + var(--safe-bottom));
+  padding-bottom: calc(var(--nav-tinggi) + var(--inset-nav));
 
   @media (min-width: 1024px) {
     padding-bottom: 0;
@@ -21,7 +52,9 @@
   margin-inline: auto;
   padding: calc(var(--s-4) + var(--safe-top)) var(--s-4) var(--s-6);
 
-  &:focus {
+  /* Difokuskan oleh kode saat layar berganti (useFokusLayar), bukan kontrol yang bisa ditekan. */
+  &:focus,
+  & h1:focus {
     outline: none;
   }
 
@@ -44,13 +77,26 @@
   }
 }
 /* Chat Cilin satu halaman penuh: selebar area konten, chat mengisi tinggi layar. */
-.konten-penuh {
+.konten-penuh,
+.konten:has(> .tata-samping > .halaman-chat) {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - var(--nav-tinggi) - var(--inset-nav));
+  & > .tata-samping {
+    flex: 1;
+    & > .halaman-chat {
+      align-self: stretch;
+    }
+  }
   @media (min-width: 1024px) {
-    max-width: none;
-    display: flex;
-    flex-direction: column;
     min-height: 100dvh;
   }
+  @media (max-width: 1023px) {
+    padding-bottom: 0;
+  }
+}
+.konten-penuh {
+  max-width: none;
 }
 .halaman-cilin {
   display: flex;
@@ -62,11 +108,6 @@
   }
   & .halaman-chat {
     flex: 1;
-
-    /* Di desktop tinggi chat diatur flex .konten-penuh, bukan rumus min-height ponsel. */
-    @media (min-width: 1024px) {
-      min-height: 0;
-    }
   }
   & .gelembung-baris {
     max-width: min(85%, var(--gelembung-maks));
@@ -115,14 +156,15 @@
 .lewati {
   position: absolute;
   left: var(--s-2);
-  top: -100px;
+  bottom: 100%;
   z-index: 30;
-  padding: var(--s-2) var(--s-4);
+  padding: var(--s-3) var(--s-4);
   border-radius: var(--r-md);
   background: var(--surface);
 
   &:focus {
     top: var(--s-2);
+    bottom: auto;
   }
 }
 
@@ -136,30 +178,45 @@
 }
 
 .tab-modul {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.5rem), 1fr));
+  padding: var(--s-1);
   gap: var(--s-1);
-  overflow-x: auto;
-  margin-bottom: var(--s-4);
-  border-bottom: 1px solid var(--line);
-  scrollbar-width: none;
+  background: var(--sand);
+  border-radius: var(--r-lg);
 
   & a,
   & [role='tab'] {
-    display: inline-flex;
+    display: flex;
     align-items: center;
+    justify-content: center;
     gap: var(--s-1);
     min-height: var(--sentuh);
-    padding: 0 var(--s-3);
+    padding: var(--s-1);
+    border: 0;
+    border-radius: var(--r-md);
+    background: none;
     color: var(--ink-muted);
+    font: inherit;
+    font-size: var(--fs-kecil);
     font-weight: 600;
     text-decoration: none;
-    white-space: nowrap;
-    border-bottom: var(--garis-modul) solid transparent;
-
+    cursor: pointer;
+    text-align: center;
+    transition: transform var(--t-fast);
+    &:active {
+      transform: scale(var(--nav-tekan));
+    }
     &[aria-current='page'],
     &[aria-selected='true'] {
-      color: var(--green-700);
-      border-bottom-color: var(--green-700);
+      color: var(--white);
+      background: var(--green-700);
+      font-weight: 700;
+    }
+    @media (hover: hover) {
+      &:hover:not([aria-current], [aria-selected='true']) {
+        background: var(--surface);
+      }
     }
   }
 }
@@ -168,7 +225,6 @@
 .halaman-chat {
   display: flex;
   flex-direction: column;
-  min-height: calc(100dvh - var(--nav-tinggi) - var(--safe-bottom) - 140px);
 }
 
 .halaman-chat .daftar-pesan {
@@ -178,12 +234,18 @@
 
 .halaman-chat .bilah-input {
   position: sticky;
-  bottom: calc(var(--nav-tinggi) + var(--safe-bottom));
-  margin-inline: calc(-1 * var(--s-4));
+  bottom: calc(var(--nav-tinggi) + var(--inset-nav));
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  padding-inline: 0;
+
+  /* Pada pembesaran teks, beri ruang untuk membaca riwayat dan contoh kalimat. */
+  @container layar (width < 19em) {
+    position: static;
+  }
 
   @media (min-width: 1024px) {
     bottom: 0;
-    margin-inline: 0;
+    padding-inline: var(--s-3);
     border: 1px solid var(--line);
     border-radius: var(--r-lg);
   }
@@ -215,11 +277,56 @@
   width: 100%;
 }
 
-.tab-modul [role='tab'] {
-  border-top: 0;
-  border-inline: 0;
-  background: none;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
+.shell .chip {
+  max-width: 100%;
+  white-space: normal;
+  justify-content: center;
+  padding-inline: var(--s-3);
+  transition: transform var(--t-fast);
+  &:active:not(:disabled) {
+    transform: scale(var(--nav-tekan));
+  }
+}
+.shell :where(input, textarea, select, .kolom, .kolom-uang, .kartu, .tumpuk, .baris) {
+  min-inline-size: 0;
+}
+.shell :is(input, textarea, select, .kolom, .kolom-uang) {
+  max-inline-size: 100%;
+}
+.shell :is(input, textarea)::placeholder {
+  color: var(--ink-muted);
+  opacity: 1;
+}
+.shell .kolom :is(input, textarea, select):focus {
+  background: var(--surface);
+}
+.shell .uang {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.shell .tumpuk > .kepala-halaman,
+.shell .tumpuk > .kepala-modul {
+  margin-bottom: 0;
+}
+.shell .baris-gulir {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.shell :is(.lencana, .lencana-demo) {
+  white-space: normal;
+  max-width: 100%;
+  height: auto;
+}
+.shell .lencana svg {
+  flex: none;
+}
+
+@keyframes langkah-masuk {
+  from {
+    opacity: 0.5;
+    transform: translateY(var(--s-2));
+  }
+}
+.langkah-baru {
+  animation: langkah-masuk var(--t-sheet);
 }

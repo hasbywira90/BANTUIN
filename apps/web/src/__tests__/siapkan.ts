@@ -1,4 +1,4 @@
-/** Persiapan uji komponen: matcher jest-dom, IndexedDB tiruan, dan polyfill `<dialog>` untuk jsdom. */
+/** Persiapan uji komponen: matcher jest-dom, IndexedDB tiruan, serta pengganti gulir dan `<dialog>` untuk jsdom. */
 import '@testing-library/jest-dom/vitest';
 import 'fake-indexeddb/auto';
 import { cleanup } from '@testing-library/react';
@@ -8,6 +8,8 @@ afterEach(() => {
   cleanup();
   localStorage.clear();
 });
+
+window.scrollTo = () => {};
 
 const proto = HTMLDialogElement.prototype;
 if (typeof proto.showModal !== 'function') {

@@ -36,7 +36,8 @@ export interface PengenalSuara {
 export type KonstruktorPengenalSuara = new () => PengenalSuara;
 
 export function ambilPengenalSuara(): KonstruktorPengenalSuara | null {
-  if (typeof window === 'undefined') return null;
+  // Browser hanya mengizinkan mikrofon di HTTPS dan localhost, jadi tombolnya tidak ditawarkan.
+  if (typeof window === 'undefined' || window.isSecureContext === false) return null;
   const w = window as unknown as {
     SpeechRecognition?: KonstruktorPengenalSuara;
     webkitSpeechRecognition?: KonstruktorPengenalSuara;
