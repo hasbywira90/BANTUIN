@@ -5,7 +5,7 @@ import { Eyebrow } from '../umum/Eyebrow.js';
 import { AngkaHitung } from './AngkaHitung.js';
 import { JudulBagian } from './JudulBagian.js';
 import { MockupHP } from './MockupHP.js';
-import { ANGKA_MASALAH, KERTAS } from './data.js';
+import { KERTAS } from './data.js';
 
 const POIN = [
   {
@@ -57,16 +57,6 @@ export function Masalah() {
           <p>
             Masalah UMKM sering berakar dari minimnya pembeli. Karena itu BANTUIN mulai dari promosi
             dan catatan usaha.
-          </p>
-          <p id="sumber" className="teks-kecil teks-muted">
-            Sumber:{' '}
-            {ANGKA_MASALAH.map((a, i) => (
-              <span key={a.angka}>
-                {i > 0 && ' · '}
-                {a.angka} {a.teks} ({a.sumber})
-              </span>
-            ))}
-            . Angka-angka ini gambaran umum, bukan jaminan hasil.
           </p>
         </div>
         <div className="masalah-gambar" data-muncul="gambar">

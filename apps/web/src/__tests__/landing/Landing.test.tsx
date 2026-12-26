@@ -62,8 +62,16 @@ describe('Landing', () => {
       expect(within(modul).getByRole('link', { name: new RegExp(nama) })).toBeInTheDocument();
     }
     expect(screen.getByText(/DSInnovate, 2023/)).toBeInTheDocument();
-    expect(screen.getByText(/Apindo, 2023/)).toBeInTheDocument();
-    expect(screen.getByText(/Menteri UMKM, Juli 2026/)).toBeInTheDocument();
+  });
+
+  it('penafian cukup sekali di footer, penjelasan AI ada di Tanya jawab (LAN-04)', () => {
+    tiruMatchMedia(true);
+    renderLanding();
+    const penafian = screen.getAllByText(/bukan penasihat keuangan, pajak, atau hukum/);
+    expect(penafian).toHaveLength(1);
+    expect(screen.getByRole('contentinfo')).toContainElement(penafian[0]!);
+    expect(screen.getByText(/diproses layanan AI pihak ketiga/)).toBeInTheDocument();
+    expect(screen.getByText(/tidak menjamin pinjaman disetujui/)).toBeInTheDocument();
   });
 
   it('Tanya jawab berisi 6 pertanyaan dalam <details>', () => {
