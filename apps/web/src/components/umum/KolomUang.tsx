@@ -1,4 +1,5 @@
 import { useId, useState, type ChangeEvent } from 'react';
+import { angka } from '../../lib/format.js';
 
 export interface PropsKolomUang {
   label: string;
@@ -10,8 +11,6 @@ export interface PropsKolomUang {
   id?: string;
 }
 
-const pemisah = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 });
-
 /** Ubah teks bebas jadi bilangan bulat rupiah: hanya digit yang dipakai. */
 export function uraiKolomUang(teks: string): number | null {
   const digit = teks.replace(/\D/g, '');
@@ -20,7 +19,7 @@ export function uraiKolomUang(teks: string): number | null {
   return Number.isSafeInteger(n) ? n : null;
 }
 
-export const tampilKolomUang = (n: number | null) => (n === null ? '' : pemisah.format(n));
+export const tampilKolomUang = (n: number | null) => (n === null ? '' : angka(n));
 
 /** Kolom uang: awalan Rp tetap, pemisah ribuan otomatis, label di atas, galat di bawah (DESIGN 5). */
 export function KolomUang({ label, nilai, onUbah, galat, keterangan, wajib, id }: PropsKolomUang) {

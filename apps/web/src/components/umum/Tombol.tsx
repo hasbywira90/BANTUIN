@@ -20,6 +20,7 @@ export function Tombol({
   className,
   children,
   disabled,
+  onClick,
   type = 'button',
   ...rest
 }: PropsTombol) {
@@ -36,9 +37,12 @@ export function Tombol({
     <button
       type={type}
       className={kelas}
-      disabled={disabled || memuat}
+      disabled={disabled}
       aria-busy={memuat || undefined}
       {...rest}
+      // Bukan `disabled`: tombol yang sedang memuat harus tetap memegang fokus papan ketik.
+      aria-disabled={memuat || undefined}
+      onClick={memuat ? (e) => e.preventDefault() : onClick}
     >
       {memuat ? <span className="pemutar" aria-hidden="true" /> : ikon}
       {children}

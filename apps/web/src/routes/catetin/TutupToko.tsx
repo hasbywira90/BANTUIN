@@ -76,7 +76,7 @@ export function TutupToko() {
   const produkAndalan = andalan ? data.hpp.get(normalisasiItem(andalan.produk.item)) : undefined;
 
   return (
-    <div className="tumpuk tutup-toko">
+    <div className="tumpuk kolom-baca tutup-toko">
       <div className="tumpuk-rapat">
         <h2>Tutup toko hari ini</h2>
         <p className="teks-kecil teks-muted">{tanggalPanjang(tanggal)}</p>
@@ -209,7 +209,10 @@ function TambahCatatan() {
       />
       {!daring && (
         <p className="teks-kecil teks-muted">
-          {TEKS.perluInternet} <Link to="/app/catetin/manual">Catat manual</Link>
+          {TEKS.perluInternet}{' '}
+          <Link className="tautan-panah" to="/app/catetin/manual">
+            Catat manual
+          </Link>
         </p>
       )}
       <SheetKonfirmasi
@@ -258,7 +261,7 @@ function PromoBesok({
   };
 
   const salin = async () => {
-    if (teks && (await salinTeks(teks))) tampilkanToast({ pesan: 'Tersalin.' });
+    if (teks) tampilkanToast({ pesan: (await salinTeks(teks)) ? 'Tersalin.' : TEKS.gagalSalin });
   };
 
   const tautanRamein = `/app/ramein?${new URLSearchParams({ produk: nama, harga: String(hargaJual) })}`;
@@ -322,7 +325,9 @@ function PromoBesok({
           {ai.error.message}
         </GelembungChat>
       )}
-      <Link to={tautanRamein}>Bikin konten lengkap di Ramein</Link>
+      <Link className="tautan-panah" to={tautanRamein}>
+        Bikin konten lengkap di Ramein
+      </Link>
     </div>
   );
 }

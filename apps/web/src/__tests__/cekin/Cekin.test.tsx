@@ -32,6 +32,7 @@ describe('Cekin', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Mulai pertanyaan' }));
     for (const [i, jawab] of JAWABAN.entries()) {
       expect(screen.getByText(`Pertanyaan ${i + 1} dari 7`)).toBeInTheDocument();
+      expect(screen.getByRole('heading', { level: 1 })).toHaveFocus();
       const lanjut = screen.getByRole('button', { name: i === 6 ? 'Lihat hasil' : 'Lanjut' });
       expect(lanjut).toBeDisabled();
       await userEvent.click(screen.getByLabelText(jawab));
@@ -39,7 +40,7 @@ describe('Cekin', () => {
       await userEvent.click(lanjut);
     }
 
-    expect(await screen.findByRole('heading', { name: 'Kondisi usaha Kakak' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Kondisi usaha Kakak' })).toHaveFocus();
     const harapan = nilaiCekin({
       jenisUsaha: 'kuliner',
       kanalJual: ['wa'],
@@ -117,5 +118,33 @@ describe('Cekin', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Benar, lanjut' }));
     expect(screen.getByText('Pertanyaan 3 dari 7')).toBeInTheDocument();
+    expect(screen.getByText('Termasuk ini, tinggal 4 pertanyaan.')).toBeVisible();
+  });
+
+  it('menawarkan hasil di pertanyaan terakhir yang belum dijawab dari cerita', async () => {
+    vi.stubGlobal(
+      'fetch',
+      fetchTiruan({
+        jawaban: {
+          jenisUsaha: 'kuliner',
+          kanalJual: ['wa'],
+          rutinPromosi: null,
+          pencatatan: 2,
+          tahuUntung: 1,
+          nib: 1,
+          nyamanPonsel: 0,
+        },
+      }).f,
+    );
+    renderDiRute(<Cekin />);
+    await userEvent.type(await screen.findByLabelText(/Ceritakan usaha/), 'jualan keripik');
+    await userEvent.click(screen.getByRole('button', { name: 'Isi dari ceritaku' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Benar, lanjut' }));
+    expect(screen.getByText('Ini pertanyaan terakhir, Kak.')).toBeVisible();
+    const tombol = screen.getByRole('button', { name: 'Lihat hasil' });
+    expect(tombol).toBeDisabled();
+    await userEvent.click(screen.getByLabelText('Tiap minggu'));
+    expect(tombol).toBeEnabled();
+    expect(await db.cekin.count()).toBe(0);
   });
 });

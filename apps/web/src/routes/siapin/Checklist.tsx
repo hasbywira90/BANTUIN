@@ -52,7 +52,11 @@ export function Checklist() {
     return (
       <>
         <KembaliSiapin />
+        <h1>Panduan berkas</h1>
         <p>Panduan untuk tujuan ini belum tersedia, Kak.</p>
+        <Link className="tombol tombol-utama" to="/app/siapin/ringkasan">
+          Buka Ringkasan Usaha
+        </Link>
       </>
     );
   }
@@ -80,6 +84,8 @@ function IsiChecklist({ panduan }: { panduan: PanduanTujuan }) {
   );
   const ids = dokumen.map((d) => idItemChecklist(tujuan, d.id));
   const persen = persenKesiapan(ids, status);
+  const siap = ids.filter((id) => status[id] === 'siap').length;
+  const berikut = dokumen.find((d) => status[idItemChecklist(tujuan, d.id)] !== 'siap');
 
   const ubah = (itemId: string, nilai: StatusItem) =>
     db.checklist.put({
@@ -95,25 +101,39 @@ function IsiChecklist({ panduan }: { panduan: PanduanTujuan }) {
       <KembaliSiapin />
       <h1>{LABEL_TUJUAN[tujuan]}</h1>
       {panduan.contoh && <p className="lencana-demo">Contoh, belum diverifikasi</p>}
-      <div className="tumpuk-rapat">
-        <p className="label" data-testid="persen-kesiapan">
-          Kesiapan {persen}%
-        </p>
+      <div className="tumpuk-rapat progres-berkas">
+        <div className="baris" role="status">
+          <p className="label" data-testid="persen-kesiapan">
+            Kesiapan {persen}%
+          </p>
+          <span className="teks-kecil">
+            {siap} dari {ids.length} siap
+          </span>
+        </div>
         <progress
           className="stepper-batang"
           max={100}
           value={persen}
           aria-label={`Kesiapan ${persen}%`}
         />
+        {berikut ? (
+          <a className="tautan-panah" href={`#dok-${idItemChecklist(tujuan, berikut.id)}`}>
+            Lanjut ke {berikut.nama}
+          </a>
+        ) : (
+          <Link className="tautan-panah" to="/app/siapin/ringkasan">
+            Buka Ringkasan Usaha
+          </Link>
+        )}
       </div>
-      <ul className="tumpuk" aria-label="Checklist dokumen">
+      <ul className="tumpuk checklist-berkas" aria-label="Checklist dokumen">
         {dokumen.map((d) => {
           const id = idItemChecklist(tujuan, d.id);
           const sekarang = status[id] ?? 'belum';
           return (
             <li key={d.id}>
               <Kartu className="tumpuk-rapat">
-                <span className="item-dokumen" id={`dok-${id}`}>
+                <span tabIndex={-1} className="item-dokumen" id={`dok-${id}`}>
                   {d.nama}
                 </span>
                 <div className="baris" role="group" aria-labelledby={`dok-${id}`}>
@@ -161,7 +181,7 @@ function DaftarSumber({ sumber }: { sumber: readonly SumberKb[] }) {
         {sumber.map((s, i) => (
           <li key={i} className="teks-kecil">
             {POLA_HTTPS.test(s.url) ? (
-              <a href={s.url} target="_blank" rel="noopener noreferrer">
+              <a className="tautan-panah" href={s.url} target="_blank" rel="noopener noreferrer">
                 {s.judul}
               </a>
             ) : (
@@ -192,7 +212,7 @@ function TanyaCilin({ tujuan }: { tujuan: Tujuan }) {
   const tanya = () => void ai.jalankan({ pertanyaan: teks.trim(), tujuan });
 
   return (
-    <Kartu className="tumpuk">
+    <Kartu className="tumpuk kolom">
       <label className="label" htmlFor={id}>
         Tanya Cilin soal berkas
       </label>

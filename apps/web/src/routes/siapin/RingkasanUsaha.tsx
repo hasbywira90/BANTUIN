@@ -111,7 +111,7 @@ function IsiRingkasan({ profil, angka }: { profil: ProfilUsaha | null; angka: An
   const salin = async () => {
     const ok = await salinTeks(teksLengkap());
     if (ok) tandaiJejak('ringkasanUsahaDisimpan');
-    tampilkanToast({ pesan: ok ? 'Ringkasan tersalin.' : 'Gagal menyalin, Kak.' });
+    tampilkanToast({ pesan: ok ? 'Ringkasan tersalin.' : TEKS.gagalSalin });
   };
   const unduh = () => {
     unduhTeks('ringkasan-usaha.txt', teksLengkap());
@@ -127,7 +127,7 @@ function IsiRingkasan({ profil, angka }: { profil: ProfilUsaha | null; angka: An
       </Link>
       <h1>Ringkasan Usaha</h1>
 
-      <Kartu className="tumpuk">
+      <Kartu className="tumpuk rekap-usaha">
         <h2>Dari catatan Catetin</h2>
         <dl className="angka-ringkasan">
           <div>
@@ -147,13 +147,15 @@ function IsiRingkasan({ profil, angka }: { profil: ProfilUsaha | null; angka: An
         </dl>
         {angka.jumlahBulanTercatat < 1 && (
           <p className="teks-kecil teks-muted">
-            Data penjualan masih sedikit. <Link to="/app/catetin">Catat penjualan</Link> dulu supaya
-            ringkasannya lebih kuat.
+            Tambahkan penjualan agar ringkasan lebih lengkap.{' '}
+            <Link className="tautan-panah" to="/app/catetin">
+              Catat penjualan
+            </Link>
           </p>
         )}
       </Kartu>
 
-      <Kartu className="tumpuk">
+      <Kartu className="tumpuk profil-usaha">
         <h2>Tentang usaha Kakak</h2>
         <div className="kolom">
           <label className="label" htmlFor={`${id}-nama`}>

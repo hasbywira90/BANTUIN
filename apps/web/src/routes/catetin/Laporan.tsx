@@ -1,4 +1,9 @@
-import { susunLaporan, type Laporan as DataLaporan, type Periode } from '@bantuin/shared';
+import {
+  rentangPeriode,
+  susunLaporan,
+  type Laporan as DataLaporan,
+  type Periode,
+} from '@bantuin/shared';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
 import { GrafikBatang } from '../../components/catetin/GrafikBatang.js';
@@ -35,8 +40,12 @@ export function Laporan() {
   const [periode, setPeriode] = useState<Periode>('harian');
   const hari = hariIni();
   const laporan = useLiveQuery(async () => {
-    const semua = await db.transaksi.toArray();
-    return susunLaporan(semua, periode, hari);
+    const { mulai, selesai } = rentangPeriode(periode, hari);
+    const catatan = await db.transaksi
+      .where('tanggal')
+      .between(mulai, selesai, true, true)
+      .toArray();
+    return susunLaporan(catatan, periode, hari);
   }, [periode, hari]);
 
   return (
@@ -58,7 +67,11 @@ export function Laporan() {
           ))}
         </div>
       </div>
-      {laporan && <IsiLaporan key={`${periode}-${laporan.jumlahTransaksi}`} laporan={laporan} />}
+      {laporan?.periode !== periode ? (
+        <p role="status">Membuka laporan…</p>
+      ) : (
+        <IsiLaporan key={`${periode}-${laporan.jumlahTransaksi}`} laporan={laporan} />
+      )}
     </div>
   );
 }
@@ -67,33 +80,31 @@ export function IsiLaporan({ laporan }: { laporan: DataLaporan }) {
   const rugi = laporan.labaBersih < 0;
   return (
     <>
-      <p className="teks-muted">{judulRentang(laporan)}</p>
-      <div className="ringkas-laporan">
-        <Kartu className="kartu-untung">
-          <p className="label">{rugi ? 'Rugi bersih' : 'Untung bersih'}</p>
-          <p
-            className={['angka-besar', rugi && 'angka-rugi'].filter(Boolean).join(' ')}
-            data-testid="untung-bersih"
-          >
-            {rupiah(Math.abs(laporan.labaBersih))}
-          </p>
-          <p className="teks-kecil teks-muted">{TEKS.pribadiTidakDihitung}</p>
-        </Kartu>
-        <div className="dua-kolom">
-          <Kartu>
-            <p className="label">Masuk</p>
-            <p className="uang" data-testid="total-masuk">
+      <section className="sampul-buku ringkas-laporan" aria-label="Ringkasan laporan">
+        <p className="tanggal-laporan">{judulRentang(laporan)}</p>
+        <p className="label">{rugi ? 'Rugi bersih' : 'Untung bersih'}</p>
+        <p
+          className={['angka-besar', rugi && 'angka-rugi'].filter(Boolean).join(' ')}
+          data-testid="untung-bersih"
+        >
+          {rupiah(Math.abs(laporan.labaBersih))}
+        </p>
+        <dl>
+          <div>
+            <dt>Masuk</dt>
+            <dd className="uang" data-testid="total-masuk">
               {rupiah(laporan.pemasukan)}
-            </p>
-          </Kartu>
-          <Kartu>
-            <p className="label">Keluar</p>
-            <p className="uang" data-testid="total-keluar">
+            </dd>
+          </div>
+          <div>
+            <dt>Keluar</dt>
+            <dd className="uang" data-testid="total-keluar">
               {rupiah(laporan.pengeluaran)}
-            </p>
-          </Kartu>
-        </div>
-      </div>
+            </dd>
+          </div>
+        </dl>
+      </section>
+      <p className="teks-kecil teks-muted">{TEKS.pribadiTidakDihitung}</p>
       {laporan.jumlahTransaksi === 0 ? (
         <KeadaanKosong
           judul="Belum ada catatan di periode ini"

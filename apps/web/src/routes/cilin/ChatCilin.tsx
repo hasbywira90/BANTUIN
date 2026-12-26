@@ -8,10 +8,8 @@ export function ChatCilin() {
     <div className="halaman-cilin">
       <KepalaModul
         ikon={<Cilin ekspresi="senang" dekoratif />}
-        eyebrow="Cilin · teman usaha"
-        judul="Chat Cilin,"
-        tekan="tanya apa saja."
-        lede="Soal catatan, konten promosi, kondisi usaha, atau berkas. Angka tetap dihitung aplikasi."
+        judul="Chat Cilin"
+        lede="Teman usaha Kakak"
         ringkas
       />
       <ChatUmum />

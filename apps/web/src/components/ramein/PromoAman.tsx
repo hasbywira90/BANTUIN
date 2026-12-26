@@ -1,3 +1,4 @@
+import './ramein.css';
 import { CalculatorIcon as Calculator } from '@phosphor-icons/react/dist/csr/Calculator';
 import { ShieldCheckIcon as ShieldCheck } from '@phosphor-icons/react/dist/csr/ShieldCheck';
 import { WarningCircleIcon as WarningCircle } from '@phosphor-icons/react/dist/csr/WarningCircle';

@@ -10,6 +10,30 @@ beforeEach(kosongkanDb);
 afterEach(() => vi.unstubAllGlobals());
 
 describe('Ramein', () => {
+  it('bisa mengulang setelah galat dan mempertahankan draf bila pembuatan ulang gagal', async () => {
+    const gagal = fetchTiruan({}, { status: 503 }).f;
+    const sukses = fetchTiruan(DEMO_CONTENT.respons).f;
+    vi.stubGlobal(
+      'fetch',
+      vi
+        .fn(sukses)
+        .mockImplementationOnce(gagal)
+        .mockImplementationOnce(sukses)
+        .mockImplementationOnce(gagal),
+    );
+    renderDiRute(<Ramein />);
+    await userEvent.click(screen.getByRole('button', { name: 'Pakai contoh' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Bikin konten' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Coba lagi' }));
+    expect(await screen.findByRole('tabpanel')).toHaveTextContent(DEMO_CONTENT.respons.deskripsi!);
+    await userEvent.click(screen.getByRole('button', { name: 'Bikin ulang' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Draf sebelumnya masih bisa dipakai.',
+    );
+    expect(screen.getByRole('tabpanel')).toHaveTextContent(DEMO_CONTENT.respons.deskripsi!);
+    expect(await db.konten.count()).toBe(0);
+  });
+
   it('hanya nama dan harga yang wajib; tidak ada kolom prompt', async () => {
     const { f, panggilan } = fetchTiruan(DEMO_CONTENT.respons);
     vi.stubGlobal('fetch', f);

@@ -58,7 +58,7 @@ export function CatatChat() {
   }, [berhasil]);
 
   useEffect(() => {
-    ujung.current?.scrollIntoView?.({ block: 'end' });
+    if (pesan?.length) ujung.current?.scrollIntoView?.({ block: 'nearest' });
   }, [pesan?.length, ai.status]);
 
   const itemDikenal = async () => {
@@ -130,10 +130,14 @@ export function CatatChat() {
           aria-live="polite"
           aria-label="Percakapan dengan Cilin"
         >
-          <GelembungChat peran="cilin" ekspresi={daftarPesan.length === 0 ? ekspresi : 'senang'}>
-            {PEMBUKA_CATAT}
-          </GelembungChat>
-          {daftarPesan.length === 0 && <PanduanCatat />}
+          {pesan?.length === 0 && (
+            <>
+              <GelembungChat peran="cilin" ekspresi={ekspresi}>
+                {PEMBUKA_CATAT}
+              </GelembungChat>
+              <PanduanCatat />
+            </>
+          )}
           {daftarPesan.map((p, i) => (
             <GelembungChat
               key={p.id}
@@ -169,18 +173,20 @@ export function CatatChat() {
               </span>
             </GelembungChat>
           )}
-          <div ref={ujung} />
         </div>
 
         {!daring && (
           <p className="teks-kecil teks-muted">
-            {TEKS.perluInternet} <Link to="/app/catetin/manual">Catat manual</Link>
+            {TEKS.perluInternet}{' '}
+            <Link className="tautan-panah" to="/app/catetin/manual">
+              Catat manual
+            </Link>
           </p>
         )}
 
         <BilahInputChat
           label="Ketik transaksi"
-          placeholder="ketik transaksi..."
+          placeholder="Ketik transaksi…"
           contoh={CONTOH_CATAT}
           jawabanCepat={klarifikasi ? jawabanCepat(klarifikasi.pertanyaan) : undefined}
           maks={MAKS_TEKS}
@@ -189,6 +195,7 @@ export function CatatChat() {
           suara
           onKirim={kirim}
         />
+        <div ref={ujung} className="ujung-chat" aria-hidden />
 
         <SheetKonfirmasi
           buka={draf !== null}
@@ -205,28 +212,14 @@ export function CatatChat() {
   );
 }
 
-const LANGKAH_CATAT = [
-  { judul: 'Ceritakan', isi: 'Ketik atau ucapkan, misal: tadi jual 20 es teh 5 ribuan.' },
-  {
-    judul: 'Cek draf',
-    isi: 'Cilin susun jadi transaksi. Angkanya dihitung kode, Kakak tinggal cek.',
-  },
-  { judul: 'Simpan', isi: 'Tersimpan di HP ini dan langsung masuk laporan untung-rugi.' },
-] as const;
-
-/** Panduan tiga langkah saat percakapan masih kosong. */
+/** Panduan saat percakapan masih kosong. */
 function PanduanCatat() {
   return (
     <ol className="panduan-catat" aria-label="Cara mencatat">
-      {LANGKAH_CATAT.map((l, i) => (
-        <li key={l.judul}>
-          <span className="panduan-nomor" aria-hidden="true">
-            {i + 1}
-          </span>
-          <span className="tumpuk-rapat">
-            <strong>{l.judul}</strong>
-            <span className="teks-kecil teks-muted">{l.isi}</span>
-          </span>
+      {['Ceritakan', 'Cek draf', 'Simpan'].map((judul, i) => (
+        <li key={judul}>
+          <span aria-hidden>{i + 1}</span>
+          {judul}
         </li>
       ))}
     </ol>

@@ -102,3 +102,61 @@
     font-weight: 600;
   }
 }
+.cekin {
+  & .cerita-cekin {
+    gap: var(--s-3);
+  }
+  & .cerita-cekin h2 {
+    font-size: var(--fs-h3);
+  }
+  & .pilihan-besar {
+    min-inline-size: 0;
+  }
+  & .pilihan input {
+    flex: none;
+  }
+  & .pilihan:has(input:checked) {
+    color: var(--green-700);
+  }
+  & .stepper .label {
+    font-weight: 700;
+    color: var(--green-700);
+  }
+  & .langkah {
+    flex-wrap: wrap;
+  }
+  & .langkah-centang {
+    flex: 1 1 12rem;
+  }
+  & .kartu-kondisi {
+    margin: 0;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  }
+  & .area {
+    flex-flow: row wrap;
+    align-content: flex-start;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-2);
+  }
+  & .area > :last-child {
+    flex-basis: 100%;
+  }
+  & .lencana {
+    padding-inline: var(--s-2);
+  }
+}
+.pertanyaan-cilin {
+  display: flex;
+  gap: var(--s-3);
+  align-items: center;
+  & h1 {
+    padding: var(--s-3) var(--s-4);
+    border-radius: var(--r-lg) var(--r-lg) var(--r-lg) var(--s-1);
+    background: var(--green-700);
+    color: var(--white);
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+    text-wrap: balance;
+  }
+}

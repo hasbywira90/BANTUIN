@@ -12,10 +12,10 @@ import { Kartu } from '../umum/Kartu.js';
  * diperbarui langsung setiap transaksi tersimpan.
  */
 export function RingkasanHariIni() {
-  const laporan = useLiveQuery(
-    async () => susunLaporan(await db.transaksi.toArray(), 'harian', hariIni()),
-    [],
-  );
+  const laporan = useLiveQuery(async () => {
+    const hari = hariIni();
+    return susunLaporan(await db.transaksi.where('tanggal').equals(hari).toArray(), 'harian', hari);
+  }, []);
   if (!laporan) return null;
   const rugi = laporan.labaBersih < 0;
   return (

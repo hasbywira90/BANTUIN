@@ -1,37 +1,45 @@
-import { ArrowDownLeftIcon as ArrowDownLeft } from '@phosphor-icons/react/dist/csr/ArrowDownLeft';
 import { ArrowRightIcon as ArrowRight } from '@phosphor-icons/react/dist/csr/ArrowRight';
-import { ArrowUpRightIcon as ArrowUpRight } from '@phosphor-icons/react/dist/csr/ArrowUpRight';
+import { CaretRightIcon as CaretRight } from '@phosphor-icons/react/dist/csr/CaretRight';
 import { DownloadSimpleIcon as DownloadSimple } from '@phosphor-icons/react/dist/csr/DownloadSimple';
 import { GearIcon as Gear } from '@phosphor-icons/react/dist/csr/Gear';
 import { InfoIcon as Info } from '@phosphor-icons/react/dist/csr/Info';
-import { NotePencilIcon as NotePencil } from '@phosphor-icons/react/dist/csr/NotePencil';
-import { StorefrontIcon as Storefront } from '@phosphor-icons/react/dist/csr/Storefront';
-import { mingguBerjalan, susunLaporan, type HasilCekin } from '@bantuin/shared';
+import {
+  aksiTerdeteksi,
+  mingguBerjalan,
+  type HasilCekin,
+  type KodeAksi,
+  type Laporan,
+  type Minggu,
+} from '@bantuin/shared';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { lazy, Suspense, useState } from 'react';
-import { Link } from 'react-router';
-import { perluPengingatEkspor, pilihSaran } from '../../components/beranda/saran.js';
+import { Link, useLoaderData } from 'react-router';
+import { BukuWarung, Pintasan } from '../../components/beranda/BukuWarung.js';
+import {
+  perluPengingatEkspor,
+  pilihSaran,
+  pesanSaran,
+  type Saran,
+} from '../../components/beranda/saran.js';
 import { DaftarRencana } from '../../components/cekin/DaftarRencana.js';
 import { KartuKondisi } from '../../components/cekin/KartuKondisi.js';
 import { Cilin } from '../../components/cilin/Cilin.js';
 import { Eyebrow } from '../../components/umum/Eyebrow.js';
-import { Kartu } from '../../components/umum/Kartu.js';
 import { Tombol } from '../../components/umum/Tombol.js';
 import { useToast } from '../../components/umum/Toast.js';
-import { UbinModul } from '../../components/umum/UbinModul.js';
 import '../../components/beranda/beranda.css';
 import { db } from '../../db/db.js';
-import { eksporTerakhir, unduhEkspor } from '../../db/ekspor.js';
 import { cekinTerakhir } from '../../db/profil.js';
-import { useAksiTerdeteksi } from '../../hooks/useKemajuan.js';
-import { rupiah, tanggalPanjang } from '../../lib/format.js';
-import { sudahTutupToko } from '../../lib/jejak.js';
-import { MODUL } from '../../lib/modul.js';
+import { kumpulkanFakta } from '../../hooks/useKemajuan.js';
 import { IkonModul } from '../../ilustrasi/ikon-modul.js';
+import { tanggalPanjang } from '../../lib/format.js';
+import { eksporTerakhir, sudahTutupToko } from '../../lib/jejak.js';
+import { MODUL } from '../../lib/modul.js';
 import { TEKS } from '../../lib/teks.js';
 import { hariIni } from '../../lib/waktu.js';
+import { bacaMinggu, KUNCI_SAPAAN, type muatRingkasan } from './ringkasan.js';
 
-export const KUNCI_SAPAAN = 'bantuin:sapaanSelesai';
+export { KUNCI_SAPAAN } from './ringkasan.js';
 
 /** Ilustrasi Jalan Cilin di kaki kartu sapaan; dimuat terpisah agar JS awal tetap ringan. */
 const JalanLatar = lazy(async () => {
@@ -39,21 +47,15 @@ const JalanLatar = lazy(async () => {
   return { default: () => <JalanCilin varian="latar" /> };
 });
 
-/** Beranda (DESIGN 8.1, 8.2): sapaan pertama, lalu saran Cilin, Kartu Kondisi, rencana, ringkasan. */
+/** Beranda (DESIGN 8.1, 8.2): sapaan pertama, lalu buku kas, rencana, saran Cilin dan kondisi usaha. */
 export function Beranda() {
-  const [sapaanSelesai, setSapaanSelesai] = useState(
-    () => localStorage.getItem(KUNCI_SAPAAN) === '1',
-  );
-  const selesaikan = () => {
-    localStorage.setItem(KUNCI_SAPAAN, '1');
-    setSapaanSelesai(true);
-  };
-
-  if (!sapaanSelesai) return <SapaanPertama onSelesai={selesaikan} />;
-  return <RingkasanBeranda />;
+  // Dibaca sekali saat dibuka: tombol sapaan langsung pindah halaman, jadi layar ini tidak ikut berganti.
+  const [sapaanSelesai] = useState(() => localStorage.getItem(KUNCI_SAPAAN) === '1');
+  return sapaanSelesai ? <RingkasanBeranda /> : <SapaanPertama />;
 }
 
-function SapaanPertama({ onSelesai }: { onSelesai: () => void }) {
+function SapaanPertama() {
+  const selesaikan = () => localStorage.setItem(KUNCI_SAPAAN, '1');
   return (
     <section className="sapaan beranda-hero" aria-labelledby="judul-sapaan">
       <Eyebrow>Teman usaha kecilmu</Eyebrow>
@@ -73,10 +75,10 @@ function SapaanPertama({ onSelesai }: { onSelesai: () => void }) {
         ))}
       </ul>
       <div className="tumpuk sapaan-aksi">
-        <Link className="tombol tombol-utama tombol-penuh" to="/app/cekin" onClick={onSelesai}>
+        <Link className="tombol tombol-utama tombol-penuh" to="/app/cekin" onClick={selesaikan}>
           Cek kondisi usahaku
         </Link>
-        <Link className="tombol tombol-garis tombol-penuh" to="/app/catetin" onClick={onSelesai}>
+        <Link className="tombol tombol-garis tombol-penuh" to="/app/catetin" onClick={selesaikan}>
           Langsung coba Catetin
         </Link>
       </div>
@@ -94,152 +96,127 @@ function SapaanPertama({ onSelesai }: { onSelesai: () => void }) {
 }
 
 function RingkasanBeranda() {
-  const data = useLiveQuery(async () => {
-    const [transaksi, cekin] = await Promise.all([db.transaksi.toArray(), cekinTerakhir()]);
-    const pertama = transaksi.reduce<string | null>(
-      (min, t) => (min === null || t.dibuatPada < min ? t.dibuatPada : min),
-      null,
-    );
-    return {
-      laporan: susunLaporan(transaksi, 'mingguan', hariIni()),
-      cekin: cekin ?? null,
-      dataPertama: pertama,
-    };
-  }, []);
+  const hari = hariIni();
+  const awal = useLoaderData<typeof muatRingkasan>();
+  const laporan = useLiveQuery(
+    () => bacaMinggu(hari),
+    [hari],
+    awal?.hari === hari ? awal.laporan : undefined,
+  );
 
-  if (!data) return null;
-  const { laporan, cekin } = data;
   return (
     <div className="beranda">
-      <section className="beranda-hero" aria-labelledby="judul-beranda">
-        <div className="beranda-hero-atas">
-          <div className="kepala-modul-teks">
-            <Eyebrow>{tanggalPanjang(hariIni())}</Eyebrow>
-            <h1 id="judul-beranda" className="kepala-modul-judul">
-              Halo, <em>Kak!</em>
-            </h1>
-            <p className="kepala-modul-lede">
-              {laporan.jumlahTransaksi > 0
-                ? 'Ini ringkasan usaha Kakak minggu ini.'
-                : 'Belum ada catatan minggu ini. Cukup ceritakan satu penjualan ke Cilin.'}
-            </p>
-          </div>
-          <Link
-            className="tombol-ikon tombol-ikon-kartu"
-            to="/app/pengaturan"
-            aria-label="Pengaturan"
-          >
-            <Gear size={24} aria-hidden="true" />
-          </Link>
+      <header className="salam-beranda">
+        <div>
+          <time dateTime={hari}>{tanggalPanjang(hari)}</time>
+          <h1>Halo, Kak!</h1>
         </div>
-        {laporan.jumlahTransaksi > 0 ? (
-          <dl className="statistik-minggu">
-            <div className="stat stat-utama">
-              <dt>{laporan.labaBersih >= 0 ? 'Untung' : 'Rugi'} bersih minggu ini</dt>
-              <dd className="uang" data-testid="untung-minggu">
-                {rupiah(Math.abs(laporan.labaBersih))}
-              </dd>
-              <Link className="tautan-panah" to="/app/catetin/laporan">
-                Lihat laporan
-                <ArrowRight size={16} weight="bold" aria-hidden="true" />
-              </Link>
-            </div>
-            <div className="stat">
-              <dt>
-                <ArrowDownLeft size={16} weight="bold" aria-hidden="true" className="stat-masuk" />
-                Masuk
-              </dt>
-              <dd className="uang">{rupiah(laporan.pemasukan)}</dd>
-            </div>
-            <div className="stat">
-              <dt>
-                <ArrowUpRight size={16} weight="bold" aria-hidden="true" className="stat-keluar" />
-                Keluar
-              </dt>
-              <dd className="uang">{rupiah(laporan.pengeluaran)}</dd>
-            </div>
-          </dl>
-        ) : (
-          <Link className="tombol tombol-utama beranda-hero-aksi" to="/app/catetin">
-            <NotePencil size={20} aria-hidden="true" />
-            Catat penjualan
-          </Link>
-        )}
-        <div className="beranda-hero-latar" aria-hidden="true">
-          <Suspense fallback={null}>
-            <JalanLatar />
-          </Suspense>
-        </div>
-      </section>
-      <PengingatEkspor dataPertama={data.dataPertama} />
-      <div className="beranda-kisi">
+        <Link
+          className="tombol-ikon tombol-ikon-kartu"
+          to="/app/pengaturan"
+          aria-label="Pengaturan"
+        >
+          <Gear size={24} aria-hidden />
+        </Link>
+      </header>
+      {laporan === null ? (
+        <GagalBaca />
+      ) : (
         <div className="beranda-kolom">
-          <SaranCilin cekin={cekin} />
-          {cekin && <KartuTutupToko />}
-          {cekin && <Kondisi cekin={cekin} />}
+          <BukuWarung laporan={laporan} />
+          <Pintasan sudah={sudahTutupToko(hari)} />
         </div>
-        <div className="beranda-kolom">
-          {cekin ? <Rencana cekin={cekin} /> : <KartuTutupToko />}
-        </div>
-      </div>
-      <section className="tumpuk" aria-labelledby="judul-modul">
-        <div className="kepala-seksi">
-          <Eyebrow>Modul</Eyebrow>
-          <h2 id="judul-modul" className="judul-seksi">
-            Mau dibantu <em>apa hari ini?</em>
-          </h2>
-        </div>
-        <div className="kisi-modul">
-          {MODUL.map((m) => (
-            <UbinModul key={m.id} modul={m} />
-          ))}
-        </div>
-      </section>
+      )}
+      {laporan && (
+        <Aktivitas
+          hari={hari}
+          laporan={laporan}
+          kosong={awal?.hari === hari && awal?.kosong === true}
+        />
+      )}
     </div>
   );
 }
 
-function SaranCilin({ cekin }: { cekin: HasilCekin | null }) {
-  const terdeteksi = useAksiTerdeteksi();
-  const minggu = cekin ? mingguBerjalan(cekin.dibuatPada.slice(0, 10), hariIni()) : 1;
-  const saran = pilihSaran(cekin?.rencana ?? null, terdeteksi, minggu);
-
-  const isi =
-    saran.jenis === 'cekin'
-      ? {
-          teks: 'Yuk cek kondisi usaha dulu, biar aku tahu harus bantu dari mana.',
-          ke: '/app/cekin',
-          aksi: 'Cek kondisi usahaku',
-        }
-      : saran.jenis === 'langkah'
-        ? {
-            teks: `Hari ini kita mulai dari: ${saran.aksi.judul.toLowerCase()}, ya.`,
-            ke: saran.aksi.rute,
-            aksi: 'Mulai sekarang',
-          }
-        : {
-            teks: 'Semua langkah rencana sudah beres. Hebat, Kak! Tetap catat penjualan tiap hari ya.',
-            ke: '/app/catetin',
-            aksi: 'Catat sekarang',
-          };
-
+function GagalBaca() {
   return (
-    <Kartu className="tumpuk kartu-saran" data-testid="saran-cilin">
-      <p className="label-mono">Saran Cilin hari ini</p>
-      <div className="saran-isi">
-        <Cilin ekspresi={saran.jenis === 'beres' ? 'berhasil' : 'senang'} dekoratif />
-        <p className="saran-gelembung">{isi.teks}</p>
+    <div role="alert" className="kosong">
+      <Cilin ekspresi="ragu" dekoratif />
+      <p>Data di perangkat ini belum bisa dibaca, Kak.</p>
+      <Tombol onClick={() => window.location.reload()}>Muat ulang</Tombol>
+    </div>
+  );
+}
+
+/** Tanggal pembuatan pertama serta jejak tugas mencakup semua minggu, termasuk data pribadi.
+ * Riwayat ini tidak ikut menentukan angka buku kas. */
+async function bacaAktivitas() {
+  const [riwayat, cekin] = await Promise.all([db.transaksi.toArray(), cekinTerakhir()]);
+  const dataPertama = riwayat.reduce<string | null>(
+    (min, t) => (min === null || t.dibuatPada < min ? t.dibuatPada : min),
+    null,
+  );
+  const terdeteksi = cekin ? aksiTerdeteksi(await kumpulkanFakta(riwayat)) : new Set<KodeAksi>();
+  return { cekin, dataPertama, terdeteksi };
+}
+
+function Aktivitas({ hari, laporan, kosong }: { hari: string; laporan: Laporan; kosong: boolean }) {
+  const data = useLiveQuery(
+    () => bacaAktivitas().catch(() => null),
+    [],
+    kosong ? { cekin: undefined, dataPertama: null, terdeteksi: new Set<KodeAksi>() } : undefined,
+  );
+  if (data === null) return <GagalBaca />;
+  if (!data)
+    return (
+      <p className="teks-kecil teks-muted" role="status">
+        Memuat saran Cilin…
+      </p>
+    );
+  const { cekin, terdeteksi, dataPertama } = data;
+  const minggu = cekin ? mingguBerjalan(cekin.dibuatPada.slice(0, 10), hari) : 1;
+  const saran = pilihSaran(cekin?.rencana ?? null, terdeteksi, minggu);
+  return (
+    <>
+      <div className="beranda-kolom">
+        {cekin && <Rencana cekin={cekin} minggu={minggu} terdeteksi={terdeteksi} />}
+        <SaranCilin saran={saran} adaPenjualan={laporan.pemasukan > 0} />
       </div>
-      <Link className="tombol tombol-utama tombol-penuh" to={isi.ke}>
-        {isi.aksi}
-      </Link>
-    </Kartu>
+      <PengingatEkspor dataPertama={dataPertama} />
+      <nav className="modul-beranda" aria-labelledby="judul-modul">
+        <h2 id="judul-modul">Mau dibantu apa?</h2>
+        <div>
+          {MODUL.map((m) => (
+            <Link key={m.id} to={'/app/' + m.id}>
+              <IkonModul modul={m.id} ukuran={38} />
+              {m.nama}
+            </Link>
+          ))}
+        </div>
+      </nav>
+      {cekin && <Kondisi cekin={cekin} />}
+    </>
+  );
+}
+
+function SaranCilin({ saran, adaPenjualan }: { saran: Saran; adaPenjualan: boolean }) {
+  const isi = pesanSaran(saran, adaPenjualan);
+  return (
+    <aside className="saran-beranda" aria-label="Saran Cilin" data-testid="saran-cilin">
+      <Cilin ekspresi={saran.jenis === 'beres' ? 'berhasil' : 'senang'} dekoratif />
+      <div>
+        <p>{isi.teks}</p>
+        <Link to={isi.ke}>
+          {isi.aksi} <ArrowRight size={18} weight="bold" aria-hidden />
+        </Link>
+      </div>
+    </aside>
   );
 }
 
 function Kondisi({ cekin }: { cekin: HasilCekin }) {
   return (
-    <section className="tumpuk" aria-labelledby="judul-kondisi">
+    <section className="kondisi-beranda" aria-labelledby="judul-kondisi">
       <div className="kepala-halaman">
         <h2 id="judul-kondisi">Kondisi usaha</h2>
         <Link className="tombol tombol-teks tombol-sm" to="/app/cekin?ulang=1">
@@ -251,20 +228,47 @@ function Kondisi({ cekin }: { cekin: HasilCekin }) {
   );
 }
 
-function Rencana({ cekin }: { cekin: HasilCekin }) {
-  const terdeteksi = useAksiTerdeteksi();
-  const minggu = mingguBerjalan(cekin.dibuatPada.slice(0, 10), hariIni());
-  const ubahSelesai = (aksiId: string, selesai: boolean) =>
-    db.cekin.update(cekin.id, {
-      rencana: cekin.rencana.map((l) => (l.aksiId === aksiId ? { ...l, selesai } : l)),
-    });
+function Rencana({
+  cekin,
+  minggu,
+  terdeteksi,
+}: {
+  cekin: HasilCekin;
+  minggu: Minggu;
+  terdeteksi: ReadonlySet<KodeAksi>;
+}) {
+  const tampilkanToast = useToast();
+  const langkah = cekin.rencana.filter((l) => l.minggu === minggu);
+  const jumlah = langkah.filter((l) => l.selesai || terdeteksi.has(l.aksiId as KodeAksi)).length;
+  async function ubahSelesai(aksiId: string, selesai: boolean) {
+    try {
+      await db.transaction('rw', db.cekin, async () => {
+        const terbaru = await db.cekin.get(cekin.id);
+        if (terbaru)
+          await db.cekin.update(cekin.id, {
+            rencana: terbaru.rencana.map((l) => (l.aksiId === aksiId ? { ...l, selesai } : l)),
+          });
+      });
+    } catch {
+      tampilkanToast({ pesan: 'Perubahan belum tersimpan. Coba lagi ya, Kak.' });
+    }
+  }
 
   return (
-    <section className="tumpuk" aria-labelledby="judul-rencana">
-      <div className="kepala-halaman">
-        <h2 id="judul-rencana">Rencana 30 hari</h2>
-        <span className="pil-minggu">Minggu {minggu} dari 4</span>
-      </div>
+    <details className="rencana-beranda">
+      <summary>
+        <span>Rencana minggu ini</span>
+        <span className="hitung-langkah">
+          {jumlah} dari {langkah.length} <span className="sr-only">langkah selesai</span>
+          <CaretRight size={16} weight="bold" aria-hidden />
+        </span>
+        <span className="progres-minggu" aria-hidden>
+          {langkah.map((l, i) => (
+            <span key={l.aksiId} data-penuh={i < jumlah || undefined} />
+          ))}
+        </span>
+        <span className="minggu-ke">Minggu {minggu} dari 4</span>
+      </summary>
       <DaftarRencana
         rencana={cekin.rencana}
         terdeteksi={terdeteksi}
@@ -272,16 +276,17 @@ function Rencana({ cekin }: { cekin: HasilCekin }) {
         onUbahSelesai={ubahSelesai}
       />
       <Link className="tautan-panah" to="/app/cekin">
-        Lihat rencana lengkap
-        <ArrowRight size={16} weight="bold" aria-hidden="true" />
+        Lihat rencana lengkap <span className="sr-only">30 hari</span>
+        <ArrowRight size={16} weight="bold" aria-hidden />
       </Link>
-    </section>
+    </details>
   );
 }
 
 function PengingatEkspor({ dataPertama }: { dataPertama: string | null }) {
   const tampilkanToast = useToast();
   const [disembunyikan, setDisembunyikan] = useState(false);
+  const [mengekspor, setMengekspor] = useState(false);
   if (
     disembunyikan ||
     !perluPengingatEkspor({ dataPertama, eksporTerakhir: eksporTerakhir(), sekarang: new Date() })
@@ -297,45 +302,32 @@ function PengingatEkspor({ dataPertama }: { dataPertama: string | null }) {
           <Tombol
             varian="garis"
             ukuran="sm"
+            memuat={mengekspor}
             onClick={async () => {
-              await unduhEkspor();
-              setDisembunyikan(true);
-              tampilkanToast({ pesan: 'Cadangan diunduh.' });
+              setMengekspor(true);
+              try {
+                await (await import('../../db/ekspor.js')).unduhEkspor();
+                setDisembunyikan(true);
+                tampilkanToast({ pesan: 'Cadangan diunduh.' });
+              } catch {
+                tampilkanToast({ pesan: 'Cadangan belum bisa diunduh. Coba lagi ya, Kak.' });
+              } finally {
+                setMengekspor(false);
+              }
             }}
           >
             Ekspor sekarang
           </Tombol>
-          <Tombol varian="teks" ukuran="sm" onClick={() => setDisembunyikan(true)}>
+          <Tombol
+            varian="teks"
+            ukuran="sm"
+            disabled={mengekspor}
+            onClick={() => setDisembunyikan(true)}
+          >
             Nanti saja
           </Tombol>
         </span>
       </span>
     </div>
-  );
-}
-
-/** Pintu masuk ritual harian Tutup Toko (CAT-12). */
-function KartuTutupToko() {
-  const sudah = sudahTutupToko(hariIni());
-  return (
-    <Kartu className="tumpuk-rapat kartu-aksi warna-catetin" data-testid="kartu-tutup-toko">
-      <div className="kartu-aksi-kepala">
-        <span className="ikon-bulat" aria-hidden="true">
-          <Storefront size={24} weight="duotone" />
-        </span>
-        <h2>{sudah ? 'Toko sudah ditutup hari ini' : 'Tutup toko hari ini'}</h2>
-      </div>
-      <p className="teks-kecil teks-muted">
-        {sudah
-          ? 'Mantap, Kak. Rekap dan promo besok sudah siap.'
-          : 'Lengkapi catatan, lihat untung hari ini, dan siapkan promo buat besok.'}
-      </p>
-      <Link
-        className={sudah ? 'tombol tombol-garis tombol-penuh' : 'tombol tombol-utama tombol-penuh'}
-        to="/app/catetin/tutup"
-      >
-        {sudah ? 'Lihat rekap' : 'Mulai tutup toko'}
-      </Link>
-    </Kartu>
   );
 }

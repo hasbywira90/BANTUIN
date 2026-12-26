@@ -1,11 +1,12 @@
 import { PlusIcon as Plus } from '@phosphor-icons/react/dist/csr/Plus';
 import { TrashIcon as Trash } from '@phosphor-icons/react/dist/csr/Trash';
 import {
-  Satuan,
+  SATUAN,
   hitungHPP,
   nilaiHarga,
   type HasilHPP,
   type PenilaianHarga,
+  type Satuan,
   type StatusHarga,
 } from '@bantuin/shared';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -108,8 +109,10 @@ export function Hpp() {
 
   return (
     <div className="tumpuk kolom-baca">
-      <h2>Kalkulator HPP</h2>
-      <p className="teks-muted teks-kecil">HPP = modal untuk bikin satu produk.</p>
+      <div className="tumpuk-rapat">
+        <h2>Kalkulator HPP</h2>
+        <p className="teks-muted teks-kecil">HPP = modal untuk bikin satu produk.</p>
+      </div>
       <Stepper langkah={langkah} total={TOTAL_LANGKAH} judul={JUDUL_LANGKAH[langkah - 1]!} />
 
       {langkah === 1 && (
@@ -237,13 +240,15 @@ function PilihSatuan({
   onUbah: (s: Satuan) => void;
 }) {
   return (
-    <select aria-label={label} value={nilai} onChange={(e) => onUbah(e.target.value as Satuan)}>
-      {Satuan.options.map((s) => (
-        <option key={s} value={s}>
-          {s}
-        </option>
-      ))}
-    </select>
+    <div className="kolom">
+      <select aria-label={label} value={nilai} onChange={(e) => onUbah(e.target.value as Satuan)}>
+        {SATUAN.map((s) => (
+          <option key={s} value={s}>
+            {s}
+          </option>
+        ))}
+      </select>
+    </div>
   );
 }
 
