@@ -851,17 +851,17 @@ html:has(.landing) {
     padding-left: var(--s-3);
   }
 }
-/* Di ponsel hanya kertas catatan yang berserak, sebagai pembuka; mulai 600 px mengelilingi HP. */
+/* Di ponsel kertas catatan di atas dan bawah HP; mulai 600 px mengelilinginya. */
 .masalah-gambar {
-  order: -1;
   position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: auto auto;
+  place-content: center;
+  place-items: center;
   gap: var(--s-4);
 }
 .mockup-hp {
-  display: none;
+  grid-column: 1 / -1;
   width: 240px;
   padding: 12px;
   border: 2px solid var(--art-line);
@@ -902,9 +902,11 @@ html:has(.landing) {
   color: var(--ink-muted);
 
   &:nth-of-type(1) {
+    order: -1;
     rotate: -6deg;
   }
   &:nth-of-type(2) {
+    order: -1;
     rotate: 5deg;
   }
   &:nth-of-type(3) {
@@ -916,13 +918,9 @@ html:has(.landing) {
 }
 @media (min-width: 600px) {
   .masalah-gambar {
-    order: 0;
-    display: grid;
-    place-items: center;
+    grid-template-columns: none;
+    place-content: normal;
     min-height: 360px;
-  }
-  .mockup-hp {
-    display: block;
   }
   .kertas {
     position: absolute;

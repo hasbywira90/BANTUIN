@@ -125,7 +125,7 @@ bantuin/
 │     └─ src/__tests__/         # mengikuti modul: catetin/, cekin/, ramein/, siapin/, umum/ (tiap modul punya schemas.test.ts)
 ├─ apps/
 │  ├─ web/
-│  │  ├─ public/                # favicon.svg dan ikon PWA (ikon/, PNG hasil scripts/aset-cilin.mjs)
+│  │  ├─ public/                # favicon.svg, ikon PWA (ikon/, PNG hasil scripts/aset-cilin.mjs), dan pasang.js: plugin tombol untuk landing page UMKM (ADR-024)
 │  │  ├─ scripts/               # aset-cilin.mjs: SVG Cilin (4 ekspresi) dan ikon PWA; kompres.mjs: .br dan .gz setelah build; bundel.mjs: isi JavaScript awal tiap halaman dan bundel 3D; poster-toko.mjs: memotret poster hero dari adegan 3D
 │  │  ├─ e2e/                   # skenario Playwright terhadap hasil build + API mode demo; toko.spec.ts: 3D di hero dan posternya
 │  │  │  ├─ beranda/            # Buku Warung, aksesibilitas dan pemulihan pembacaan data
@@ -728,7 +728,7 @@ Bila video demo dibenamkan dari YouTube, tambahkan `frame-src https://www.youtub
 
 - Pemecahan kode per rute (`lazy` milik React Router), landing page terpisah dari aplikasi. Kode kecil yang dipakai bersama dikelompokkan agar satu halaman tidak meminta puluhan berkas (`vite.config.ts`).
 - `mulai.ts` mengunduh React dan halaman yang dibuka bersamaan. Kode inti dan font ditandai *preload* di HTML.
-- Aset teks dikompres sekali saat build (Brotli dan gzip) lalu dikirim apa adanya oleh `middleware/statis.ts`. Berkas yang tidak ada dijawab 404, bukan halaman HTML, supaya *service worker* tidak menyimpan HTML sebagai skrip saat versi berganti.
+- Aset teks dikompres sekali saat build (Brotli dan gzip) lalu dikirim apa adanya oleh `middleware/statis.ts`. Berkas yang tidak ada dijawab 404, bukan halaman HTML, supaya *service worker* tidak menyimpan HTML sebagai skrip saat versi berganti. Hanya `/pasang.js` yang boleh dimuat situs lain (`Cross-Origin-Resource-Policy: cross-origin`, ADR-024).
 - Validator zod dan ekspor atau impor data dimuat saat dibutuhkan. Validasi respons tetap selalu berjalan.
 - Data lokal untuk tampilan pertama ditunggu paling lama 200 ms (`lib/tunggu.ts`); lebih dari itu layar menampilkan status memuat.
 - Font dihosting sendiri, subset Latin, `font-display: swap`.

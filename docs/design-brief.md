@@ -308,12 +308,12 @@ Dua kolom (ponsel: bertumpuk).
 
 | Kiri | Kanan |
 |---|---|
-| H2: "Usaha kecil jarang kurang semangat. **Sering kurang pembeli.**" | Ilustrasi kecil: mockup HP berisi Kartu Kondisi Usaha, dikelilingi 4 kertas catatan miring ("utang Bu Ijah 20rb?", "harga naik lagi", "caption apa ya…", "NIB itu apa?"). Di ponsel hanya kertasnya yang tampil, sebagai pembuka bagian |
+| H2: "Usaha kecil jarang kurang semangat. **Sering kurang pembeli.**" | Ilustrasi kecil: mockup HP berisi Kartu Kondisi Usaha, dikelilingi 4 kertas catatan miring ("utang Bu Ijah 20rb?", "harga naik lagi", "caption apa ya…", "NIB itu apa?"). Di ponsel gambar ini tampil setelah teks |
 | Angka besar **70,2%** + keterangan "pemilik UMKM bermasalah saat memasarkan produk (DSInnovate, 2023, 1.500 responden)" | |
 | 3 kartu poin, masing-masing ikon kecil + judul + satu kalimat: **Bingung mulai dari mana** · **Untung-rugi tidak tercatat** · **Berkas belum siap** | |
 | Paragraf akar masalah: "Masalah UMKM sering berakar dari minimnya pembeli [5]. Karena itu BANTUIN mulai dari promosi dan catatan usaha." | |
 
-Semua angka wajib menyertakan sumber dan tahun (PRD LAN-01). Kertas catatan diam dan tidak boleh menutupi tulisan di layar HP: di samping HP bila kolomnya cukup lebar, di atas dan bawahnya pada 900 sampai 1199 px.
+Semua angka wajib menyertakan sumber dan tahun (PRD LAN-01). Kertas catatan diam dan tidak boleh menutupi tulisan di layar HP: di samping HP bila kolomnya cukup lebar, di atas dan bawahnya di ponsel dan pada 900 sampai 1199 px.
 
 ### 5.4 Bagian khas: gerobak melewati empat langkah
 
@@ -449,7 +449,7 @@ Tidak ada gulir horizontal halaman. Target sentuh ≥ 44 px di semua ukuran.
 | `TokoHero` | Poster warung, adegan 3D, dan tombol jeda | Hanya di landing; 4.7 |
 | `Lapak` | Gerobak es teh Bu Rina | Dekoratif, `aria-hidden`; 4.6 |
 | `AlurCara` | Jalan, gerobak, dan empat langkah bernomor | 5.4 |
-| `MockupHP` | Bingkai HP CSS | Disembunyikan di ponsel |
+| `MockupHP` | Bingkai HP CSS | Tampil di semua ukuran layar |
 | `KepalaLanding` | Logotype, tautan jangkar, tombol | Menempel dan buram saat digulir |
 | `LencanaStatus` | Ikon + teks + warna | DESIGN bagian 5 |
 

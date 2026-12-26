@@ -158,7 +158,7 @@ Format: **ID**, kebutuhan, prioritas (M = Must, S = Should, C = Could), dan krit
 | UMU-09 | Aplikasi dapat dipasang ke layar utama (PWA) dan membuka halaman dasar saat luring | S | Halaman shell dan data lokal terbuka tanpa jaringan; fitur AI menampilkan pesan "perlu internet" |
 | UMU-10 | Semua teks antarmuka berbahasa Indonesia sehari-hari | M | Tidak ada teks bahasa Inggris pada alur utama kecuali nama merek |
 | UMU-11 | **Temuan Cilin**: saran di Beranda membaca catatan pengguna dan mendahulukan masalah yang terlihat, yaitu harga di bawah modal, penjualan turun, untung tipis, dan produk terlaris tanpa HPP | S | Temuan dan urutannya dihitung aturan di kode (SDD 7.2), bukan AI; penurunan hanya disebut bila datanya cukup; tiap temuan punya tombol ke tindakan yang sesuai |
-| UMU-12 | **Tombol "Kelola usaha"** yang bisa dipasang di navbar landing page UMKM, baik buatan tim maupun yang sudah ada | S | Kode bisa disalin dari Pengaturan; tombol hanya tampil di HP pemilik setelah ia membuka link khusus; kode tidak memuat data usaha |
+| UMU-12 | **Tombol "Kelola usaha"** yang bisa dipasang di navbar landing page UMKM, baik buatan tim maupun yang sudah ada | S | Satu baris kode bisa disalin dari Pengaturan dan dipakai di HTML, React/Next.js/Vue, dan WordPress; tombol masuk ke navbar sendiri; hanya tampil di HP pemilik setelah ia membuka link khusus; kode tidak memuat data usaha |
 
 ### 8.2 Cekin (CEK)
 
@@ -375,4 +375,5 @@ Daftar sumber lengkap dan bernomor ada pada bagian 7 dokumen `BANTUIN_Dokumen_Ko
 | 0.3 | 22 Des 2026 | Tambah Tutup Toko (CAT-12), Promo Aman (RAM-09), dan input suara (CAT-13) sebagai Should untuk menyatukan alur antarmodul; alur pengguna langkah 6 |
 | 0.4 | 26 Des 2026 | "Laba bersih" dipisah menjadi sisa uang (kas) dan perkiraan untung jualan (HPP) karena belanja stok membuat untung tampak minus (CAT-07, CAT-12); tambah Temuan Cilin (UMU-11, Should) |
 | 0.5 | 26 Des 2026 | Tambah tombol "Kelola usaha" untuk landing page UMKM (UMU-12, Should), disetujui tim 26 Des |
+| 0.6 | 26 Des 2026 | Tombol UMU-12 dipasang dengan satu baris plugin (ADR-024), keputusan owner; LAN-01 cukup satu angka utama |
 | 0.2 | 21 Des 2026 | Cekin jadi 7 pertanyaan (sesuai konsep, "lama usaha" pindah ke Siapin); rencana aksi 4 × 3 langkah; cakupan Siapin dikunci ke NIB, KUR, PIRT; RAM-01 memakai istilah *nada* dan kolom klaim; tautan dokumen dipindah ke `docs/`; risiko orisinalitas desain ditambahkan |

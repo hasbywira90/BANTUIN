@@ -44,8 +44,11 @@ export function PasangTombol() {
       >
         <div className="tumpuk">
           <ol className="langkah-pasang">
-            <li>Salin kode di bawah, lalu kirim ke pembuat landing page Kakak.</li>
-            <li>Minta kodenya ditempel di dalam menu atas (navbar). Cukup sekali.</li>
+            <li>Salin satu baris kode di bawah, lalu kirim ke pembuat landing page Kakak.</li>
+            <li>
+              Minta kodenya ditempel sekali sebelum <code>{'</body>'}</code>. Tombolnya masuk ke
+              menu atas sendiri.
+            </li>
             <li>
               Di HP Kakak, buka alamat landing page ditambah <code>{TANDA_TAMPIL}</code> di
               belakangnya. Contoh: <code>tokokakak.com/{TANDA_TAMPIL}</code>
