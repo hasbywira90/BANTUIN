@@ -16,7 +16,8 @@ export function sajikanWeb(direktori: string = DIREKTORI_WEB_BAWAAN): Router | n
   const router = Router();
   router.use(express.static(direktori, { index: false, maxAge: '1h' }));
   router.use((req, res, next) => {
-    if (req.method !== 'GET' || req.path.startsWith('/api')) return next();
+    // HEAD ikut dilayani: pemeriksa tautan sering memakainya dan mengira 404 berarti situs mati.
+    if (!['GET', 'HEAD'].includes(req.method) || req.path.startsWith('/api')) return next();
     res.sendFile(indeks);
   });
   return router;

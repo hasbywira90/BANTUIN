@@ -236,6 +236,7 @@ describe('penyajian web produksi', () => {
     const spa = await request(app).get('/app/catetin');
     expect(spa.status).toBe(200);
     expect(spa.text).toContain('BANTUIN');
+    expect((await request(app).head('/app/catetin')).status).toBe(200);
     expect((await request(app).get('/api/tidak-ada')).status).toBe(404);
   });
 });
