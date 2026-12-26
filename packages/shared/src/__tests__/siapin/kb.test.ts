@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { entriTampil, entriTerverifikasi, muatKb, persenKesiapan } from '../../logic/siapin/kb.js';
-import type { EntriKb } from '../../schemas/siapin/kb.js';
+import { entriTampil, entriTerverifikasi, muatKb } from '../../logic/siapin/kb.js';
+import { persenKesiapan } from '../../logic/siapin/kesiapan.js';
+import { EntriKb } from '../../schemas/siapin/kb.js';
 
 const terverifikasi: EntriKb = {
   id: 'nib-uji',
@@ -15,6 +16,7 @@ const terverifikasi: EntriKb = {
 describe('KB Siapin', () => {
   it('semua berkas KB lolos skema', () => {
     expect(muatKb().length).toBeGreaterThan(0);
+    for (const e of muatKb()) expect(EntriKb.safeParse(e).error).toBeUndefined();
   });
 
   it('entri berpenanda [ISI ...] atau tanggal "DD" belum terverifikasi', () => {

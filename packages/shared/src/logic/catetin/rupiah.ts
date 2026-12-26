@@ -112,6 +112,7 @@ function uraiKataBilangan(teks: string): number | null {
         break;
       }
       case 'seribu':
+      case 'seribuan':
         if (tunda !== null || kelompok !== 0) return null;
         tunda = 1;
         if (!tutupKelompok(1_000)) return null;
@@ -166,13 +167,15 @@ export function parseRupiah(teks: string): number | null {
   return null;
 }
 
-const FORMAT_RUPIAH = new Intl.NumberFormat('id-ID', {
-  style: 'currency',
-  currency: 'IDR',
-  maximumFractionDigits: 0,
-});
+// Dibuat saat pertama dipakai: `Intl` pertama menahan cat pertama sekitar 100 ms di HP lambat.
+let pemformatRupiah: Intl.NumberFormat | undefined;
 
 /** Format tampilan, mis. `Rp 5.000` (spasi tak putus mengikuti `Intl`). */
 export function formatRupiah(n: number): string {
-  return FORMAT_RUPIAH.format(Math.round(n));
+  pemformatRupiah ??= new Intl.NumberFormat('id-ID', {
+    style: 'currency',
+    currency: 'IDR',
+    maximumFractionDigits: 0,
+  });
+  return pemformatRupiah.format(Math.round(n));
 }

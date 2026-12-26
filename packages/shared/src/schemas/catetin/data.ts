@@ -1,18 +1,12 @@
 /** Model data Catetin: transaksi dan HPP (SDD 6.1). */
 import { z } from 'zod';
 import { Id, Rupiah, Tanggal, WaktuIso } from '../umum/dasar.js';
+import { KATEGORI_TRANSAKSI, SATUAN } from './pilihan.js';
 
 export const TipeTransaksi = z.enum(['masuk', 'keluar']);
 export type TipeTransaksi = z.infer<typeof TipeTransaksi>;
 
-export const KategoriTransaksi = z.enum([
-  'penjualan',
-  'bahan',
-  'kemasan',
-  'operasional',
-  'tenaga_kerja',
-  'lainnya',
-]);
+export const KategoriTransaksi = z.enum(KATEGORI_TRANSAKSI);
 export type KategoriTransaksi = z.infer<typeof KategoriTransaksi>;
 
 export const Periode = z.enum(['harian', 'mingguan', 'bulanan']);
@@ -25,7 +19,7 @@ export type StatusHarga = z.infer<typeof StatusHarga>;
  * Satuan bahan HPP. `kg`↔`g` dan `l`↔`ml` dikonversi otomatis;
  * satuan hitung (`butir`, `pcs`, `bungkus`) harus sama antara beli dan pakai.
  */
-export const Satuan = z.enum(['kg', 'g', 'l', 'ml', 'butir', 'pcs', 'bungkus']);
+export const Satuan = z.enum(SATUAN);
 export type Satuan = z.infer<typeof Satuan>;
 
 export const Transaksi = z.object({

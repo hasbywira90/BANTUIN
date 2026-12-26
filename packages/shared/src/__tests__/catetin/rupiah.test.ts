@@ -13,6 +13,7 @@ describe('parseRupiah: 16 kasus wajib SDD 7.1', () => {
     ['1.5 juta', 1_500_000],
     ['2 jt', 2_000_000],
     ['seribu', 1000],
+    ['seribuan', 1000],
     ['dua puluh lima ribu', 25000],
     ['seratus ribu', 100_000],
     ['30 ribu', 30000],

@@ -1,5 +1,6 @@
 /** Tipe dasar yang dipakai lintas modul. */
 import { z } from 'zod';
+import { JENIS_USAHA, KANAL } from './pilihan.js';
 
 /** Tanggal `YYYY-MM-DD` menurut zona waktu perangkat. */
 export const Tanggal = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
@@ -13,17 +14,10 @@ export type WaktuIso = z.infer<typeof WaktuIso>;
 export const Rupiah = z.number().int().nonnegative().max(10_000_000_000);
 export type Rupiah = z.infer<typeof Rupiah>;
 
-export const JenisUsaha = z.enum([
-  'kuliner',
-  'fashion',
-  'kerajinan',
-  'jasa',
-  'pertanian',
-  'lainnya',
-]);
+export const JenisUsaha = z.enum(JENIS_USAHA);
 export type JenisUsaha = z.infer<typeof JenisUsaha>;
 
-export const Kanal = z.enum(['langsung', 'wa', 'medsos', 'marketplace', 'reseller']);
+export const Kanal = z.enum(KANAL);
 export type Kanal = z.infer<typeof Kanal>;
 
 export const LamaUsaha = z.enum(['kurang6bln', '6bln-2thn', 'lebih2thn']);
