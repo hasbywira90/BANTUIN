@@ -681,7 +681,7 @@ Dibuat di klien dari data Catetin: rata-rata pemasukan bulanan, jumlah bulan ter
 | Ancaman | Kontrol |
 |---|---|
 | Kunci API bocor | Kunci hanya di variabel lingkungan server; `.env` di `.gitignore`; pemindaian rahasia (`gitleaks`) di CI dan sebelum repositori dijadikan publik; **jangan pernah** menaruh kunci di kode klien atau `VITE_*` |
-| Penyalahgunaan endpoint AI | Batas laju, anggaran harian, batas ukuran isi, CORS daftar putih asal (`ALLOWED_ORIGIN`). Di balik proxy hosting, set `app.set('trust proxy', 1)` agar batas laju membaca IP asli, bukan IP proxy |
+| Penyalahgunaan endpoint AI | Batas laju, anggaran harian, batas ukuran isi, CORS daftar putih asal (`ALLOWED_ORIGIN`). Di balik proxy hosting, set `app.set('trust proxy', 1)` agar batas laju membaca IP asli, bukan IP proxy. Di VPS ber-IP bersama, IP asli dibaca Caddy dari `CF-Connecting-IP`. Header ini bisa dipalsukan bila Cloudflare dilewati, jadi anggaran harian tetap menjadi batas terakhir |
 | Injeksi prompt | Teks pengguna dibungkus penanda dan diperlakukan sebagai data; keluaran harus lolos skema; `niat` daftar putih; server tidak menjalankan aksi atas permintaan teks |
 | XSS | Semua teks dirender sebagai teks; tidak ada `dangerouslySetInnerHTML`; CSP ketat |
 | Kebocoran data | Log server hanya memuat metode, jalur, status, durasi, dan kode galat; **tidak** memuat isi permintaan atau respons |

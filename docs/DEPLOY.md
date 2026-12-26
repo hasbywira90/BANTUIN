@@ -6,11 +6,15 @@ HTTPS wajib: tanpa itu input suara dan pemasangan ke layar utama HP tidak jalan.
 
 ## 1. Arahkan domain ke VPS
 
-Di panel Rumahweb, buka pengaturan DNS `cedexprt.cloud`, lalu tambahkan:
+DNS `cedexprt.cloud` diatur di Cloudflare. Tambahkan:
 
-| Tipe | Nama | Isi |
-|---|---|---|
-| A | `bantuin` | alamat IP VPS |
+| Tipe | Nama | Isi | Proxy status |
+|---|---|---|---|
+| A | `bantuin` | alamat IP VPS | **DNS only** (awan abu-abu) |
+
+Bila awannya oranye, Cloudflare berdiri di depan VPS dan bisa menggagalkan penerbitan sertifikat HTTPS pertama.
+
+VPS dengan **IP bersama**: tambahkan juga domainnya di panel penyedia VPS, supaya port 80 dan 443 diteruskan ke VPS ini.
 
 Cek dari laptop. Lanjut ke langkah 5 hanya bila hasilnya sudah IP VPS:
 
@@ -21,7 +25,7 @@ nslookup bantuin.cedexprt.cloud 1.1.1.1
 ## 2. Masuk ke VPS dan pasang Docker
 
 ```bash
-ssh NAMA_USER@IP_VPS
+ssh -p PORT_SSH NAMA_USER@IP_VPS     # PORT_SSH dari panel VPS, bawaannya 22
 
 sudo apt update
 sudo apt install -y git curl docker.io docker-compose-v2 docker-buildx
@@ -29,11 +33,14 @@ sudo apt install -y git curl docker.io docker-compose-v2 docker-buildx
 # User khusus untuk BANTUIN, tanpa kata sandi
 sudo adduser --disabled-password --gecos "" deploy
 sudo usermod -aG docker deploy
+
+# Pastikan Docker bisa jalan di VPS ini
+sudo docker run --rm hello-world
 ```
 
 ## 3. Buka port
 
-Yang perlu terbuka hanya SSH, 80, dan 443. **Izinkan SSH dulu** sebelum menyalakan firewall supaya tidak terkunci. Bila SSH memakai port selain 22, ganti `OpenSSH` dengan nomor port itu.
+Yang perlu terbuka hanya SSH, 80, dan 443. **Izinkan SSH dulu** sebelum menyalakan firewall supaya tidak terkunci. Pakai port SSH di dalam VPS. Pada VPS dengan IP bersama, port di dalam tetap 22 walaupun dari luar nomornya lain.
 
 ```bash
 sudo ufw allow OpenSSH
@@ -89,6 +96,8 @@ docker compose ps                                  # app harus "healthy"
 curl https://bantuin.cedexprt.cloud/api/health     # "mode":"live"
 ```
 
+Setelah HTTPS aktif, ubah awan `bantuin` di Cloudflare menjadi **oranye (Proxied)**, dan pastikan **SSL/TLS** memakai mode **Full (strict)**. Pada VPS dengan IP bersama, semua pengunjung terlihat datang dari satu alamat, sehingga batas 12 permintaan AI per menit terpakai bersama. Lewat Cloudflare, Caddy bisa membaca alamat asli tiap pengunjung. Jangan memakai mode *Flexible*, karena halaman akan terus berputar (redirect).
+
 Lalu dari HP:
 
 1. Buka `https://bantuin.cedexprt.cloud`, catat satu penjualan lewat chat, dan lihat laporannya.
@@ -110,7 +119,7 @@ echo "command=\"$HOME/BANTUIN/deploy/pasang.sh\",restrict $(cat ~/kunci-github.p
 chmod 600 ~/.ssh/authorized_keys
 
 cat ~/kunci-github                                             # isi VPS_SSH_KEY
-echo "IP_VPS $(cut -d' ' -f1,2 /etc/ssh/ssh_host_ed25519_key.pub)"   # isi VPS_KNOWN_HOSTS
+echo "[IP_VPS]:PORT_SSH $(cut -d' ' -f1,2 /etc/ssh/ssh_host_ed25519_key.pub)"   # isi VPS_KNOWN_HOSTS
 ```
 
 **Di GitHub**, pemilik repositori (`hasbywira90`) membuka Settings:
@@ -121,11 +130,10 @@ echo "IP_VPS $(cut -d' ' -f1,2 /etc/ssh/ssh_host_ed25519_key.pub)"   # isi VPS_K
 | Variabel | Isi |
 |---|---|
 | `VPS_HOST` | IP VPS |
-| `VPS_KNOWN_HOSTS` | baris dari perintah `echo` di atas, dengan `IP_VPS` diganti IP yang sama |
+| `VPS_PORT` | port SSH dari luar. Boleh dikosongkan bila 22 |
+| `VPS_KNOWN_HOSTS` | baris dari perintah `echo` di atas, dengan IP dan port diganti yang asli. Bila portnya 22, tulis IP saja tanpa kurung siku |
 
 Setelah tersimpan, hapus kunci dari VPS: `rm ~/kunci-github ~/kunci-github.pub`. Jangan mengirim kunci lewat chat atau menaruhnya di repositori.
-
-Panduan ini memakai port SSH 22.
 
 **Yang terjadi saat push ke `main`:** CI menjalankan lint, tipe, uji, build, pindai rahasia, dan pemeriksaan isi Siapin. Bila semua lolos, VPS memasang commit itu dan menunggu aplikasinya sehat. Bila gagal, VPS kembali ke versi sebelumnya dan CI berwarna merah.
 
@@ -142,10 +150,10 @@ Jalankan sebagai user `deploy`, dari folder `BANTUIN`.
 | Menerapkan perubahan `.env` | `docker compose up -d` |
 | Melihat log aplikasi | `docker compose logs --tail 50 app` |
 | Melihat log HTTPS | `docker compose logs --tail 50 caddy` |
-| Memperbarui dari `develop` sebelum langkah 7 disetel | `git pull && docker compose up -d --build` |
+| Memperbarui dari `develop` sebelum langkah 7 disetel | `git pull && docker compose up -d --build && docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile` |
 
 **Kuota AI habis:** tidak perlu mengubah apa pun. Kalimat contoh tetap dijawab dengan jawaban tersimpan (berlabel "Mode demo"), dan pencatatan manual tetap jalan. Kalimat bebas baru bisa dipakai lagi setelah jatahnya kembali: pukul 15.00 WIB bila kuota Gemini yang habis, atau pukul 00.00 WIB bila batas `DAILY_AI_BUDGET` yang tercapai.
 
-**HTTPS belum aktif:** biasanya DNS belum mengarah ke VPS atau port 80 dan 443 masih tertutup. Lihat log Caddy. Jangan menghapus volume `caddy-data`, karena penerbitan sertifikat dibatasi per minggu.
+**HTTPS belum aktif saat pemasangan pertama:** biasanya awan di Cloudflare masih oranye, DNS belum mengarah ke VPS, atau port 80 dan 443 masih tertutup. Lihat log Caddy. Jangan menghapus volume `caddy-data`, karena penerbitan sertifikat dibatasi per minggu.
 
 Data usaha tersimpan di browser tiap pengguna, bukan di VPS, jadi tidak ada database yang perlu dicadangkan. Alamat BANTUIN sebaiknya tidak diganti setelah dipakai, karena catatan pengguna terikat pada alamat itu.
