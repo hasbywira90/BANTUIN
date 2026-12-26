@@ -151,6 +151,8 @@ export function parseRupiah(teks: string): number | null {
   s = s.replace(/[.,]-/g, ' ');
   s = s.replace(/\b(rp|idr|rupiah)\.?/g, ' ');
   s = s.replace(/\s+/g, ' ').trim();
+  // Akhiran lisan: "2500an", "10rb an", "5 ribuan" berarti harga itu sendiri.
+  s = s.replace(/^(\d[\d.,]*\s*(?:ribu|rb|juta|jt|k)?)[\s-]*an$/, '$1').trim();
   if (s === '' || s.includes('-')) return null;
 
   const cocok = POLA_ANGKA.exec(s);

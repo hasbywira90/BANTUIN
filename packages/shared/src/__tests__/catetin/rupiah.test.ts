@@ -4,6 +4,10 @@ import { formatRupiah, parseRupiah } from '../../logic/catetin/rupiah.js';
 describe('parseRupiah: 16 kasus wajib SDD 7.1', () => {
   it.each([
     ['5 ribuan', 5000],
+    ['2500an', 2500],
+    ['2.500-an', 2500],
+    ['10rb an', 10_000],
+    ['10rban', 10_000],
     ['5rb', 5000],
     ['5k', 5000],
     ['lima ribu', 5000],
