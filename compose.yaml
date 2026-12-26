@@ -37,7 +37,8 @@ services:
       - '443:443'
       - '443:443/udp'
     volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      # Foldernya yang dipasang, supaya Caddyfile baru terbaca setelah `git checkout`.
+      - ./deploy/caddy:/etc/caddy:ro
       # Sertifikat HTTPS. Jangan dihapus, penerbitannya dibatasi per minggu.
       - caddy-data:/data
     logging: *log

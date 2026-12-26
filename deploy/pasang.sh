@@ -4,7 +4,8 @@
 set -euo pipefail
 
 jalankan() {
-  docker compose up -d --build --wait --wait-timeout 180
+  docker compose up -d --build --wait --wait-timeout 180 &&
+    docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile
 }
 
 # Dibungkus fungsi karena `git checkout` bisa mengganti berkas ini saat sedang berjalan.

@@ -1,5 +1,0 @@
-# HTTPS otomatis untuk DOMAIN, lalu diteruskan ke aplikasi.
-{$DOMAIN} {
-	encode zstd gzip
-	reverse_proxy app:3000
-}
