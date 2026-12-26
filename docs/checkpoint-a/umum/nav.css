@@ -1,0 +1,117 @@
+/* Lapisan prototipe. Tanpa :has atau cqw, pertahankan indikator bawaan. */
+@supports selector(ul:has(a)) and (width: 1cqw) {
+  @media (max-width: 1023.98px) {
+    html:not(.sebelum) {
+      --inset-asli: var(--safe-bottom);
+    }
+    html:not(.sebelum) .shell {
+      container: layar / inline-size;
+      --safe-bottom: max(var(--inset-asli), var(--tertutup, 0px));
+    }
+
+    /* Sediakan baris kedua bila teks diperbesar. Input mengikuti tinggi navigasi. */
+    @container layar (width < 19em) {
+      .nav-utama,
+      .shell-utama {
+        --nav-tinggi: calc(var(--s-10) + 2 * var(--lh-catatan));
+      }
+      .nav-utama .nav-item > span:last-child {
+        word-break: break-all;
+        text-wrap: balance;
+      }
+    }
+
+    html:not(.sebelum) .nav-utama {
+      & ul {
+        position: relative;
+        container-type: inline-size;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        --posisi: 0;
+      }
+
+      & ul:has(> li:nth-child(2) [aria-current='page']) {
+        --posisi: 1;
+      }
+      & ul:has(> li:nth-child(3) [aria-current='page']) {
+        --posisi: 2;
+      }
+      & ul:has(> li:nth-child(4) [aria-current='page']) {
+        --posisi: 3;
+      }
+      & ul:has(> li:nth-child(5) [aria-current='page']) {
+        --posisi: 4;
+      }
+
+      /* Satu penanda tetap selama pindah tab. Rute di luar lima tab tidak dipilih. */
+      & ul:has(> li:not(.hanya-rel) [aria-current='page'])::before {
+        content: '';
+        position: absolute;
+        pointer-events: none;
+        top: var(--s-1);
+        left: 10%;
+        width: min(var(--s-16), 20cqw - var(--s-2));
+        height: var(--s-8);
+        background: var(--green-50);
+        border: thin solid var(--green-700);
+        border-radius: var(--r-pill);
+        transform: translateX(calc(-50% + var(--posisi) * 20cqw));
+        transition: transform var(--t-sheet);
+      }
+
+      & .nav-item {
+        -webkit-tap-highlight-color: transparent;
+        justify-content: flex-start;
+        padding-block: var(--s-1);
+        gap: 0;
+        text-align: center;
+        overflow-wrap: anywhere;
+        border-radius: var(--r-sm);
+      }
+      & .nav-item:focus-visible {
+        outline-offset: calc(-1 * var(--s-1));
+      }
+      & .nav-item .nav-ikon {
+        width: min(var(--s-16), 100% - var(--s-2));
+        background: transparent;
+        transition: none;
+      }
+      & .nav-item[aria-current='page'] {
+        font-weight: 800;
+      }
+      & .nav-item > span {
+        max-width: 100%;
+        transition: transform var(--t-fast);
+      }
+      & .nav-item:is(:active, [data-tekan]) > span {
+        transition: none;
+        color: var(--green-700);
+        transform: scale(0.94);
+      }
+      & .nav-item:is(:active, [data-tekan]) > span:last-child {
+        text-decoration: underline;
+      }
+      @media (hover: hover) and (pointer: fine) {
+        & .nav-item:not([aria-current]) .nav-ikon {
+          transition:
+            background-color var(--t-fast),
+            transform var(--t-fast);
+        }
+        & .nav-item:not([aria-current]):hover .nav-ikon {
+          background: var(--sand);
+          color: var(--green-700);
+        }
+      }
+      @media (forced-colors: active) {
+        & .nav-item[aria-current='page'] {
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(.sebelum) .nav-utama .nav-item:is(:active, [data-tekan]) > span {
+    transform: none;
+  }
+}

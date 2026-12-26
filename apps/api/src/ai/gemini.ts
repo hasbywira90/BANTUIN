@@ -23,29 +23,27 @@ interface ResponsGemini {
 const cacheSkema = new WeakMap<z.ZodType, unknown>();
 
 /**
- * Keyword yang tidak dikirim ke Gemini. `maxItems` pada larik objek bersarang (mis. 20 transaksi)
- * membuat Gemini menolak skema dengan 400 "too many states for serving". Batasnya tetap
- * ditegakkan zod saat memvalidasi keluaran.
+ * Skema zod → JSON Schema untuk `responseJsonSchema`. Batas angka dan batas jumlah daftar panjang tidak
+ * ikut dikirim: dengan keduanya Gemini menolak skema Catetin ("too many states for serving").
+ * zod tetap memeriksa semuanya pada jawaban.
  */
-const KEYWORD_DIBUANG = new Set(['$schema', 'maxItems', 'minItems']);
-
-function buangKeyword(nilai: unknown): unknown {
-  if (Array.isArray(nilai)) return nilai.map(buangKeyword);
-  if (nilai && typeof nilai === 'object') {
-    return Object.fromEntries(
-      Object.entries(nilai)
-        .filter(([k]) => !KEYWORD_DIBUANG.has(k))
-        .map(([k, v]) => [k, buangKeyword(v)]),
-    );
-  }
-  return nilai;
-}
-
-/** Skema zod → JSON Schema untuk `responseJsonSchema`. Keyword yang tak didukung diabaikan Gemini; zod tetap memvalidasi. */
 export function keSkemaJson(schema: z.ZodType): unknown {
   const tersimpan = cacheSkema.get(schema);
   if (tersimpan) return tersimpan;
-  const json = buangKeyword(z.toJSONSchema(schema, { io: 'input', unrepresentable: 'any' }));
+  const { $schema: _abaikan, ...json } = z.toJSONSchema(schema, {
+    io: 'input',
+    unrepresentable: 'any',
+    override: ({ jsonSchema: s }) => {
+      delete s.minimum;
+      delete s.maximum;
+      delete s.exclusiveMinimum;
+      delete s.exclusiveMaximum;
+      if (Number(s.maxItems) > 12) {
+        delete s.maxItems;
+        delete s.minItems;
+      }
+    },
+  }) as Record<string, unknown>;
   cacheSkema.set(schema, json);
   return json;
 }

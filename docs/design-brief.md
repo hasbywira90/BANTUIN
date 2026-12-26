@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Versi / status** | 0.3, draf kerja |
-| **Tanggal** | 21 Desember 2026 |
+| **Versi / status** | 0.6, toko 3D di hero landing (Phase E1, ADR-022, menunggu pengesahan owner) |
+| **Tanggal** | 24 Desember 2026 |
 | **Melengkapi** | [`DESIGN.md`](DESIGN.md) (token, komponen aplikasi, microcopy, aksesibilitas). Dokumen ini mengatur **gaya visual, landing page, ilustrasi, dan komponen dasar**. Bila ada beda soal hal-hal itu, dokumen ini yang berlaku. |
 | **Isi dan identitas** | `BANTUIN_Dokumen_Konsep.pdf`: masalah dan angka, 4 modul, Cilin, warna hijau-krem-oranye, batasan yang tidak diklaim |
 | **Acuan suasana** | [lokerin.site](https://lokerin.site/): ritme halaman (hero di tengah, demo interaktif dalam bingkai, bagian bereyebrow, satu bagian khas yang bergerak saat di-scroll, panorama penutup). **Hanya acuan suasana.** Motif, demo, bagian khas, warna, dan teks BANTUIN sengaja berbeda (bagian 1.1). Repo Lokerin tidak berlisensi, jadi kode, gambar, logo, dan ikonnya tidak boleh disalin (ADR-011). |
@@ -12,9 +12,11 @@
 
 ## 1. Ide
 
-Landing BANTUIN terasa seperti **berjalan di jalan kampung bersama Cilin**. Halaman dibuka dengan judul besar di tengah dan, samar di belakangnya, deretan lapak UMKM yang digambar line-art. Tepat di bawahnya ada **jendela aplikasi yang bisa dicoba**: pengunjung mengetuk contoh kalimat, Cilin mencatatnya, lalu laporan langsung berubah.
+Landing BANTUIN terasa seperti **berjalan di jalan kampung bersama Cilin**. Halaman dibuka dengan pesan utama BANTUIN, "Teman cerdik untuk usaha kecilmu.", bersama **warung Bu Rina dalam 3D** dengan Cilin di meja kasirnya. Tepat di bawahnya ada **jendela aplikasi yang bisa dicoba**: pengunjung mengetuk cerita Bu Rina, Cilin mencatatnya, lalu untungnya terjawab.
 
-Bagian khas di tengah halaman adalah **buku catatan yang terisi sendiri saat di-scroll**. Satu baris per modul, dengan Cilin ikut turun di pinggir halaman. Halaman ditutup dengan panorama jalan kampung yang lengkap: empat usaha berkanopi oranye dan gelembung chat di atasnya.
+**Cerita es teh hanya untuk gambar dan demo.** Judul, deskripsi, dan keunggulan produk memakai versi sebelum C3 dan tidak diganti dengan cerita itu (keputusan owner, 24 Desember 2026).
+
+Bagian khas di tengah halaman adalah **gerobak Bu Rina yang melaju melewati empat langkah mengikuti gulir**, satu langkah per modul. Halaman ditutup dengan panorama jalan kampung yang lengkap: empat usaha berkanopi oranye, gerobak es teh tadi, dan gelembung chat di atasnya.
 
 Kesan yang dituju: tenang, lega, hangat, terasa "dekat rumah". Tidak ramai, tidak kekanak-kanakan.
 
@@ -22,10 +24,10 @@ Kesan yang dituju: tenang, lega, hangat, terasa "dekat rumah". Tidak ramai, tida
 
 | Aspek | Lokerin | BANTUIN |
 |---|---|---|
-| Ritme halaman | Hero tengah → demo berbingkai → bagian bereyebrow → bagian khas scroll → panorama penutup | **Sama polanya** (yang diambil) |
-| Latar hero | Kota isometrik samar | Jalan kampung **tampak depan** samar (deretan lapak, kabel listrik) |
-| Demo di bawah hero | Peta kota, pin → kartu lowongan | **Chat Cilin yang bisa dicoba**: kalimat → sheet konfirmasi → laporan, dengan tab 4 modul |
-| Bagian khas scroll | Jalur berkelok yang terisi oranye | **Buku catatan bergaris** yang barisnya tertulis satu per satu, dicentang, Cilin ikut turun |
+| Ritme halaman | Hero tengah → demo berbingkai → bagian bereyebrow → bagian khas scroll → panorama penutup | **Sama polanya** (yang diambil), kecuali hero di layar lebar: teks di kiri, warung di kanan |
+| Gambar hero | Kota isometrik samar bergaya garis | **Satu warung 3D** penuh warna bergaya miniatur tanah liat, dengan Cilin dan gerobak es teh Bu Rina (4.7) |
+| Demo di bawah hero | Peta kota, pin → kartu lowongan | **Chat Cilin yang bisa dicoba**: kalimat → konfirmasi → laporan, dengan tab 4 modul |
+| Bagian khas scroll | Jalur berkelok yang terisi oranye | **Gerobak yang melaju** di jalan lurus melewati empat langkah; nomor langkah terisi saat dilewati |
 | Penanda di ilustrasi | Pin peta oranye | **Gelembung chat** berisi kalimat pemilik usaha + chip modul |
 | Tokoh | Kurir naik motor | **Cilin** (maskot dengan 4 ekspresi) |
 | Panorama penutup | Gunung, bukit, sawah, jalan berkelok | Jalan kampung: ruko, warung tenda, gerobak, layangan, trotoar ubin |
@@ -41,12 +43,12 @@ Semua token didefinisikan di [`DESIGN.md`](DESIGN.md) 3.1 dan 3.4.
 
 | Warna | Boleh | Tidak boleh |
 |---|---|---|
-| `--green-700` | Tombol utama, judul baris kedua, tautan, teks eyebrow, ikon aktif, tinta "tulisan" di buku catatan | Isian besar di ilustrasi |
-| `--orange-500` | Kanopi 4 usaha yang disorot, titik eyebrow, layangan, syal Cilin, garis bawah logotype, tombol aksen (teks tinta), stabilo di buku catatan | **Teks putih di atasnya**; teks oranye di bawah 19 px (pakai `--orange-700`) |
+| `--green-700` | Tombol utama, judul baris kedua, tautan, teks eyebrow, ikon aktif | Isian besar di ilustrasi |
+| `--orange-500` | Kanopi 4 usaha yang disorot dan lapak Bu Rina, titik eyebrow, layangan, syal Cilin, garis bawah logotype, coretan di bawah "kecilmu.", tombol aksen (teks tinta) | **Teks putih di atasnya**; teks oranye di bawah 19 px (pakai `--orange-700`) |
 | `--art-line` | Semua garis ilustrasi dan ikon modul | Teks |
 | `#EFE6D6` | Bidang bayangan di ilustrasi | Teks |
 | `--cream` / `--surface` / `--sand` | Latar halaman / kartu, gelembung, jendela demo / ubin dan kolom input | – |
-| Warna modul (`--m-*`) | Chip modul, garis atas ubin, titik di baris buku catatan | Satu-satunya pembeda informasi; latar besar |
+| Warna modul (`--m-*`) | Chip modul, garis atas ubin, nomor dan titik di langkah Cara kerja | Satu-satunya pembeda informasi; latar besar |
 
 Rumus singkat: **ilustrasi = garis + krem + oranye; antarmuka = tinta + hijau + putih.**
 
@@ -65,7 +67,6 @@ Rumus singkat: **ilustrasi = garis + krem + oranye; antarmuka = tinta + hijau + 
 | Badan aplikasi | 400 sampai 500, 16 px (DESIGN 3.2) |
 | Eyebrow | Pil putih bergaris tipis; di dalamnya titik oranye 8 px + JetBrains Mono 500, 12 px, kapital, `letter-spacing: .14em`, `--green-700` |
 | Penomoran | JetBrains Mono, 13 px, `--ink-muted`, format "01 / 04" |
-| Tulisan di buku catatan | Plus Jakarta Sans 600 miring tipis (`font-style: italic` bila tersedia, atau `skewX(-4deg)`), `--green-700`. Tidak memakai font tulisan tangan tambahan |
 | Angka uang | `font-variant-numeric: tabular-nums` |
 
 ### 3.2 Bentuk
@@ -136,11 +137,13 @@ Nama memakai persona fiktif dari PRD bagian 4. Contoh angka harus sama dengan da
 | Lapak Baju Kak Sinta | **Ramein** | "Caption buat besok sudah siap." |
 | Keripik Mbak Ani | **Siapin** | "Berkas PIRT: 2 dari 5 siap." |
 
+Gerobak di samping warung Bu Rina bertulisan "Es Teh": usaha yang sama dengan warung di hero (4.7) dan gerobak di Cara kerja (4.6).
+
 ### 4.3 Tiga pemakaian
 
 | Tempat | Perlakuan |
 |---|---|
-| Latar hero | Lapisan 2 sampai 5 saja, opasitas ± 0,35, `mask-image` gradasi agar memudar ke atas dan ke bawah, gradasi radial krem di belakang teks agar judul tetap kontras. Tanpa gelembung, tanpa Cilin. `aria-hidden="true"` |
+| Latar Beranda aplikasi | Lapisan 2 sampai 5 saja (`varian="latar"`), samar dan memudar di tepinya. Tanpa gelembung, tanpa Cilin. `aria-hidden="true"`. Hero landing tidak lagi memakainya (4.7) |
 | Panorama penutup | Semua lapisan, penuh warna, selebar layar, di bawah CTA akhir dan di atas footer. Gelembung muncul bergantian saat masuk layar |
 | Ilustrasi kecil | Potongan primitif (satu warung, gerobak, papan) untuk bagian Masalah, Janji Cilin, dan kartu fitur |
 
@@ -159,12 +162,46 @@ apps/web/src/ilustrasi/
 │                     #   Layangan, TrotoarUbin; tampak depan, ukuran dalam grid 8 px
 ├─ JalanCilin.tsx     # menyusun lapisan; prop `varian: 'latar' | 'panorama'`; ekspor USAHA
 ├─ GelembungUsaha.tsx # tombol HTML di atas SVG, posisi dari USAHA
-├─ BukuCatatan.tsx    # bagian khas (5.4)
+├─ Panorama.tsx       # panorama penutup: geser menyamping dan gelembung bergantian (4.4)
+├─ Lapak.tsx          # gerobak es teh Bu Rina (4.6), dipakai di Cara kerja
+├─ AlurCara.tsx       # bagian khas: gerobak melewati empat langkah (5.4)
 └─ ikon-modul.tsx     # 4 ikon line-art 48×48 (7.2)
 ```
 
 - SVG murni dalam komponen React, `viewBox="0 0 1600 420"`, `preserveAspectRatio="xMidYMax slice"`, tanpa bitmap. Target ≤ 40 KB sebelum gzip.
-- **Cadangan bila waktu habis (ADR-012):** panorama hanya lapisan 4 sampai 7; latar hero dihilangkan.
+- **Cadangan bila waktu habis (ADR-012):** panorama hanya lapisan 4 sampai 7.
+
+### 4.6 Lapak Bu Rina (benang gambar landing)
+
+Gerobak es teh yang sama muncul di tiga tempat: parkir di depan warung 3D di hero (4.7), melaju di Cara kerja (5.4), lalu terlihat kecil di panorama penutup. Di hero ia hanya gambar. Ceritanya baru dijalankan di demo (5.2), dengan angka yang sama. Tabel ini mengatur versi SVG-nya di Cara kerja.
+
+| Hal | Ketentuan |
+|---|---|
+| Gambar | Tampak depan, `viewBox="0 0 240 216"`: kanopi bergaris oranye-putih, papan "Es Teh Bu Rina", stoples dan tiga gelas, papan "5 RIBU", dua roda, satu pot tanaman. Semua warna dari token |
+| Angka | 20 gelas × Rp5.000 dan gula Rp30.000, sama dengan contoh pertama di demo (`DEMO_PARSE`) |
+| Gerak | Badan bergeser dan roda berputar mengikuti gulir, mundur bila digulir balik. Roda tidak selip: 598° untuk setiap satu lebar gerobak. Pot tetap di tempatnya, sehingga terlihat gerobak yang pergi |
+| Tanpa dukungan `animation-timeline`, atau gerak dikurangi | Gerobak diam di tempat berangkat. Isi halaman tidak berubah |
+| Aksesibilitas | Dekoratif, `aria-hidden="true"`; ceritanya tertulis lengkap di demo |
+
+### 4.7 Toko 3D di hero
+
+Gambar utama hero sejak Phase E1. Keputusan teknisnya di ADR-022.
+
+| Hal | Ketentuan |
+|---|---|
+| Isi | Warung beratap genteng hijau dan kanopi oranye-putih; di dalamnya meja kasir dan buku kas, etalase es teh, papan kondisi usaha, dan rak berkas; Cilin di meja kasir; papan promosi, gerobak es teh, bangku, pot, dan kucing di depannya; papan nama Jl. Cilin di sudut. Benda yang mewakili modul: kasir (Catetin), papan kondisi (Cekin), papan promosi (Ramein), rak berkas (Siapin) |
+| Gaya | Bentuk membulat, satu warna per bidang, tanpa garis tepi dan tanpa tekstur gambar. Bayangan lembut dari satu matahari. Warnanya dari palet ilustrasi (`toko/tata.ts`) |
+| Tulisan | Nama usaha dan angkanya sama dengan demo: Rp5.000 per gelas dan sisa uang Rp70.000 (diuji terhadap `DEMO_PARSE`) |
+| Letak | Di bawah 900 px warung berada di bawah teks dan tombol. Mulai 900 px teks di kiri dan warung di kanan, boleh melewati wadah sampai 130 px. Tidak pernah ada teks di atas gambar |
+| Poster | Gambar diam dari adegan yang sama, sudut isometrik. Selalu tampil lebih dulu, dan tetap dipakai bila 3D tidak bisa atau tidak perlu dijalankan |
+| Kamera | Lensa sempit. Berayun ± 2,4° mendatar dan ± 0,7° tegak; tetikus menambah paling banyak 4,5° dan 2°. Tidak pernah berputar dan tidak menangkap gulir |
+| Gerak kecil | Cilin bernapas dan berkedip, ekor kucing bergoyang. Berhenti saat hero tidak terlihat atau tab tersembunyi |
+| Tombol jeda | Ikon jeda 44 px di sudut kanan bawah, hanya ada saat warungnya bergerak |
+| Gerak dikurangi | Posternya saja. 3D tidak diunduh |
+| Aksesibilitas | Poster punya teks alternatif yang menyebut isi warung. Kanvasnya tidak bisa difokus |
+| Belum ada (Phase E2) | Sorotan benda, panel, respons Cilin, dan perubahan adegan saat digulir |
+
+Bila bentuk, warna, atau cahayanya berubah, buat ulang posternya: `npm run poster -w @bantuin/web`.
 
 ---
 
@@ -176,8 +213,9 @@ apps/web/src/ilustrasi/
 |---|---|---|---|
 | 1 | Hero | UNTUK UMKM MIKRO DI INDONESIA | Hero |
 | 2 | Demo: coba Cilin | – (menempel di bawah hero) | Peta berbingkai |
+| 2b | Empat modul | EMPAT MODUL | – |
 | 3 | Masalah | KENAPA BANTUIN | Kenapa Lokerin |
-| 4 | Buku catatan (bagian khas) | CARA KERJA | Jalannya lamaran |
+| 4 | Gerobak melewati empat langkah (bagian khas) | CARA KERJA | Jalannya lamaran |
 | 5 | Ngobrol jadi hasil | NGOBROL JADI HASIL | Obrolan jadi CV |
 | 6 | Janji Cilin | BISA DIPERCAYA | Bisa dipercaya |
 | 7 | Kartu fitur | RAMAH UNTUK SEMUA | Untuk semua orang |
@@ -193,25 +231,30 @@ Bagian "Tim" dan "Demo video" (DESIGN 12.1) masuk ke footer dan bagian 9, agar r
 ┌──────────────────────────────────────────────────────────────────────────┐
 │ BANTUIN▁     Modul   Cara kerja   Janji Cilin   Tanya jawab  (Coba BANTUIN)│ ← kepala menempel
 ├──────────────────────────────────────────────────────────────────────────┤
-│  ░░ latar samar: kabel, atap, deretan lapak tampak depan ░░░░░░░░░░░░░░░  │
-│                 ( ● UNTUK UMKM MIKRO DI INDONESIA )                       │
-│                         Teman cerdik                                      │
-│                    untuk usaha kecilmu.   ← hijau                         │
-│        Ceritakan usahamu ke Cilin. Cilin bantu catat untung-rugi,         │
-│              bikin konten promosi, dan siapkan berkas.                    │
-│                 ( Coba BANTUIN )   ( Lihat cara kerja )                   │
-│            Tanpa daftar akun. Data tersimpan di HP-mu.                    │
+│  ( ● UNTUK UMKM MIKRO DI INDONESIA )                                      │
+│  Teman cerdik                              ┌───────────────────────────┐  │
+│  untuk usaha kecilmu.  ← hijau, dicoret    │                           │  │
+│                          oranye            │     warung Bu Rina 3D     │  │
+│  Ceritakan usahamu ke Cilin. Cilin bantu   │   Cilin di meja kasir,    │  │
+│  catat untung-rugi, bikin konten promosi,  │  gerobak es teh di depan  │  │
+│  dan siapkan berkas.                       │                           │  │
+│  ( Coba BANTUIN → ) ( Lihat cara kerja ↓ ) │                       (⏸) │  │
+│  Tanpa daftar akun. Data tersimpan di HP-mu└───────────────────────────┘  │
 │  ┌──────────────────── jendela demo (5.2) ──────────────────────────┐     │
 ```
 
 | Elemen | Teks |
 |---|---|
+| Eyebrow | Untuk UMKM mikro di Indonesia |
 | Judul | Teman cerdik / untuk usaha kecilmu. |
 | Kalimat | Ceritakan usahamu ke Cilin. Cilin bantu catat untung-rugi, bikin konten promosi, dan siapkan berkas. |
 | Tombol | **Coba BANTUIN** (ke `/app`) · **Lihat cara kerja** (ke bagian 4) |
 | Catatan kecil | Tanpa daftar akun. Data tersimpan di HP-mu. |
 
-Judul hero adalah elemen LCP. Latar ilustrasi dimuat setelahnya dan tidak boleh menggeser tata letak.
+- Teks di tabel ini adalah pesan utama landing. Perubahannya perlu persetujuan owner.
+- Sketsa di atas untuk layar 900 px ke atas. Di bawahnya teks rata tengah dan warungnya di bawah tombol, sehingga judul dan kedua tombol selalu tampil lebih dulu (4.7).
+- Judul dua baris dan kedua tombol berdampingan sampai lebar 320 px. Di bawah 390 px judulnya sedikit lebih kecil dan panah di tombol disembunyikan.
+- Tempat warung sudah dipesan (perbandingan 6:5), sehingga poster dan 3D-nya tidak menggeser tata letak. Posternya diminta bersama render pertama, sehingga teks tidak menunggunya, dan biasanya menjadi elemen LCP. Berkas 3D baru diminta setelah poster tampil.
 
 ### 5.2 Demo: coba Cilin
 
@@ -221,8 +264,8 @@ Jendela aplikasi selebar konten (maks 1120 px) yang menimpa bagian bawah hero.
 ┌─ ● ● ●        bantuin.app · Warung Bu Rina          ● Mode demo · tanpa AI ─┐
 │ [Catetin] [Cekin] [Ramein] [Siapin]  ← tab modul                            │
 ├──────────────────────────────────────────────┬──────────────────────────────┤
-│ [Cilin] Ceritakan penjualan atau belanjamu   │ HASIL                        │
-│         hari ini, Kak.                       │ Hari ini · 21 Des            │
+│ [Cilin] Ketuk cerita Bu Rina di bawah,       │ HASIL                        │
+│         nanti ketahuan sisa uangnya.         │ Hari ini · 21 Des            │
 │                 ┌──────────────────────────┐ │ Masuk     Rp100.000          │
 │                 │jual 20 es teh 5 ribuan,  │ │ Keluar    Rp30.000           │
 │                 │beli gula 30 ribu         │ │ Sisa uang Rp70.000           │
@@ -231,8 +274,10 @@ Jendela aplikasi selebar konten (maks 1120 px) yang menimpa bagian bawah hero.
 │ ┌ Aku catat begini, benar Kak? ───────────┐  │ Angka dihitung kode,         │
 │ │ ↑ es teh 20 × Rp5.000   Rp100.000       │  │ bukan AI.                    │
 │ │ ↓ gula                  Rp30.000        │  │                              │
-│ │ ( Simpan )  ( Batal )                   │  │                              │
+│ │ ( Simpan 2 transaksi )  ( Batal )       │  │                              │
 │ └─────────────────────────────────────────┘  │                              │
+│ [Cilin] Beres! Sudah kucatat. Sisa uang      │                              │
+│         hari ini Rp70.000, Kak.              │                              │
 │ (jual 20 es teh 5 ribuan…) (beli tepung 50rb) (kemarin laku 12 brownies @35rb)│
 └──────────────────────────────────────────────┴──────────────────────────────┘
   Contoh data. Di aplikasi, kalimat bebasmu diproses AI dan selalu kamu cek dulu.
@@ -240,7 +285,8 @@ Jendela aplikasi selebar konten (maks 1120 px) yang menimpa bagian bawah hero.
 
 Aturan demo:
 - **Tidak memanggil AI dan tidak menyimpan apa pun.** Pengunjung memilih chip contoh kalimat (bukan mengetik bebas). Hasil urai diambil dari fixture yang sama dengan mode demo (API.md bagian 6), lalu diubah ke angka oleh `parseRupiah()` dan dihitung oleh fungsi laporan asli dari `packages/shared`. Jadi demo memperlihatkan logika sungguhan tanpa biaya dan tanpa risiko.
-- Urutan per kalimat: gelembung pengguna → Cilin *berpikir* 700 ms → sheet konfirmasi → **Simpan** → Cilin *berhasil*, panel Hasil diperbarui dengan animasi angka singkat. **Batal** mengosongkan sheet.
+- Urutan per kalimat: gelembung pengguna → Cilin *berpikir* 700 ms → kartu konfirmasi → **Simpan** → Cilin *berhasil* menyebut sisa uangnya, panel Hasil diperbarui dengan animasi angka singkat. **Batal** membuang draf. Kalimat sisa uang memakai angka dari fungsi laporan; bila minus atau nol, kalimatnya mengikuti.
+- Pesan dan kartu konfirmasi terbaru selalu digulir ke dalam panel, dan fokus pindah ke kartu konfirmasi, sehingga tombol Simpan langsung terlihat di semua ukuran layar.
 - Tab modul mengganti isi jendela:
 
 | Tab | Interaksi | Panel Hasil |
@@ -253,7 +299,8 @@ Aturan demo:
 - Label "Mode demo · tanpa AI" selalu tampil di bilah atas. Tombol **Coba di aplikasi** di pojok kanan bawah membuka `/app`.
 - Ponsel: tab menjadi chip yang bisa digeser; panel Hasil pindah ke bawah chat; bilah alamat disembunyikan.
 - Aksesibilitas: area chat `role="log"` `aria-live="polite"`; tab memakai pola `tablist`; semua kontrol dapat dipakai dengan keyboard.
-- Anggaran: kode demo dimuat *lazy* saat jendela mendekati layar (`IntersectionObserver`), agar JavaScript awal landing tetap ≤ 100 KB gzip.
+- Anggaran: kode demo dimuat *lazy* saat jendela mendekati layar (`IntersectionObserver`). Demo tidak boleh ikut mengunduh Dexie atau zod (diuji di `e2e/umum/pemuatan.spec.ts`). Tinggi wadahnya dipesan lebih dulu (`--tinggi-demo`) agar halaman tidak bergeser.
+- Label hari di grafik minimal 12 px.
 
 ### 5.3 Masalah
 
@@ -261,38 +308,33 @@ Dua kolom (ponsel: bertumpuk).
 
 | Kiri | Kanan |
 |---|---|
-| H2: "Usaha kecil jarang kurang semangat. **Sering kurang pembeli.**" | Ilustrasi kecil: mockup HP berisi Kartu Kondisi Usaha, dikelilingi 3 sampai 4 kertas catatan miring yang melayang ("utang Bu Ijah 20rb?", "harga naik lagi", "caption apa ya…", "NIB itu apa?") |
+| H2: "Usaha kecil jarang kurang semangat. **Sering kurang pembeli.**" | Ilustrasi kecil: mockup HP berisi Kartu Kondisi Usaha, dikelilingi 4 kertas catatan miring ("utang Bu Ijah 20rb?", "harga naik lagi", "caption apa ya…", "NIB itu apa?"). Di ponsel hanya kertasnya yang tampil, sebagai pembuka bagian |
 | Angka besar **70,2%** + keterangan "pemilik UMKM bermasalah saat memasarkan produk (DSInnovate, 2023, 1.500 responden)" | |
 | 3 kartu poin, masing-masing ikon kecil + judul + satu kalimat: **Bingung mulai dari mana** · **Untung-rugi tidak tercatat** · **Berkas belum siap** | |
 | Paragraf akar masalah: "Masalah UMKM sering berakar dari minimnya pembeli [5]. Karena itu BANTUIN mulai dari promosi dan catatan usaha." | |
 | Baris sumber kecil: 51% terkendala modal (Apindo, 2023) · > 90% belum memakai AI (Menteri UMKM, Juli 2026) | |
 
-Semua angka wajib menyertakan sumber dan tahun (PRD LAN-01). Kertas catatan melayang naik-turun 4 px pelan; diam bila `prefers-reduced-motion`.
+Semua angka wajib menyertakan sumber dan tahun (PRD LAN-01). Kertas catatan diam dan tidak boleh menutupi tulisan di layar HP: di samping HP bila kolomnya cukup lebar, di atas dan bawahnya pada 900 sampai 1199 px.
 
-### 5.4 Bagian khas: buku catatan yang terisi
+### 5.4 Bagian khas: gerobak melewati empat langkah
 
-Bagian setinggi ± 2,5 layar dengan panggung yang menempel (`position: sticky`) selama digulir.
+Lapak Bu Rina (4.6) melaju di atas empat langkah mengikuti gulir. Nomor langkah terisi warna modulnya saat gerobak lewat di atasnya, dan kosong lagi bila pengunjung menggulir balik.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────┐
 │ ( ● CARA KERJA )                                                         │
 │ Satu obrolan, empat urusan beres.  ← "empat urusan beres" hijau           │
 │                                                                          │
-│   ┌─ buku catatan bergaris (spiral di kiri) ─────────────────┐   [Cilin] │
-│   │ 01  ✓ Cek kondisi usaha            Cekin   ● biru        │    ↕      │
-│   │     "Prioritas: promosi & catatan"                       │   ikut    │
-│   │ 02  ✓ Catat penjualan lewat chat   Catetin ● hijau       │   baris   │
-│   │     "Untung minggu ini Rp320.000"                        │   aktif   │
-│   │ 03  … Bikin konten promosi         Ramein  ● oranye      │           │
-│   │ 04    Siapkan berkas               Siapin  ● ungu        │           │
-│   └──────────────────────────────────────────────────────────┘           │
+│  [gerobak] ──────────────▶ mengikuti gulir                               │
+│ ═════════════════════════════════════════════════════════════ jalan ═════ │
+│ 01 biru            02 hijau             03 oranye          04 ungu       │
+│ Cek kondisi usaha  Catat penjualan      Bikin konten       Siapkan berkas│
+│                    lewat chat           promosi                          │
+│ ● CEKIN            ● CATETIN            ● RAMEIN           ● SIAPIN      │
 └──────────────────────────────────────────────────────────────────────────┘
 ```
 
-- Buku catatan: kertas putih dengan garis biru pucat horizontal, margin merah tipis di kiri, spiral di sisi kiri. Digambar SVG + CSS, bukan gambar.
-- Saat digulir, tiap baris **"ditulis"** berurutan: judul muncul dengan efek garis tulisan (lebar teks bertambah dari 0 lewat `clip-path`), lalu centang hijau digambar (`stroke-dashoffset`), lalu catatan kecil di bawahnya muncul dengan **stabilo oranye** tipis di bawah angka.
-- Cilin berdiri di sisi kanan buku dan turun mengikuti baris aktif. Ekspresinya *berpikir* saat baris sedang ditulis dan *berhasil* setelah dicentang.
-- Isi baris (teks dari PDF):
+- Isi langkah (teks dari PDF):
 
 | No | Judul | Catatan kecil | Modul |
 |---|---|---|---|
@@ -301,10 +343,10 @@ Bagian setinggi ± 2,5 layar dengan panggung yang menempel (`position: sticky`) 
 | 03 | Bikin konten promosi | Deskripsi, 3 caption, teks WhatsApp, kalender 7 hari | Ramein |
 | 04 | Siapkan berkas | Checklist NIB, KUR, PIRT dan Ringkasan Usaha | Siapin |
 
-- Penggerak: progres gulir bagian dihitung dari event `scroll` milik **Lenis** (`lenis.on('scroll', …)`, lihat 9.1), dibantu `IntersectionObserver` untuk mengaktifkan bagian. Tanpa pustaka animasi tambahan.
-- `prefers-reduced-motion` dan peramban tanpa JavaScript: semua baris langsung tampil tertulis dan tercentang, tanpa sticky.
-- Ponsel: buku selebar layar, Cilin kecil di pojok kanan atas buku, sticky dimatikan; baris tertulis saat masing-masing masuk layar.
-- Pembaca layar membaca daftar biasa (`<ol>`) dengan teks lengkap; efek tulisan hanya visual.
+- Penggerak: CSS `animation-timeline` (`view-timeline`) di dalam `@supports`, tanpa JavaScript dan tanpa pustaka tambahan. Lenis hanya menghaluskan gulirnya (ADR-019).
+- `prefers-reduced-motion` atau peramban tanpa dukungan: gerobak diam di awal jalan dan semua nomor langsung terisi.
+- Ponsel dan tablet (< 900 px): langkah bertumpuk dengan garis warna modul di kirinya; gerobak tetap melaju di jalan di atasnya.
+- Pembaca layar membaca daftar biasa (`<ol>`) dengan teks lengkap; gerobak dekoratif.
 
 ### 5.5 Ngobrol jadi hasil
 
@@ -374,11 +416,11 @@ Teks rata tengah di atas panorama Jalan Cilin penuh (4.3):
 |---|---|
 | Judul | Mulai dari satu catatan. / **Cilin bantu sisanya.** |
 | Kalimat | Coba catat penjualan hari ini. Cukup satu kalimat. |
-| Tombol | **Coba BANTUIN** · **Tonton demo** (video YouTube, pemuat *facade*) |
+| Tombol | **Coba BANTUIN**. **Tonton demo** baru tampil setelah tautan video diisi di `identitas.ts` |
 
 ### 5.10 Footer
 
-Krem `--sand`. Kolom: logotype + satu kalimat + nama tim dan sekolah · **Modul** (Cekin, Ramein, Catetin, Siapin) · **Tentang** (Cara kerja, Janji Cilin, Tanya jawab, Sistem desain) · **Karya** (GitHub, Video demo, VibeIT 2026). Baris bawah: "© 2026 Tim BANTUIN · Informatics Expo UII 2026" dan penafian singkat. Tautan sumber data menuju daftar sumber.
+Krem `--sand`. Kolom: logotype + satu kalimat + nama tim dan sekolah · **Modul** (Cekin, Ramein, Catetin, Siapin) · **Tentang** (Cara kerja, Janji Cilin, Tanya jawab, Sistem desain) · **Karya** (GitHub, VibeIT 2026, dan Video demo setelah tautannya ada). Baris bawah: "© 2026 Tim BANTUIN · Informatics Expo UII 2026" dan penafian singkat. Tautan sumber data menuju daftar sumber.
 
 ---
 
@@ -387,8 +429,8 @@ Krem `--sand`. Kolom: logotype + satu kalimat + nama tim dan sekolah · **Modul*
 | Lebar | Perlakuan |
 |---|---|
 | ≥ 1024 px | Seperti sketsa; kontainer `min(100% - 48px, 1200px)` |
-| 600 sampai 1023 px | Bagian dua kolom menjadi satu kolom; kartu fitur 2 kolom; demo tetap dua panel bila ≥ 768 px |
-| < 600 px | Semua satu kolom; tombol hero lebar penuh bertumpuk; demo dan buku catatan selebar layar; panorama bisa digeser menyamping |
+| 600 sampai 1023 px | Bagian dua kolom menjadi satu kolom, kecuali hero yang sudah dua kolom mulai 900 px; kartu fitur 2 kolom; demo tetap dua panel bila ≥ 768 px |
+| < 600 px | Semua satu kolom; dua tombol hero berdampingan dan turun baris bila tidak muat; demo dan langkah Cara kerja selebar layar; panorama bisa digeser menyamping |
 
 Tidak ada gulir horizontal halaman. Target sentuh ≥ 44 px di semua ukuran.
 
@@ -407,8 +449,9 @@ Tidak ada gulir horizontal halaman. Target sentuh ≥ 44 px di semua ukuran.
 | `JendelaDemo` | Bilah atas, tab modul, panel chat, panel hasil | 5.2; dimuat *lazy* |
 | `GelembungChat` | Cilin / pengguna | Dipakai di demo, 5.5, dan aplikasi |
 | `GelembungUsaha` | Chip modul + teks + ekor | `<button>`; 4.4 |
-| `BukuCatatan` | Kertas bergaris, baris bernomor, centang, stabilo | 5.4 |
-| `KertasMelayang` | Kertas catatan kecil miring | Dekoratif, `aria-hidden` |
+| `TokoHero` | Poster warung, adegan 3D, dan tombol jeda | Hanya di landing; 4.7 |
+| `Lapak` | Gerobak es teh Bu Rina | Dekoratif, `aria-hidden`; 4.6 |
+| `AlurCara` | Jalan, gerobak, dan empat langkah bernomor | 5.4 |
 | `MockupHP` | Bingkai HP CSS | Disembunyikan di ponsel |
 | `KepalaLanding` | Logotype, tautan jangkar, tombol | Menempel dan buram saat digulir |
 | `LencanaStatus` | Ikon + teks + warna | DESIGN bagian 5 |
@@ -430,7 +473,7 @@ Ikon antarmuka lainnya dari Phosphor (DESIGN bagian 4).
 
 ## 8. Halaman `/desain` (Could)
 
-Etalase internal: Warna, Huruf, Logo, Cilin (4 ekspresi), Ikon modul, Tombol, Eyebrow, Ubin, Gelembung, Buku catatan, Jendela demo, potongan ilustrasi, Lencana status. Untuk tangkapan layar README dan poster. Tidak ditautkan dari navigasi utama (hanya dari footer "Sistem desain").
+Etalase internal: Warna, Huruf, Logo, Cilin (4 ekspresi), Ikon modul, Tombol, Eyebrow, Ubin, Gelembung, Lapak, Jendela demo, potongan ilustrasi, Lencana status. Untuk tangkapan layar README dan poster. Tidak ditautkan dari navigasi utama (hanya dari footer "Sistem desain").
 
 ---
 
@@ -439,31 +482,32 @@ Etalase internal: Warna, Huruf, Logo, Cilin (4 ekspresi), Ikon modul, Tombol, Ey
 - Teks berbahasa Indonesia sehari-hari, pendek dan konkret. Tanpa slogan kosong dan tanpa klaim hasil ("pasti laris", "pasti disetujui").
 - Semua angka masalah memakai sumber dan tahun dari PDF, dan mengikuti catatan "batasan data" di PDF.
 - Responsif 360 px sampai desktop, WCAG 2.2 AA, keyboard, fokus terlihat, `aria-label` pada tombol ikon, SVG dekoratif `aria-hidden="true"`.
-- Gulir halus memakai **Lenis** (9.1). Gerak lain hanya dengan CSS dan Web Animations API, tanpa pustaka animasi lain. Semua gerak punya versi diam untuk `prefers-reduced-motion`.
-- Anggaran: JavaScript awal landing ≤ 100 KB gzip, LCP ≤ 2,5 detik (SDD 5.5). Demo, buku catatan, dan panorama dimuat *lazy*.
+- Gulir halus memakai **Lenis** (9.1) dan warung di hero memakai **three.js** (4.7). Gerak lain hanya dengan CSS dan Web Animations API, tanpa pustaka animasi lain. Semua gerak punya versi diam untuk `prefers-reduced-motion`.
+- Anggaran: JavaScript awal landing ≤ 170 KB gzip, LCP ≤ 2,5 detik (SDD 5.5). Toko 3D punya batas sendiri, 150 KB gzip, dan tidak ikut JavaScript awal (ADR-022). Demo dan panorama dimuat *lazy*, dengan tinggi wadah yang dipesan lebih dulu.
 
 ### 9.1 Gulir halus dengan Lenis
 
-Landing memakai [Lenis](https://github.com/darkroomengineering/lenis) (`lenis`, lisensi MIT) untuk gulir yang halus dan sebagai satu sumber progres gulir bagi buku catatan (5.4), panorama (4.4), dan kertas melayang (5.3). Keputusan: ADR-016.
+Landing memakai [Lenis](https://github.com/darkroomengineering/lenis) (`lenis`, lisensi MIT) untuk gulir yang halus dan tautan jangkar. Animasi yang mengikuti gulir memakai CSS `animation-timeline`, bukan event Lenis. Keputusan: ADR-016, diperbarui ADR-019.
 
 | Aturan | Ketentuan |
 |---|---|
 | Cakupan | **Hanya di landing (`/`).** Aplikasi `/app` memakai gulir bawaan peramban, karena berisi daftar, sheet, dan kolom input yang harus terasa langsung |
 | Pemasangan | Komponen `ReactLenis` dari `lenis/react` dengan opsi `root`, dibungkus di `LandingLayout`; impor `lenis/dist/lenis.css` |
-| Opsi awal | `lerp: 0.07` (0,1 bawaan Lenis terasa terlalu mirip gulir biasa), `smoothWheel: true`, `syncTouch: false` (sentuhan di HP tetap gulir bawaan), `anchors: { offset: -72 }` agar tautan jangkar tidak tertutup kepala halaman |
+| Opsi awal | `lerp: 0.07` (0,1 bawaan Lenis terasa terlalu mirip gulir biasa), `smoothWheel: true`, `syncTouch: false` (sentuhan di HP tetap gulir bawaan), `anchors: true`. Jarak untuk kepala halaman cukup dari CSS `scroll-padding-top: 72px`, yang sudah dibaca Lenis; jangan ditambah lagi di opsi |
 | Gerak dikurangi | Bila `prefers-reduced-motion: reduce`, Lenis **tidak dipasang** sama sekali; halaman memakai gulir bawaan dan semua animasi berbasis gulir menampilkan keadaan akhir |
-| Tautan jangkar | Tautan navigasi dan tombol "Lihat cara kerja" memakai `lenis.scrollTo('#id')`; fokus keyboard dipindah ke judul bagian tujuan setelah gulir selesai |
-| Progres bagian | Hook `useProgresGulir(ref)` membaca `lenis.on('scroll')` dan menghitung 0–1 untuk bagian itu; komponen hanya memperbarui variabel CSS (`--progres`), bukan state React di setiap bingkai |
+| Tautan jangkar | Tautan navigasi dan tombol "Lihat cara kerja" memakai hook `useGulirKe()`; fokus keyboard dipindah ke judul bagian atau tab demo setelah sampai. Gulir pengguna sendiri selalu menghentikan gulir jangkar |
+| Gerak mengikuti gulir | CSS `animation-timeline` di dalam `@supports` dan `.landing[data-gerak]`: gerobak (4.6), nomor langkah (5.4), garis progres di kepala |
+| Penataan bertahap | Bagian di bawah demo ditata satu per satu setelah hero tampil (ADR-020). Bagian baru di bawah demo ikut otomatis; menggulir lewat kode harus memakai `useGulirKe()` agar tidak kebablasan |
 | Elemen dengan gulir sendiri | Wadah panorama yang bisa digeser menyamping dan akordeon panjang diberi atribut `data-lenis-prevent` |
 | Dialog dan sheet | Saat dialog terbuka: `lenis.stop()`; saat ditutup: `lenis.start()` |
-| `position: sticky` | Tetap dipakai untuk panggung buku catatan; Lenis menggulir dokumen asli sehingga sticky bekerja normal |
-| Anggaran | Lenis ± 4 KB gzip, masuk anggaran JavaScript awal landing ≤ 100 KB |
+| `position: sticky` | Dipakai kepala halaman; Lenis menggulir dokumen asli sehingga sticky bekerja normal |
+| Anggaran | Lenis ± 4 KB gzip, masuk anggaran JavaScript awal landing ≤ 170 KB |
 
 ### 9.2 Daftar periksa orisinalitas
 
 | Item | Diperiksa |
 |---|---|
-| Tidak ada kota isometrik, gunung, jalur berkelok, atau pin peta seperti Lokerin | ☐ |
+| Tidak ada kota isometrik, gunung, jalur berkelok, atau pin peta seperti Lokerin. Hero-nya satu warung 3D buatan sendiri, bukan kota | ☐ |
 | Demo hero adalah chat Cilin, bukan peta | ☐ |
 | Teks semua bagian ditulis ulang dari PDF BANTUIN, bukan disadur dari Lokerin | ☐ |
 | Tidak ada berkas, kode, atau CSS yang disalin dari repo Lokerin | ☐ |

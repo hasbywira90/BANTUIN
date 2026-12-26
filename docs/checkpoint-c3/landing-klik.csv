@@ -1,0 +1,102 @@
+lebar_px,elemen,status,hasil,galat_konsol
+1440,Lewati ke konten,lolos,fokus masuk ke main,0
+390,Lewati ke konten,lolos,fokus masuk ke main,0
+1440,Kepala: Modul,lolos,"sampai di #modul (y=75), fokus di Satu teman, empat bantuan.",0
+390,Kepala: Modul,lolos,"sampai di #modul (y=69), fokus di Satu teman, empat bantuan.",0
+1440,Kepala: Cara kerja,lolos,"sampai di #cara-kerja (y=73), fokus di Satu obrolan, empat urusan b",0
+390,Kepala: Cara kerja,lolos,"sampai di #cara-kerja (y=70), fokus di Satu obrolan, empat urusan b",0
+1440,Kepala: Janji Cilin,lolos,"sampai di #janji (y=75), fokus di Cilin jujur, dan datamu teta",0
+1440,Kepala: Tanya jawab,lolos,"sampai di #tanya-jawab (y=75), fokus di Yang sering ditanyakan.",0
+390,Kepala: Janji Cilin,lolos,"sampai di #janji (y=70), fokus di Cilin jujur, dan datamu teta",0
+1440,Kepala: Coba BANTUIN,lolos,"membuka /app (""Halo Kak, aku Cilin!"")",0
+390,Kepala: Tanya jawab,lolos,"sampai di #tanya-jawab (y=69), fokus di Yang sering ditanyakan.",0
+1440,Kepala: logo BANTUIN,lolos,kembali ke atas halaman,0
+1440,Hero: Coba BANTUIN,lolos,"membuka /app (""Halo Kak, aku Cilin!"")",0
+390,"Buka menu, lalu Escape",lolos,"terbuka, Escape menutup, fokus kembali ke tombol",0
+1440,Hero: Coba hitung,lolos,"sampai di #demo (y=78), fokus di Catetin",0
+390,Kepala: Coba BANTUIN,lolos,"membuka /app (""Halo Kak, aku Cilin!"")",0
+1440,Demo Catetin: tadi jual 20 es teh,lolos,"draf, Simpan, hasil Cilin: Beres! Sudah kucatat. Untung hari ini R",0
+390,Kepala: logo BANTUIN,lolos,kembali ke atas halaman,0
+390,Hero: Coba BANTUIN,lolos,"membuka /app (""Halo Kak, aku Cilin!"")",0
+1440,Demo Catetin: beli tepung,lolos,"draf, Simpan, hasil Cilin: Beres! Sudah kucatat. Hari ini masih mi",0
+390,Hero: Coba hitung,lolos,"sampai di #demo (y=77), fokus di Catetin",0
+1440,Demo Catetin: 12 brownies,lolos,"draf, Simpan, hasil Cilin: Beres! Sudah kucatat. Untung kemarin Rp",0
+390,Demo Catetin: tadi jual 20 es teh,lolos,"draf, Simpan, hasil Cilin: Beres! Sudah kucatat. Untung hari ini R",0
+1440,Demo Cekin: Langsung saja,lolos,"3 jawaban, Kartu Kondisi tampil (Prioritas, Aman, Aman, Aman)",0
+1440,Demo Cekin: Langsung + WhatsApp,lolos,"3 jawaban, Kartu Kondisi tampil (Perlu perhatian, Aman, Aman, Aman)",0
+390,Demo Catetin: beli tepung,lolos,"draf, Simpan, hasil Cilin: Beres! Sudah kucatat. Hari ini masih mi",0
+1440,Demo Cekin: WhatsApp + media sosial,lolos,"3 jawaban, Kartu Kondisi tampil (Aman, Aman, Aman, Aman)",0
+390,Demo Catetin: 12 brownies,lolos,"draf, Simpan, hasil Cilin: Beres! Sudah kucatat. Untung kemarin Rp",0
+1440,Demo Ramein: Keripik singkong,lolos,konten contoh tampil (534 karakter),0
+390,Demo Cekin: Langsung saja,lolos,"3 jawaban, Kartu Kondisi tampil (Prioritas, Aman, Aman, Aman)",0
+1440,Demo Ramein: Dimsum,lolos,konten contoh tampil (450 karakter),0
+1440,Demo Ramein: Kaos,lolos,konten contoh tampil (463 karakter),0
+390,Demo Cekin: Langsung + WhatsApp,lolos,"3 jawaban, Kartu Kondisi tampil (Perlu perhatian, Aman, Aman, Aman)",0
+1440,Demo Siapin: NIB,lolos,panduan contoh tampil (422 karakter),0
+390,Demo Cekin: WhatsApp + media sosial,lolos,"3 jawaban, Kartu Kondisi tampil (Aman, Aman, Aman, Aman)",0
+1440,Demo Siapin: KUR,lolos,panduan contoh tampil (422 karakter),0
+390,Demo Ramein: Keripik singkong,lolos,konten contoh tampil (534 karakter),0
+1440,Demo Siapin: PIRT,lolos,panduan contoh tampil (424 karakter),0
+390,Demo Ramein: Dimsum,lolos,konten contoh tampil (450 karakter),0
+1440,Demo: Coba di aplikasi,lolos,"membuka /app (""Halo Kak, aku Cilin!"")",0
+1440,Empat modul: Cekin,lolos,"membuka /app/cekin (""Cek kondisi usaha"")",0
+390,Demo Ramein: Kaos,lolos,konten contoh tampil (463 karakter),0
+1440,Empat modul: Catetin,lolos,"membuka /app/catetin (""Catetin"")",0
+1440,Empat modul: Ramein,lolos,"membuka /app/ramein (""Bikin draf promosi"")",0
+390,Demo Siapin: NIB,lolos,panduan contoh tampil (422 karakter),0
+1440,Empat modul: Siapin,lolos,"membuka /app/siapin (""Berkas usaha"")",0
+390,Demo Siapin: KUR,lolos,panduan contoh tampil (422 karakter),0
+1440,Ngobrol jadi hasil: Laporan,lolos,"terpilih, panel tampil",0
+390,Demo Siapin: PIRT,lolos,panduan contoh tampil (424 karakter),0
+1440,Ngobrol jadi hasil: Caption,lolos,"terpilih, panel tampil",0
+1440,Ngobrol jadi hasil: Kartu Kondisi,lolos,"terpilih, panel tampil",0
+390,Demo: Coba di aplikasi,lolos,"membuka /app (""Halo Kak, aku Cilin!"")",0
+390,Empat modul: Cekin,lolos,"membuka /app/cekin (""Cek kondisi usaha"")",0
+390,Empat modul: Catetin,lolos,"membuka /app/catetin (""Catetin"")",0
+1440,Tanya jawab: Apakah BANTUIN berbayar?,lolos,terbuka (130 karakter) dan tertutup,0
+1440,Tanya jawab: Data usahaku disimpan di mana?,lolos,terbuka (238 karakter) dan tertutup,0
+390,Empat modul: Ramein,lolos,"membuka /app/ramein (""Bikin draf promosi"")",0
+1440,Tanya jawab: Apakah Cilin bisa salah?,lolos,terbuka (237 karakter) dan tertutup,0
+1440,Tanya jawab: Apakah BANTUIN bisa bantu dapat pinjaman?,lolos,terbuka (41 karakter) dan tertutup,0
+390,Empat modul: Siapin,lolos,"membuka /app/siapin (""Berkas usaha"")",0
+1440,Tanya jawab: Harus bisa pakai AI dulu?,lolos,terbuka (140 karakter) dan tertutup,0
+1440,Tanya jawab: Bagaimana kalau tidak ada internet?,lolos,terbuka (35 karakter) dan tertutup,0
+1440,Penutup: Coba BANTUIN,lolos,"membuka /app (""Halo Kak, aku Cilin!"")",0
+390,Ngobrol jadi hasil: Laporan,lolos,"terpilih, panel tampil",0
+1440,Penutup: Tonton demo,lolos,"nonaktif, berlabel ""Tonton demo (segera hadir)""",0
+390,Ngobrol jadi hasil: Caption,lolos,"terpilih, panel tampil",0
+390,Ngobrol jadi hasil: Kartu Kondisi,lolos,"terpilih, panel tampil",0
+390,Tanya jawab: Apakah BANTUIN berbayar?,lolos,terbuka (130 karakter) dan tertutup,0
+390,Tanya jawab: Data usahaku disimpan di mana?,lolos,terbuka (30 karakter) dan tertutup,0
+390,Tanya jawab: Apakah Cilin bisa salah?,lolos,terbuka (24 karakter) dan tertutup,0
+1440,Panorama: Pak Dedi,lolos,"sampai di #demo (y=69), fokus di Cekin, tab Cekin",0
+390,Tanya jawab: Apakah BANTUIN bisa bantu dapat pinjaman?,lolos,terbuka (41 karakter) dan tertutup,0
+390,Tanya jawab: Harus bisa pakai AI dulu?,lolos,terbuka (140 karakter) dan tertutup,0
+390,Tanya jawab: Bagaimana kalau tidak ada internet?,lolos,terbuka (35 karakter) dan tertutup,0
+390,Penutup: Coba BANTUIN,lolos,"membuka /app (""Halo Kak, aku Cilin!"")",0
+390,Penutup: Tonton demo,lolos,"nonaktif, berlabel ""Tonton demo (segera hadir)""",0
+1440,Panorama: Bu Rina,lolos,"sampai di #demo (y=69), fokus di Catetin, tab Catetin",0
+390,Panorama: Pak Dedi,lolos,"sampai di #demo (y=67), fokus di Cekin, tab Cekin",0
+1440,Panorama: Kak Sinta,lolos,"sampai di #demo (y=69), fokus di Ramein, tab Ramein",0
+390,Panorama: Bu Rina,lolos,"sampai di #demo (y=67), fokus di Catetin, tab Catetin",0
+1440,Panorama: Mbak Ani,lolos,"sampai di #demo (y=69), fokus di Siapin, tab Siapin",0
+1440,Footer: Cekin,lolos,"membuka /app/cekin (""Cek kondisi usaha"")",0
+1440,Footer: Catetin,lolos,"membuka /app/catetin (""Catetin"")",0
+1440,Footer: Ramein,lolos,"membuka /app/ramein (""Bikin draf promosi"")",0
+390,Panorama: Kak Sinta,lolos,"sampai di #demo (y=67), fokus di Ramein, tab Ramein",0
+1440,Footer: Siapin,lolos,"membuka /app/siapin (""Berkas usaha"")",0
+390,Panorama: Mbak Ani,lolos,"sampai di #demo (y=67), fokus di Siapin, tab Siapin",0
+1440,Footer: Cara kerja,lolos,"sampai di #cara-kerja (y=70), fokus di Satu obrolan, empat urusan b",0
+390,Footer: Cekin,lolos,"membuka /app/cekin (""Cek kondisi usaha"")",0
+390,Footer: Catetin,lolos,"membuka /app/catetin (""Catetin"")",0
+390,Footer: Ramein,lolos,"membuka /app/ramein (""Bikin draf promosi"")",0
+390,Footer: Siapin,lolos,"membuka /app/siapin (""Berkas usaha"")",0
+1440,Footer: Janji Cilin,lolos,"sampai di #janji (y=66), fokus di Cilin jujur, dan datamu teta",0
+390,Footer: Cara kerja,lolos,"sampai di #cara-kerja (y=68), fokus di Satu obrolan, empat urusan b",0
+1440,Footer: Tanya jawab,lolos,"sampai di #tanya-jawab (y=70), fokus di Yang sering ditanyakan.",0
+390,Footer: Janji Cilin,lolos,"sampai di #janji (y=70), fokus di Cilin jujur, dan datamu teta",0
+1440,Footer: Sumber data,lolos,daftar sumber terlihat,0
+1440,Footer: GitHub,lolos,"href https://github.com/hasbywira90/BANTUIN, tidak dibuka",0
+390,Footer: Tanya jawab,lolos,"sampai di #tanya-jawab (y=69), fokus di Yang sering ditanyakan.",0
+390,Footer: Sumber data,lolos,daftar sumber terlihat,0
+390,Footer: GitHub,lolos,"href https://github.com/hasbywira90/BANTUIN, tidak dibuka",0

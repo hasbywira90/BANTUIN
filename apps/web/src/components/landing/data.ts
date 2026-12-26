@@ -13,14 +13,14 @@ export { MODUL, type InfoModul } from '../../lib/modul.js';
 export const ANGKA_MASALAH = [
   { angka: '51%', teks: 'UMKM terkendala akses modal', sumber: 'Apindo, 2023, 1.083 responden' },
   {
-    angka: '> 90%',
+    angka: '>\u00a090%',
     teks: 'UMKM disebut belum memanfaatkan AI dalam bisnis',
     sumber: 'Menteri UMKM, Juli 2026',
   },
 ] as const;
 
 export const KERTAS = [
-  'utang Bu Ijah 20rb?',
+  'utang Bu\u00a0Ijah 20rb?',
   'harga naik lagi',
   'caption apa ya…',
   'NIB itu apa?',

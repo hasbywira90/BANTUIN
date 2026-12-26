@@ -5,6 +5,7 @@ import {
   normalisasiItem,
   perkiraanUntung,
   rekapPenjualan,
+  rentangPeriode,
   susunLaporan,
   tambahHari,
   type Laporan,
@@ -27,7 +28,11 @@ const hppAngka = (hpp: ReadonlyMap<string, HppProduk>) =>
   new Map([...hpp].map(([k, v]) => [k, v.hppPerUnit]));
 
 export async function muatKeuangan(periode: Periode, hariIni: string): Promise<Keuangan> {
-  const [transaksi, hpp] = await Promise.all([db.transaksi.toArray(), hppPerNama()]);
+  const { mulai, selesai } = rentangPeriode(periode, hariIni);
+  const [transaksi, hpp] = await Promise.all([
+    db.transaksi.where('tanggal').between(mulai, selesai, true, true).toArray(),
+    hppPerNama(),
+  ]);
   const laporan = susunLaporan(transaksi, periode, hariIni);
   const rekap = rekapPenjualan(transaksi, laporan, hppAngka(hpp));
   return { laporan, rekap, untung: perkiraanUntung(rekap), hpp };

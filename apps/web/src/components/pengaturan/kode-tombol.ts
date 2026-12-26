@@ -1,4 +1,4 @@
-/** Kode tombol "Kelola usaha" untuk landing page UMKM (UMU-12, ADR-019). */
+/** Kode tombol "Kelola usaha" untuk landing page UMKM (UMU-12, ADR-023). */
 export const TANDA_TAMPIL = '#kelola-usaha';
 export const TANDA_SEMBUNYI = '#sembunyikan-usaha';
 

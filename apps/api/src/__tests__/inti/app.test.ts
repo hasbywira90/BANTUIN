@@ -1,6 +1,7 @@
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { brotliCompressSync, gzipSync } from 'node:zlib';
 import {
   DEMO_CEKIN_INTERPRET,
   DEMO_CEKIN_PLAN,
@@ -208,6 +209,8 @@ describe('keamanan HTTP', () => {
     expect(res.headers['content-security-policy']).toContain("default-src 'self'");
     expect(res.headers['content-security-policy']).toContain("frame-ancestors 'none'");
     expect(res.headers['x-powered-by']).toBeUndefined();
+    // Perintah ini membuat aplikasi kosong saat dibuka lewat http://alamat-wifi.
+    expect(res.headers['content-security-policy']).not.toContain('upgrade-insecure-requests');
   });
 
   it('CORS hanya untuk asal yang diizinkan', async () => {
@@ -236,7 +239,41 @@ describe('penyajian web produksi', () => {
     const spa = await request(app).get('/app/catetin');
     expect(spa.status).toBe(200);
     expect(spa.text).toContain('BANTUIN');
+    // Pemeriksa tautan dan pemantau layanan memakai HEAD.
     expect((await request(app).head('/app/catetin')).status).toBe(200);
+    // Berkas versi lama tidak boleh dijawab HTML, nanti tersimpan sebagai skrip oleh service worker.
+    expect((await request(app).get('/assets/lama.js')).status).toBe(404);
     expect((await request(app).get('/api/tidak-ada')).status).toBe(404);
+  });
+
+  it('mengirim aset terkompresi sesuai Accept-Encoding, sisanya apa adanya', async () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'bantuin-web-'));
+    const isi = 'console.log(1)';
+    writeFileSync(path.join(dir, 'index.html'), '<!doctype html><title>BANTUIN</title>');
+    writeFileSync(path.join(dir, 'a.js'), isi);
+    writeFileSync(path.join(dir, 'a.js.br'), brotliCompressSync(isi));
+    writeFileSync(path.join(dir, 'a.js.gz'), gzipSync(isi));
+    writeFileSync(path.join(dir, 'huruf.woff2'), isi);
+    const { app } = appUji({
+      konfigurasi: { modeDemo: true, ai: null, produksi: true },
+      direktoriWeb: dir,
+    });
+
+    for (const [diminta, sandi] of [
+      ['gzip, deflate, br, zstd', 'br'],
+      ['gzip', 'gzip'],
+    ] as const) {
+      const res = await request(app).get('/a.js?v=1').set('Accept-Encoding', diminta);
+      expect(res.headers['content-encoding']).toBe(sandi);
+      expect(res.headers['content-type']).toBe('text/javascript; charset=utf-8');
+      expect(res.headers['vary']).toContain('Accept-Encoding');
+      expect(res.text).toBe(isi);
+    }
+    const polos = await request(app).get('/a.js').set('Accept-Encoding', 'identity');
+    expect(polos.headers['content-encoding']).toBeUndefined();
+    expect(polos.headers['vary']).toContain('Accept-Encoding');
+    expect(polos.text).toBe(isi);
+    const huruf = await request(app).get('/huruf.woff2').set('Accept-Encoding', 'br');
+    expect(huruf.headers['content-encoding']).toBeUndefined();
   });
 });

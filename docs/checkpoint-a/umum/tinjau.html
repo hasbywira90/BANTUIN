@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Tinjau navigasi · BANTUIN</title>
+    <link rel="icon" href="/favicon.svg" />
+    <!-- gaya aplikasi -->
+    <link rel="stylesheet" href="/tinjau.css" />
+    <script type="module" src="/tinjau.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong>BANTUIN</strong>
+      <a href="#temuan">Lihat temuan audit</a>
+    </header>
+    <main>
+      <section class="uji" aria-labelledby="judul">
+        <div class="kendali">
+          <div class="penanda">
+            <img src="/cilin.svg" alt="" width="64" height="64" />
+            <span>Prototipe · Checkpoint A</span>
+          </div>
+          <h1 id="judul">Lima tab,<br /><em>satu penanda.</em></h1>
+          <p>
+            Coba pindah dari Beranda ke Siapin, Kak. Perhatikan ikon yang terisi dan penanda hijau
+            yang mengikuti pilihanmu.
+          </p>
+          <form>
+            <fieldset>
+              <legend>Bandingkan navigasi</legend>
+              <div class="mode">
+                <label><input type="radio" name="mode" value="sebelum" />Saat ini</label>
+                <label><input type="radio" name="mode" value="usulan" checked />Usulan</label>
+              </div>
+            </fieldset>
+            <label class="ukuran"
+              >Lebar layar
+              <select name="ukuran">
+                <option value="320">320 px</option>
+                <option value="360">360 px</option>
+                <option value="390" selected>390 px</option>
+                <option value="430">430 px</option>
+              </select>
+            </label>
+          </form>
+          <a class="penuh" href="/app" target="_blank" rel="noopener">Buka usulan layar penuh</a>
+          <small
+            >Mode demo lokal. Gunakan data contoh. Pilihan kurangi gerak mengikuti perangkat.</small
+          >
+        </div>
+        <div class="layar">
+          <iframe title="BANTUIN dalam tampilan ponsel" src="/app"></iframe>
+        </div>
+      </section>
+      <section id="temuan" aria-labelledby="penting">
+        <h2 id="penting">Tiga temuan di layar kecil</h2>
+        <p>Buka gambar untuk melihat tampilan awal selengkapnya.</p>
+        <div class="bukti">
+          <a href="/bukti/landing/tab0-390.webp">
+            <h3>Demo tertutup hasil</h3>
+            <p>Landing · 320 sampai 430 px</p>
+            <img
+              src="/bukti/landing/tab0-390.webp"
+              loading="lazy"
+              alt="Pesan Cilin menimpa ringkasan hasil."
+            />
+          </a>
+          <a href="/bukti/beranda/beranda-besar-320.webp">
+            <h3>Nominal terpotong</h3>
+            <p>Beranda · 320 px</p>
+            <img
+              src="/bukti/beranda/beranda-besar-320.webp"
+              loading="lazy"
+              alt="Digit terakhir uang keluar ada di luar kartu."
+            />
+          </a>
+          <a href="/bukti/catetin/bahanHpp-320.webp">
+            <h3>Formulir melebar 28 px</h3>
+            <p>Catetin · 320 px</p>
+            <img
+              src="/bukti/catetin/bahanHpp-320.webp"
+              loading="lazy"
+              alt="Langkah Bahan melampaui batas konten."
+            />
+          </a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

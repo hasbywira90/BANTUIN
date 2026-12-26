@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
+import { useGerakDikurangi } from '../../../hooks/useMediaQuery.js';
 
 /** Dua panel jendela demo: chat di kiri (role="log") dan hasil di kanan; di ponsel bertumpuk (design-brief 5.2). */
 export function KerangkaTab({
@@ -10,10 +11,24 @@ export function KerangkaTab({
   chip: ReactNode;
   hasil: ReactNode;
 }) {
+  const kurangiGerak = useGerakDikurangi();
+  const obrolan = useRef<HTMLDivElement>(null);
+  const terakhir = useRef<Element | null>(null);
+
+  // Pesan baru setelah pengunjung mengetuk harus terlihat, termasuk tombol Simpan di draf.
+  useEffect(() => {
+    const ujung = obrolan.current?.lastElementChild ?? null;
+    if (terakhir.current && ujung !== terakhir.current) {
+      ujung?.scrollIntoView?.({ block: 'nearest', behavior: kurangiGerak ? 'auto' : 'smooth' });
+    }
+    terakhir.current = ujung;
+  });
+
   return (
     <div className="demo-isi">
       <div className="demo-chat">
         <div
+          ref={obrolan}
           className="daftar-pesan demo-pesan"
           role="log"
           aria-live="polite"
@@ -21,7 +36,7 @@ export function KerangkaTab({
         >
           {chat}
         </div>
-        <div className="demo-chip" aria-label="Contoh yang bisa dicoba">
+        <div className="demo-chip" role="group" aria-label="Contoh yang bisa dicoba">
           {chip}
         </div>
       </div>

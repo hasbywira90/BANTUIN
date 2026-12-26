@@ -1,4 +1,4 @@
-import { KategoriTransaksi } from '@bantuin/shared';
+import { KATEGORI_TRANSAKSI, type KategoriTransaksi } from '@bantuin/shared';
 import { useId } from 'react';
 import { rupiah } from '../../lib/format.js';
 import { Chip } from '../umum/Chip.js';
@@ -122,7 +122,7 @@ export function FormTransaksi({
           value={draf.kategori}
           onChange={(e) => ubah({ kategori: e.target.value as KategoriTransaksi })}
         >
-          {KategoriTransaksi.options.map((k) => (
+          {KATEGORI_TRANSAKSI.map((k) => (
             <option key={k} value={k}>
               {LABEL_KATEGORI[k]}
             </option>

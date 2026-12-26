@@ -5,10 +5,9 @@ import {
   type BerkasEkspor,
   type HasilImpor,
 } from '@bantuin/shared';
+import { tandaiEkspor } from '../lib/jejak.js';
 import { waktuIso } from '../lib/waktu.js';
 import { NAMA_TABEL, db as dbBawaan, type BantuinDB } from './db.js';
-
-const KUNCI_EKSPOR_TERAKHIR = 'bantuin:eksporTerakhir';
 
 export async function kumpulkanEkspor(db: BantuinDB = dbBawaan): Promise<BerkasEkspor> {
   const [profil, cekin, transaksi, produk, hpp, konten, checklist, chat] = await Promise.all(
@@ -33,10 +32,8 @@ export async function unduhEkspor(db: BantuinDB = dbBawaan): Promise<void> {
   a.download = namaBerkasEkspor(berkas);
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 0);
-  localStorage.setItem(KUNCI_EKSPOR_TERAKHIR, berkas.exportedAt);
+  tandaiEkspor(berkas.exportedAt);
 }
-
-export const eksporTerakhir = () => localStorage.getItem(KUNCI_EKSPOR_TERAKHIR);
 
 /** Membaca berkas impor tanpa mengubah data; penggantian terjadi setelah pengguna setuju. */
 export const periksaImpor = (teks: string): HasilImpor => bacaBerkasImpor(teks);

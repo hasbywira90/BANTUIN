@@ -1,6 +1,7 @@
 import type { HarianLaporan } from '@bantuin/shared';
 import { useId } from 'react';
 import { namaHariPendek, rupiah, tanggalPendek } from '../../lib/format.js';
+import './grafik.css';
 
 const TINGGI = 120;
 const LEBAR_KELOMPOK = 28;

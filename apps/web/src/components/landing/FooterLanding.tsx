@@ -58,15 +58,13 @@ export function FooterLanding() {
                 <span>GitHub {IDENTITAS.github}</span>
               )}
             </li>
-            <li>
-              {adaTautan(IDENTITAS.video) ? (
+            {adaTautan(IDENTITAS.video) && (
+              <li>
                 <a href={IDENTITAS.video} target="_blank" rel="noopener noreferrer">
                   Video demo
                 </a>
-              ) : (
-                <span>Video demo (segera hadir)</span>
-              )}
-            </li>
+              </li>
+            )}
             <li>VibeIT 2026</li>
           </ul>
         </nav>

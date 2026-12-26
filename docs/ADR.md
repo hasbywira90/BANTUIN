@@ -17,13 +17,18 @@ Format: **Konteks** (masalahnya), **Keputusan** (yang dipilih), **Alternatif** (
 | 009 | Grafik SVG buatan sendiri | Diterima | 21 Des 2026 |
 | 010 | Mode demo | Diterima | 21 Des 2026 |
 | 011 | Tema visual terinspirasi Lokerin, tanpa menyalin | Diterima | 21 Des 2026 |
-| 012 | Ilustrasi hero "Jalan Cilin" sebagai SVG buatan sendiri | Diterima | 21 Des 2026 |
-| 013 | Tetap React + Vite + Express, bukan Next.js | Diterima | 21 Des 2026 |
+| 012 | Ilustrasi hero "Jalan Cilin" sebagai SVG buatan sendiri | Diterima, gambar hero diperbarui ADR-022 | 21 Des 2026 |
+| 013 | Tetap React + Vite + Express, bukan Next.js | Diterima, anggaran diperbarui ADR-021 | 21 Des 2026 |
 | 014 | Cekin 7 pertanyaan, rencana 4 × 3 aksi | Diterima | 21 Des 2026 |
 | 015 | Demo landing interaktif tanpa AI | Diterima | 21 Des 2026 |
-| 016 | Lenis untuk gulir halus di landing | Diterima | 21 Des 2026 |
+| 016 | Lenis untuk gulir halus di landing | Diterima, diperbarui ADR-019 | 21 Des 2026 |
 | 017 | Basis pengetahuan Siapin di `packages/shared` | Diterima | 21 Des 2026 |
 | 018 | Input suara lewat Web Speech API bawaan browser | Diterima | 22 Des 2026 |
+| 019 | Landing "Lapak Cilin": gambar dan demo es teh, gerak gulir dengan CSS | Konsep dan implementasi diterima, teks direvisi 24 Des 2026 dan menunggu pengesahan owner. Gambar hero diperbarui ADR-022 | 23 Des 2026 |
+| 020 | Pengiriman berkas web: entri kecil, berkas berkelompok, kompresi saat build | Implementasi diterima, teks menunggu pengesahan owner | 23 Des 2026 |
+| 021 | Anggaran JavaScript awal landing 170 KB, diukur di browser | Anggaran disetujui owner, teks menunggu pengesahan. Aturan 3D diperbarui ADR-022 | 24 Des 2026 |
+| 022 | Toko 3D di hero landing: poster lebih dulu, three.js di pekerja | Implementasi E1 selesai, menunggu pengesahan owner | 24 Des 2026 |
+| 023 | Tombol pemilik di landing page tanpa skrip dari BANTUIN | Diterima | 26 Des 2026 |
 
 ---
 
@@ -180,7 +185,73 @@ Format: **Konteks** (masalahnya), **Keputusan** (yang dipilih), **Alternatif** (
 
 **Konsekuensi.** Tanpa dependensi dan tanpa perubahan server. Di Chrome, audio diproses layanan Google, bukan oleh BANTUIN; ini dijelaskan ke pengguna. Firefox belum mendukung, sehingga tombol tidak tampil di sana. Kata yang salah dengar tetap aman karena hasilnya bisa diedit sebelum dikirim dan transaksi selalu lewat konfirmasi.
 
-## ADR-019. Tombol pemilik di landing page tanpa skrip dari BANTUIN
+## ADR-019. Landing "Lapak Cilin": gambar dan demo es teh, gerak gulir dengan CSS
+
+**Konteks.** Sebelum C3, gambar di hero, contoh di demo, dan bagian "Cara kerja" tidak saling berhubungan; "Cara kerja" memakai buku catatan yang terisi saat digulir. Di Checkpoint C1 owner memilih konsep B, "Lapak Cilin", yang mengikat semuanya dengan cerita es teh Bu Rina. C3 juga mengganti judul dan kalimat hero dengan cerita itu. Pada 24 Desember 2026 owner meminta pesan utamanya dikembalikan ke versi sebelum C3. ADR-016 meminta semua gerak membaca event `scroll` Lenis, yang berarti JavaScript berjalan di setiap frame gulir.
+
+**Keputusan.**
+- Pesan utama landing memakai versi sebelum C3: judul "Teman cerdik untuk usaha kecilmu." beserta deskripsi dan keunggulan produknya. Cerita es teh tidak menggantikannya.
+- Cerita es teh dipakai di gambar dan demo. Bu Rina menjual 20 es teh seharga Rp5.000 dan membeli gula Rp30.000, lalu demo Catetin menghitung sisa uangnya, Rp70.000, lewat fungsi laporan yang asli (ADR-015 tetap berlaku).
+- Gerobak es teh (`ilustrasi/Lapak.tsx`) menjadi gambar pendukung di hero dan kembali di "Cara kerja", menggantikan buku catatan dan kertas melayang.
+- Gerak yang mengikuti gulir memakai CSS `animation-timeline` di dalam `@supports` dan hanya saat gerak tidak dikurangi. Lenis tetap dipakai untuk menghaluskan gulir roda dan tautan jangkar.
+
+**Alternatif.** (1) Membaca progres dari event Lenis seperti ADR-016: berjalan di semua peramban, tetapi menambah JavaScript dan pekerjaan utas utama di setiap frame. (2) Pustaka animasi gulir: dependensi baru untuk satu gerakan. (3) Hero yang bertanya "Laku 20 es teh. Untung berapa?", seperti di C3: mengajak langsung ke demo, tetapi pesan utama BANTUIN hilang dari layar pertama.
+
+**Konsekuensi.** Tidak ada JavaScript per frame untuk gerobak. Peramban tanpa dukungan `animation-timeline` melihat gerobak diam dan nomor langkah langsung terisi; isi dan fungsinya sama. Tombol kedua di hero menuju "Cara kerja", bukan demo; demonya tetap bagian pertama di bawah hero. Persona Bu Rina di PRD tetap berjualan dimsum; es teh adalah dagangan tambahannya di cerita ini, dan warung "Dimsum Bu Rina" tetap ada di panorama.
+
+## ADR-020. Pengiriman berkas web: entri kecil, berkas berkelompok, kompresi saat build
+
+**Konteks.** Pada C2-B, Cekin mendapat skor Lighthouse 75 dan Ramein 71. Pengukuran build produksi menunjukkan sebabnya ada di pengiriman, bukan di tampilan: server mengirim berkas tanpa kompresi, halaman baru diunduh setelah React selesai, satu halaman meminta sampai 34 berkas kecil lewat HTTP/1.1, lima berkas font membuat teks disusun ulang, dan zod dimuat sebelum ada respons yang perlu diperiksa.
+
+**Keputusan.**
+- `apps/web/scripts/kompres.mjs` membuat `.br` dan `.gz` setelah `vite build`; `middleware/statis.ts` mengirimnya sesuai `Accept-Encoding`.
+- `mulai.ts` menjadi entri HTML yang mengunduh React dan halaman tujuan bersamaan. Kode inti dan font ditandai *preload*.
+- `vite.config.ts` mengelompokkan berkas menurut pemakainya: React, kode yang dipakai landing dan aplikasi (`umum`), kode yang hanya dipakai aplikasi (`aplikasi`), dan Dexie. Landing tidak mengunduh dua kelompok terakhir.
+- Kerangka aplikasi (`Shell`) dimuat *lazy* dari router. Di demo landing hanya tab Catetin yang ikut dimuat awal; tab lain diunduh saat dibuka, dengan pesan dan tombol coba lagi bila gagal.
+- Plus Jakarta Sans memakai satu berkas *variable*.
+- Validator zod di klien dimuat saat permintaan pertama. Validasinya sendiri tidak dikurangi. Bentuk basis pengetahuan Siapin diperiksa oleh server dan uji unit, bukan oleh browser, karena isinya ikut di build dan bukan masukan pengguna.
+- Pemformat rupiah dan tanggal (`Intl`) dibuat saat pertama dipakai, bukan saat berkasnya dimuat. Membuatnya memakan sekitar 0,1 detik di HP lambat, padahal banyak halaman tidak langsung memakainya.
+- Bagian landing di bawah demo memakai `content-visibility: auto` dan ditata satu per satu saat browser luang (`hooks/useSetelahMuat.ts`), supaya hero tidak menunggu tata letak seluruh halaman. Tautan jangkar menata semuanya dulu agar berhenti di tempat yang tepat.
+
+**Alternatif.** (1) Middleware `compression`: dependensi baru dan mengompres ulang di setiap permintaan. (2) *Server-side rendering*: tampilan pertama lebih cepat, tetapi mengubah arsitektur (ADR-013) menjelang batas rilis. (3) Pengelompokan per halaman (`entriesAware`): menghemat 7 KB di landing, tetapi berkasnya naik dari 12 menjadi 28 dan Ramein serta Catetin membesar. (4) Memindahkan CSS modul ke halamannya masing-masing: menghemat sekitar 2 KB, tetapi urutan gaya jadi bergantung pada halaman yang dibuka lebih dulu.
+
+**Konsekuensi.** Daftar halaman di `mulai.ts` harus ditambah bila ada rute utama baru; yang tidak terdaftar tetap terbuka, hanya tanpa unduhan awal. Server membaca daftar berkas saat mulai, jadi perlu dimulai ulang setelah build. Pada hosting statis (SDD 14.1 opsi B), kompresi menjadi urusan penyedia hosting. Anggaran ukurannya diatur ADR-021.
+
+## ADR-021. Anggaran JavaScript awal landing 170 KB, diukur di browser
+
+**Konteks.** Anggaran 100 KB (ADR-013, SDD 5.5) tidak pernah tercapai: React DOM dan React Router saja sudah 98 KB. Angka 160 KB di laporan C3 pun terlalu kecil, karena hanya menghitung berkas yang diimpor langsung. Diukur di browser, landing C3 mengunduh 173 KB. Pada 24 Desember 2026 owner menyetujui kenaikan menjadi 170 KB dengan syarat.
+
+**Keputusan.**
+- Anggaran landing 170 KB. Anggaran rute aplikasi tetap 200 KB.
+- Yang dihitung: semua JavaScript yang diminta browser saat halaman dibuka, sebelum digulir atau diketuk, setelah kompresi gzip, dengan 1 KB = 1.000 byte.
+- Unduhan *service worker* untuk pemakaian luring tidak dihitung. Unduhan itu berjalan di latar setelah halaman selesai dimuat, dan sekarang sekitar 1,1 MB sebelum kompresi.
+- Landing tidak memuat kode aplikasi, 3D, atau video. Fitur demo yang tidak terlihat saat halaman dibuka diunduh ketika dipakai.
+- `e2e/umum/pemuatan.spec.ts` gagal bila ukurannya lewat batas, bila landing mengunduh kode aplikasi, atau bila ada WebGL di dalamnya. `npm run bundel -w @bantuin/web` mencetak isi bundel.
+- Setiap penambahan dependensi klien harus menjalankan perintah itu lagi dan menilai ulang anggaran ini.
+
+**Alternatif.** (1) Landing tanpa React: bisa mendekati 100 KB, tetapi landing harus ditulis ulang dan tidak bisa lagi memakai komponen serta demo yang sama dengan aplikasi. (2) Anggaran dinaikkan tanpa uji otomatis: lebih cepat, tetapi kelebihan ukuran C3 dulu lolos justru karena tidak ada uji yang menjaganya.
+
+**Konsekuensi.** Landing sekarang 153 KB, tersisa 17 KB. Anggaran ini tidak menjamin skor 90 di mode ketat Lighthouse; owner memutuskan arsitektur tidak diubah hanya untuk mengejar angka itu.
+
+## ADR-022. Toko 3D di hero landing: poster lebih dulu, three.js di pekerja
+
+**Konteks.** Pada 24 Desember 2026 owner meminta toko 3D menjadi gambar utama di hero (Phase E), dengan syarat pesan utama, kecepatan, tampilan ponsel, dan aksesibilitas tidak turun. Prototype 3D di Phase D menggambar di utas utama: di HP tiruan halamannya tidak bisa merespons sekitar 0,6 detik dan skor Lighthouse-nya 83 sampai 84. ADR-021 juga menulis bahwa landing tidak memuat 3D.
+
+**Keputusan.**
+- Hero menampilkan **poster** lebih dulu: gambar diam 2.5D dari adegan yang sama (WebP), dibuat dengan `npm run poster -w @bantuin/web`. Poster ini juga cadangannya. Ia diminta bersama render pertama, bukan lebih awal, karena permintaan yang lebih awal menahan teks sekitar setengah detik di jaringan lambat.
+- Setelah poster tampil, adegan 3D diunduh dan digambar di *Web Worker* lewat `OffscreenCanvas`, lalu menggantikan posternya dengan pudar silang. Utas utama tidak pernah menjalankan three.js.
+- Pustakanya **three.js 0.188** (MIT), dipakai langsung. Adegannya disusun dari bentuk dasar tanpa mengunduh model atau tekstur. Kodenya disalin dari `prototipe/toko` lalu disesuaikan; aplikasi tetap tidak mengimpor dari prototype.
+- 3D tidak ikut JavaScript awal 170 KB dan punya **batas sendiri, 150 KB gzip**. Berkasnya tidak boleh diminta sebelum poster tampil dan tidak ikut disimpan untuk pemakaian luring. `e2e/toko.spec.ts` dan `e2e/umum/pemuatan.spec.ts` menjaganya.
+- Poster tetap dipakai dan 3D **tidak diunduh** bila gerak dikurangi, mode hemat data aktif, memori 2 GB atau kurang, jaringan 2G, browser tidak bisa menggambar WebGL 2 di pekerja, atau perangkatnya tidak punya penggambar grafis. Bila berkasnya gagal diunduh, gambarnya terlalu lambat, atau kartu grafis memutusnya, hero kembali ke poster.
+- Geraknya bisa dihentikan dengan tombol, dan berhenti sendiri saat hero tidak terlihat.
+- Hanya di `/`. Halaman `/app` tidak memuat 3D.
+
+**Yang berubah di ADR lain.** ADR-012: jalan tampak depan tidak lagi menjadi gambar hero, tetapi tetap dipakai di panorama penutup dan Beranda. Yang dulu ditolak adalah *kota* isometrik karena terlalu mirip Lokerin; ini satu warung penuh warna buatan sendiri. ADR-019: gerobak di hero menjadi bagian dari toko 3D, gerobak di "Cara kerja" tidak berubah. ADR-021: "landing tidak memuat 3D" menjadi "3D tidak ikut JavaScript awal"; batas 170 KB dan ujinya tetap.
+
+**Alternatif.** (1) Memasang prototype apa adanya di utas utama: lebih sedikit kode baru, tetapi halaman tertahan sekitar 0,6 detik di HP. (2) React Three Fiber: tambahan 121 KB untuk satu adegan yang isinya tidak berubah. (3) Warung 2.5D SVG dari Phase D sebagai cadangan: gaya garisnya berbeda, sehingga gambarnya tampak berganti saat 3D muncul. (4) Video: tidak bisa menanggapi pengunjung di tahap berikutnya, dan berkasnya lebih besar.
+
+**Konsekuensi.** Satu dependensi klien baru. JavaScript awal landing 153 KB dari batas 170 KB, dan bundel 3D 144 KB dari batas 150 KB, keduanya setelah gzip. Poster harus dibuat ulang bila bentuk, warna, atau cahaya adegannya berubah. Safari sebelum versi 17 hanya melihat poster. Kecepatan di HP sungguhan belum diuji.
+## ADR-023. Tombol pemilik di landing page tanpa skrip dari BANTUIN
 
 **Konteks.** Tim membuatkan landing page untuk UMKM dan ingin pemiliknya bisa membuka BANTUIN dari navbar. Landing page dibuka semua orang, sedangkan BANTUIN tidak punya akun dan datanya tersimpan di browser pemilik.
 

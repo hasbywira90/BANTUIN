@@ -1,8 +1,7 @@
-import { YoutubeLogoIcon as YoutubeLogo } from '@phosphor-icons/react/dist/csr/YoutubeLogo';
 import { Link } from 'react-router';
 import { IDENTITAS, adaTautan } from './identitas.js';
 
-/** CTA akhir (design-brief 5.9), di atas panorama. Tombol video nonaktif sampai URL diisi di identitas.ts. */
+/** CTA akhir (design-brief 5.9), di atas panorama. Tombol video baru tampil setelah URL diisi di identitas.ts. */
 export function CtaAkhir() {
   return (
     <section className="cta-akhir" aria-labelledby="judul-cta">
@@ -15,21 +14,15 @@ export function CtaAkhir() {
           <Link className="tombol tombol-utama" to="/app">
             Coba BANTUIN
           </Link>
-          {adaTautan(IDENTITAS.video) ? (
+          {adaTautan(IDENTITAS.video) && (
             <a
               className="tombol tombol-garis"
               href={IDENTITAS.video}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <YoutubeLogo size={20} weight="fill" aria-hidden="true" />
               Tonton demo
             </a>
-          ) : (
-            <button type="button" className="tombol tombol-garis" disabled>
-              <YoutubeLogo size={20} weight="fill" aria-hidden="true" />
-              Tonton demo (segera hadir)
-            </button>
           )}
         </div>
       </div>

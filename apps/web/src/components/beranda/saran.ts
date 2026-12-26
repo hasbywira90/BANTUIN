@@ -19,6 +19,34 @@ export type Saran =
   | { jenis: 'langkah'; aksi: Aksi }
   | { jenis: 'beres' };
 
+/** Teks pendamping saja. Tujuan langkah selalu mengikuti katalog rencana. */
+export function pesanSaran(saran: Saran, adaPenjualan: boolean) {
+  if (saran.jenis === 'temuan') return isiTemuan(saran.temuan);
+  if (saran.jenis === 'cekin') {
+    return {
+      teks: 'Yuk, cari tahu bagian usaha yang perlu dibantu dulu.',
+      ke: '/app/cekin',
+      aksi: 'Cek kondisi usahaku',
+    };
+  }
+  if (saran.jenis === 'beres') {
+    return {
+      teks: 'Langkahnya sudah beres, Kak! Yuk, lanjut catat jualan.',
+      ke: '/app/catetin',
+      aksi: 'Catat sekarang',
+    };
+  }
+  const { id, judul, rute } = saran.aksi;
+  if (id === 'RAM-A1') {
+    return {
+      teks: adaPenjualan ? 'Yuk, promosikan jualanmu!' : 'Yuk, kenalkan produk andalan Kakak.',
+      ke: rute,
+      aksi: 'Buat 3 caption',
+    };
+  }
+  return { teks: judul + '.', ke: rute, aksi: 'Mulai sekarang' };
+}
+
 /**
  * Masalah yang terbaca dari catatan didahulukan, lalu langkah rencana yang belum selesai (minggu
  * berjalan dulu). Sebelum Cekin, ajakan hitung HPP menunggu giliran agar Cekin tetap ditawarkan.

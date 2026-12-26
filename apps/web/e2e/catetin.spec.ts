@@ -4,6 +4,32 @@ const KALIMAT_DEMO = 'tadi jual 20 es teh 5 ribuan, beli gula 30 ribu';
 
 const teksAngka = (s: string | null) => (s ?? '').replace(/\s/g, ' ');
 
+test('tautan langsung HPP memperlihatkan tab aktif dan kolom satuan muat di 320 px', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/app/catetin/hpp');
+  const menu = page.getByRole('navigation', { name: 'Menu Catetin' });
+  const aktif = menu.locator('[aria-current="page"]');
+  await expect(menu.getByRole('link')).toHaveCount(6);
+  for (const tab of await menu.getByRole('link').all()) {
+    await expect(tab).toBeInViewport({ ratio: 0.99 });
+  }
+  await expect(aktif).toHaveText('HPP');
+  await expect(aktif).toBeInViewport({ ratio: 0.99 });
+  await page.getByLabel('Nama produk').fill('Es teh');
+  await page.getByLabel(/Hasil per batch/).fill('20');
+  await page.getByRole('button', { name: 'Lanjut' }).click();
+  await page.getByLabel('Satuan beli bahan 1').selectOption('bungkus');
+  await expect(page.getByLabel('Satuan pakai bahan 1')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await menu.getByRole('link', { name: 'Catat', exact: true }).click();
+  await expect(aktif).toHaveText('Catat');
+  await page.goBack();
+  await expect(aktif).toHaveText('HPP');
+  await expect(aktif).toBeInViewport({ ratio: 0.99 });
+});
+
 async function catatLewatChat(page: Page) {
   await page.goto('/app');
   await page.getByRole('link', { name: 'Langsung coba Catetin' }).click();

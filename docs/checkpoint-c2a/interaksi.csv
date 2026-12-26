@@ -1,0 +1,10 @@
+kasus,axe,axe_buka,nav,geser_nav,gerak_progres,langkah,otomatis_nonaktif,aksi_lanjut,centang_tersimpan,rute_lolos,ekspor_baris,pengingat_setelah_ekspor,saldo_setelah_pulih
+galat-390,0,,Beranda,,,,,,,,,,Rp 70.000
+memuat-390,0,,Beranda,,,,,,,,,,Rp 70.000
+kosong-320,0,,Beranda,,,,,,,,,,
+isi-320,0,0,Beranda,0s,0s,3,true,/app/siapin,true,6,,,
+isi-390,0,0,Beranda,0.25s,0.25s,3,true,/app/siapin,true,6,,,
+isi-1440,0,0,Beranda,0s,0.25s,3,true,/app/siapin,true,6,,,
+besar-390,0,,Beranda,,,,,,,,7300,0,
+selesai-390,0,,Beranda,,,,,,,,,,
+pribadi-390,0,,Beranda,,,,,,,,,,

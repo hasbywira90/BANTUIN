@@ -11,7 +11,7 @@ import {
 } from '@bantuin/shared';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useId, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router';
+import { Link, useLoaderData, useSearchParams } from 'react-router';
 import { DaftarRencana } from '../../components/cekin/DaftarRencana.js';
 import { KartuKondisi } from '../../components/cekin/KartuKondisi.js';
 import {
@@ -31,14 +31,16 @@ import { PenandaAI } from '../../components/umum/PenandaAI.js';
 import { Stepper } from '../../components/umum/Stepper.js';
 import { Tombol } from '../../components/umum/Tombol.js';
 import { db } from '../../db/db.js';
-import { cekinTerakhir, simpanProfil } from '../../db/profil.js';
+import { simpanProfil } from '../../db/profil.js';
 import { ekspresiDariStatus, useAI } from '../../hooks/useAI.js';
 import { useDaring } from '../../hooks/useDaring.js';
+import { useFokusLayar } from '../../hooks/useFokusLayar.js';
 import { useAksiTerdeteksi } from '../../hooks/useKemajuan.js';
 import { adaDataSensitif, PESAN_SENSITIF } from '../../lib/sensitif.js';
 import { TEKS } from '../../lib/teks.js';
 import { buatId, waktuIso } from '../../lib/waktu.js';
 import { KepalaModul } from '../../components/umum/KepalaModul.js';
+import { bacaTerakhir, type muatCekin } from './muat.js';
 
 const MAKS_CERITA = 500;
 export const CONTOH_CERITA = DEMO_CEKIN_INTERPRET.masukan.teks;
@@ -67,14 +69,16 @@ export function susunHasilCekin(jawaban: JawabanCekin): HasilCekin {
  * Kartu Kondisi + rencana 30 hari. AI hanya menafsirkan cerita dan menulis ringkasan/alasan.
  */
 export function Cekin() {
-  const terakhir = useLiveQuery(async () => (await cekinTerakhir()) ?? null, []);
+  const awal = useLoaderData<typeof muatCekin>();
+  const terakhir = useLiveQuery(bacaTerakhir, [], awal);
   const [cari] = useSearchParams();
   const [tahap, setTahap] = useState<Tahap | null>(() =>
     cari.get('ulang') === '1' ? { nama: 'cerita' } : null,
   );
   const [isian, setIsian] = useState<IsianCekin>(isianKosong);
+  useFokusLayar(JSON.stringify(tahap));
 
-  if (terakhir === undefined) return null;
+  if (terakhir === undefined) return <p role="status">Membuka Cekin…</p>;
   const aktif: Tahap = tahap ?? (terakhir ? { nama: 'hasil', baru: false } : { nama: 'cerita' });
 
   const mulaiUlang = () => {
@@ -118,6 +122,8 @@ export function Cekin() {
         <LangkahTanya
           key={aktif.antrean[aktif.posisi]}
           indeks={aktif.antrean[aktif.posisi]!}
+          tersisa={aktif.antrean.length - aktif.posisi}
+          dariCerita={aktif.antrean.length < PERTANYAAN.length}
           isian={isian}
           onUbah={setIsian}
           onKembali={() =>
@@ -164,32 +170,35 @@ function LangkahCerita({
       <KepalaModul
         modul="cekin"
         eyebrow="01 · Cekin"
-        judul="Cek kondisi usaha,"
-        tekan="kurang dari 3 menit."
-        lede="Tujuh pertanyaan singkat, lalu Cilin susun rencana 30 hari buat Kakak."
-        aksi={
-          <Link className="tombol tombol-teks tombol-sm" to="/app">
-            Lewati dulu
-          </Link>
-        }
+        judul="Cek kondisi"
+        tekan="usaha"
+        lede="7 pertanyaan singkat untuk rencana 30 hari."
       />
       <GelembungChat peran="cilin" ekspresi={ekspresiDariStatus(ai.status)}>
-        Aku tanya 7 hal singkat ya, Kak. Kurang dari 3 menit. Kalau mau, ceritakan dulu usaha Kakak,
-        nanti aku isi jawabannya.
+        Kita mulai satu per satu, Kak. Sekitar 3 menit saja.
       </GelembungChat>
-      <Kartu className="tumpuk">
-        <label className="label" htmlFor={id}>
-          Ceritakan usaha Kakak (boleh dilewati)
-        </label>
-        <textarea
-          id={id}
-          rows={3}
-          maxLength={MAKS_CERITA}
-          value={teks}
-          placeholder="mis. jual keripik lewat WA, belum pernah nyatat"
-          aria-describedby={sensitif ? `${id}-galat` : undefined}
-          onChange={(e) => setTeks(e.target.value)}
-        />
+      <Tombol lebarPenuh onClick={onMulai}>
+        Mulai pertanyaan
+      </Tombol>
+      <Kartu className="tumpuk cerita-cekin">
+        <h2>Mau cerita dulu?</h2>
+        <p className="teks-kecil teks-muted">
+          Aku bisa bantu isi sebagian jawaban dari ceritamu. Kakak bisa cek dulu.
+        </p>
+        <div className="kolom">
+          <label className="label" htmlFor={id}>
+            Ceritakan usaha Kakak (boleh dilewati)
+          </label>
+          <textarea
+            id={id}
+            rows={3}
+            maxLength={MAKS_CERITA}
+            value={teks}
+            placeholder="mis. jual keripik lewat WA, belum pernah nyatat"
+            aria-describedby={sensitif ? `${id}-galat` : undefined}
+            onChange={(e) => setTeks(e.target.value)}
+          />
+        </div>
         {sensitif && (
           <p id={`${id}-galat`} className="galat-kolom" role="alert">
             {PESAN_SENSITIF}
@@ -212,9 +221,9 @@ function LangkahCerita({
           Isi dari ceritaku
         </Tombol>
       </Kartu>
-      <Tombol lebarPenuh onClick={onMulai}>
-        Mulai pertanyaan
-      </Tombol>
+      <Link className="tombol tombol-teks tombol-sm" to="/app">
+        Lewati dulu
+      </Link>
     </>
   );
 }
@@ -273,20 +282,22 @@ function KonfirmasiTafsir({
 
 function LangkahTanya({
   indeks,
+  tersisa,
+  dariCerita,
   isian,
   onUbah,
   onKembali,
   onLanjut,
 }: {
   indeks: number;
+  tersisa: number;
+  dariCerita: boolean;
   isian: IsianCekin;
   onUbah: (isian: IsianCekin) => void;
   onKembali: () => void;
   onLanjut: (isian: IsianCekin) => void;
 }) {
   const p = PERTANYAAN[indeks]!;
-  const judulRef = useRef<HTMLHeadingElement>(null);
-  useEffect(() => judulRef.current?.focus(), []);
 
   return (
     <>
@@ -303,16 +314,35 @@ function LangkahTanya({
           Lewati
         </Link>
       </div>
-      <Stepper satuan="Pertanyaan" langkah={indeks + 1} total={PERTANYAAN.length} />
-      <div className="baris">
-        <Cilin ekspresi="senang" dekoratif />
-        <h1 className="judul-pertanyaan" tabIndex={-1} ref={judulRef}>
-          {p.teks}
-        </h1>
+      <div className="tumpuk-rapat">
+        {dariCerita ? (
+          <>
+            <p className="label">
+              Pertanyaan {indeks + 1} dari {PERTANYAAN.length}
+            </p>
+            <progress
+              className="stepper-batang"
+              value={PERTANYAAN.length - tersisa}
+              max={PERTANYAAN.length}
+              aria-label="Jawaban terisi sebelum pertanyaan ini"
+            />
+            <p className="teks-kecil teks-muted">
+              {tersisa === 1
+                ? 'Ini pertanyaan terakhir, Kak.'
+                : `Termasuk ini, tinggal ${tersisa} pertanyaan.`}
+            </p>
+          </>
+        ) : (
+          <Stepper satuan="Pertanyaan" langkah={indeks + 1} total={PERTANYAAN.length} />
+        )}
+      </div>
+      <div className="pertanyaan-cilin langkah-baru">
+        <Cilin ekspresi={sudahDijawab(isian, p) ? 'berhasil' : 'senang'} dekoratif />
+        <h1 className="judul-pertanyaan">{p.teks}</h1>
       </div>
       <PilihanJawaban p={p} isian={isian} onUbah={onUbah} />
       <Tombol lebarPenuh disabled={!sudahDijawab(isian, p)} onClick={() => onLanjut(isian)}>
-        {indeks === PERTANYAAN.length - 1 ? 'Lihat hasil' : 'Lanjut'}
+        {tersisa === 1 ? 'Lihat hasil' : 'Lanjut'}
       </Tombol>
     </>
   );
@@ -413,7 +443,7 @@ function HasilCekinLayar({
         eyebrow="01 · Cekin · hasil"
         judul="Kondisi usaha"
         tekan="Kakak"
-        lede="Status dihitung dari jawaban Kakak dengan aturan tetap, bukan ditebak AI."
+        lede="Pilih satu bagian untuk mulai memperbaikinya."
         aksi={
           <Tombol varian="teks" ukuran="sm" onClick={onUlang}>
             Ulangi cek
@@ -421,23 +451,18 @@ function HasilCekinLayar({
         }
       />
       <KartuKondisi status={hasil.status} alasan={hasil.alasan} />
-      {ai.status === 'memuat' && (
-        <GelembungChat peran="cilin" ekspresi="berpikir">
-          {TEKS.memuat}
-        </GelembungChat>
-      )}
-      {ai.status === 'berhasil' && ai.data && (
-        <div className="tumpuk-rapat">
-          <GelembungChat peran="cilin" ekspresi="senang">
-            {ai.data.ringkasan}
+      {(ai.status === 'memuat' || ai.data) && (
+        <div className="tumpuk-rapat" role="status">
+          <GelembungChat peran="cilin" ekspresi={ai.data ? 'senang' : 'berpikir'}>
+            {ai.data?.ringkasan ?? TEKS.memuat}
           </GelembungChat>
-          <PenandaAI demo={ai.demo} />
+          {ai.data && <PenandaAI demo={ai.demo} />}
         </div>
       )}
-      <h2>Rencana 30 hari</h2>
-      <p className="teks-kecil teks-muted">
-        Tiga langkah kecil tiap minggu. Ketuk Buka untuk mulai.
-      </p>
+      <div className="tumpuk-rapat">
+        <h2>Rencana 30 hari</h2>
+        <p className="teks-kecil teks-muted">Tiga langkah tiap minggu. Ketuk Buka untuk mulai.</p>
+      </div>
       <DaftarRencana
         rencana={hasil.rencana}
         terdeteksi={terdeteksi}

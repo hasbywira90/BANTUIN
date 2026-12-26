@@ -17,4 +17,15 @@ export function waktuIso(sekarang: Date = new Date()): string {
   return `${lokal}${tanda}${String(Math.floor(abs / 60)).padStart(2, '0')}:${String(abs % 60).padStart(2, '0')}`;
 }
 
-export const buatId = () => crypto.randomUUID();
+/**
+ * UUID v4. `crypto.randomUUID` hanya ada di HTTPS dan localhost; di http://alamat-wifi dirakit dari
+ * `getRandomValues`, supaya menyimpan catatan tetap bisa.
+ */
+export function buatId(): string {
+  if (crypto.randomUUID) return crypto.randomUUID();
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  b[6] = (b[6]! & 0x0f) | 0x40;
+  b[8] = (b[8]! & 0x3f) | 0x80;
+  const heks = Array.from(b, (n) => n.toString(16).padStart(2, '0')).join('');
+  return heks.replace(/^(.{8})(.{4})(.{4})(.{4})/, '$1-$2-$3-$4-');
+}

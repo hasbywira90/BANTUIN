@@ -63,6 +63,8 @@ describe('Checklist Siapin', () => {
     expect(screen.getByRole('heading', { name: 'NIB' })).toBeInTheDocument();
     expect(screen.getByText('Contoh, belum diverifikasi')).toBeInTheDocument();
     expect(screen.getByTestId('persen-kesiapan')).toHaveTextContent('Kesiapan 0%');
+    const target = screen.getByRole('link', { name: /Lanjut ke/ }).getAttribute('href')!;
+    expect(document.getElementById(target.slice(1))).toBeInTheDocument();
 
     const siap = screen.getAllByRole('button', { name: 'Siap' })[0]!;
     await userEvent.click(siap);
@@ -70,6 +72,14 @@ describe('Checklist Siapin', () => {
       expect(screen.getByTestId('persen-kesiapan')).not.toHaveTextContent('Kesiapan 0%'),
     );
     expect(siap).toHaveAttribute('aria-pressed', 'true');
+    for (const tombol of screen.getAllByRole('button', { name: 'Siap' }).slice(1)) {
+      await userEvent.click(tombol);
+    }
+    expect(await screen.findByRole('link', { name: 'Buka Ringkasan Usaha' })).toHaveAttribute(
+      'href',
+      '/app/siapin/ringkasan',
+    );
+    expect(screen.getByTestId('persen-kesiapan')).toHaveTextContent('Kesiapan 100%');
     const [item] = await db.checklist.toArray();
     expect(item).toMatchObject({ tujuan: 'nib', status: 'siap' });
   });

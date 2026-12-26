@@ -20,7 +20,7 @@ export function KepalaModul({
   modul?: ModulId;
   /** Ikon pengganti bila halaman bukan modul (mis. Pengaturan). */
   ikon?: ReactNode;
-  eyebrow: ReactNode;
+  eyebrow?: ReactNode;
   judul: ReactNode;
   tekan?: ReactNode;
   lede?: ReactNode;
@@ -34,7 +34,7 @@ export function KepalaModul({
   return (
     <header className={kelas}>
       <div className="kepala-modul-teks">
-        <Eyebrow>{eyebrow}</Eyebrow>
+        {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
         <h1 className="kepala-modul-judul">
           {judul}
           {tekan && (

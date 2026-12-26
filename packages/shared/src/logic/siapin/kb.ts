@@ -3,17 +3,17 @@
  * nilai `[ISI ...]` dan penanda lain dalam kurung siku wajib diganti sebelum rilis.
  * Dipakai server (`siapin/ask`) dan klien (checklist, panduan) dari satu sumber.
  */
-import { z } from 'zod';
 import kur from '../../kb/siapin/kur.json' with { type: 'json' };
 import nib from '../../kb/siapin/nib.json' with { type: 'json' };
 import pirt from '../../kb/siapin/pirt.json' with { type: 'json' };
-import { EntriKb } from '../../schemas/siapin/kb.js';
+import type { EntriKb } from '../../schemas/siapin/kb.js';
 import type { Tujuan } from '../../schemas/siapin/data.js';
 
-/** Memuat dan memvalidasi semua entri KB bawaan. Melempar bila berkas rusak. */
-export function muatKb(): EntriKb[] {
-  return z.array(EntriKb).parse([...nib, ...kur, ...pirt]);
-}
+/**
+ * Semua entri KB bawaan. Bentuknya diperiksa skema `EntriKb` di uji dan saat server mulai, bukan di
+ * HP pengguna, supaya halaman Siapin tidak mengunduh zod.
+ */
+export const muatKb = () => [...nib, ...kur, ...pirt] as EntriKb[];
 
 const POLA_PENANDA = /\[[^\]]*\]/;
 const POLA_TANGGAL = /^\d{4}-\d{2}-\d{2}$/;
@@ -51,16 +51,6 @@ export function entriTampil(
   return kb
     .map((e) => ({ ...e, terverifikasi: entriTerverifikasi(e) }))
     .filter((e) => e.terverifikasi || opsi.pengembangan);
-}
-
-/** Persentase kesiapan: dokumen berstatus `siap` dibanding semua dokumen tujuan, dibulatkan. */
-export function persenKesiapan(
-  dokumenIds: readonly string[],
-  status: Readonly<Record<string, 'belum' | 'diurus' | 'siap' | undefined>>,
-): number {
-  if (dokumenIds.length === 0) return 0;
-  const siap = dokumenIds.filter((id) => status[id] === 'siap').length;
-  return Math.round((siap / dokumenIds.length) * 100);
 }
 
 export const URUTAN_TUJUAN: readonly Tujuan[] = ['nib', 'kur', 'pirt', 'halal'];

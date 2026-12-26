@@ -1,6 +1,47 @@
 import { expect, test, type Page } from '@playwright/test';
+import { pastikanTersalin, siapkanSalin } from './umum/papan-klip.js';
 
 const CONTOH = 'tadi jual 20 es teh 5 ribuan, beli gula 30 ribu';
+
+test('nominal besar muat di rekap dan Beranda pada 320 px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/app');
+  await page.getByRole('link', { name: 'Langsung coba Catetin' }).click();
+  // Data uji tata letak bisa dicatat tanpa memakai kuota permintaan AI.
+  for (const [tipe, nama, jumlah, harga] of [
+    ['Uang masuk', 'es teh', '20', '5000'],
+    ['Uang keluar', 'gula', '1', '30000'],
+    ['Uang masuk', 'Paket pesanan untuk acara ulang tahun', '100', '100000'],
+  ] as const) {
+    await page.goto('/app/catetin/manual');
+    await page.getByRole('button', { name: tipe }).click();
+    await page.getByLabel('Nama barang').fill(nama);
+    await page.getByLabel('Jumlah', { exact: true }).fill(jumlah);
+    await page.getByLabel('Harga satuan').fill(harga);
+    await page.getByRole('button', { name: 'Simpan', exact: true }).click();
+    await expect(
+      page.getByRole('status').filter({ hasText: 'Beres! Sudah kucatat.' }),
+    ).toBeVisible();
+  }
+
+  for (const jalur of ['/app/catetin/tutup', '/app']) {
+    await page.goto(jalur);
+    const ringkasan = page.locator('.ringkas-hari, .statistik-minggu');
+    await expect(ringkasan).toContainText('10.070.000');
+    await expect(ringkasan).toContainText('30.000');
+    const utuh = await ringkasan.evaluate((el) => {
+      const batas = el.getBoundingClientRect();
+      return (
+        batas.right <= document.documentElement.clientWidth &&
+        [...el.querySelectorAll('dd')].every(
+          (n) =>
+            n.scrollWidth <= n.clientWidth && n.getBoundingClientRect().right <= batas.right + 1,
+        )
+      );
+    });
+    expect(utuh).toBe(true);
+  }
+});
 
 async function catatContoh(page: Page) {
   const kartu = page.getByRole('main');
@@ -48,8 +89,9 @@ async function simpanHppEsTeh(page: Page, hppPerUnit: number) {
 test('Tutup Toko: catat → sisa uang hari ini → promo WA besok → Salin → tutup (mode demo)', async ({
   page,
   context,
+  browserName,
 }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await siapkanSalin(context, browserName);
   await page.goto('/app');
   await page.getByRole('link', { name: 'Langsung coba Catetin' }).click();
   await page.goto('/app');
@@ -70,7 +112,8 @@ test('Tutup Toko: catat → sisa uang hari ini → promo WA besok → Salin → 
   await expect(teks).toHaveValue(/Rp5\.000/);
   await expect(page.getByText('Mode demo')).toBeVisible();
   await page.getByRole('button', { name: 'Salin', exact: true }).click();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('es teh');
+  await expect(page.getByRole('status').filter({ hasText: 'Tersalin.' })).toBeVisible();
+  await pastikanTersalin(page, await teks.inputValue());
 
   await page.getByRole('button', { name: 'Selesai, tutup toko' }).click();
   await expect(page.getByText(/Toko sudah ditutup/)).toBeVisible();

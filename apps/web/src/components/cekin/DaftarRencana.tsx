@@ -25,7 +25,7 @@ export function DaftarRencana({
   return (
     <div className="tumpuk rencana">
       {daftarMinggu.map((m) => (
-        <section key={m} aria-labelledby={`minggu-${m}`}>
+        <section key={m} aria-labelledby={minggu ? undefined : `minggu-${m}`}>
           {!minggu && (
             <h3 id={`minggu-${m}`} className="label">
               Minggu {m}

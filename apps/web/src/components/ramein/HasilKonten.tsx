@@ -10,6 +10,7 @@ import type { Icon } from '@phosphor-icons/react';
 import type { JenisHariKalender, JenisKonten } from '@bantuin/shared';
 import { useId, useState, type ReactNode } from 'react';
 import { salinTeks } from '../../lib/salin.js';
+import { TEKS } from '../../lib/teks.js';
 import { DaftarTab, idPanelTab, idTab } from '../umum/DaftarTab.js';
 import { Kartu } from '../umum/Kartu.js';
 import { Tombol } from '../umum/Tombol.js';
@@ -35,9 +36,11 @@ const IKON_HARI: Record<JenisHariKalender, Icon> = {
 /** Hasil Ramein bertab (DESIGN 8.6). Semua teks dirender sebagai teks dan bisa diedit. */
 export function HasilKonten({
   konten,
+  memuat,
   onUbah,
 }: {
   konten: KontenLengkap;
+  memuat?: boolean;
   onUbah?: (k: KontenLengkap) => void;
 }) {
   const [tab, setTab] = useState<JenisKonten>('deskripsi');
@@ -54,10 +57,13 @@ export function HasilKonten({
         onPilih={setTab}
       />
       <div
+        key={tab}
         role="tabpanel"
+        aria-busy={memuat || undefined}
+        inert={memuat}
         id={idPanelTab(idDasar, tab)}
         aria-labelledby={idTab(idDasar, tab)}
-        className="tumpuk"
+        className="tumpuk langkah-baru"
       >
         {tab === 'deskripsi' && (
           <BlokTeks
@@ -136,7 +142,7 @@ function SalinSemua({ teks, label }: { teks: string; label: string }) {
       ukuran="sm"
       ikon={<Copy size={18} aria-hidden="true" />}
       onClick={async () =>
-        tampilkanToast({ pesan: (await salinTeks(teks)) ? 'Tersalin.' : 'Gagal menyalin, Kak.' })
+        tampilkanToast({ pesan: (await salinTeks(teks)) ? 'Tersalin.' : TEKS.gagalSalin })
       }
     >
       {label}
@@ -156,11 +162,15 @@ function BlokTeks({
   onUbah?: (teks: string) => void;
 }) {
   const [edit, setEdit] = useState(false);
+  const [tersalin, setTersalin] = useState<string | null>(null);
   const tampilkanToast = useToast();
   const id = useId();
 
-  const salin = async () =>
-    tampilkanToast({ pesan: (await salinTeks(teks)) ? 'Tersalin.' : 'Gagal menyalin, Kak.' });
+  const salin = async () => {
+    const berhasil = await salinTeks(teks);
+    setTersalin(berhasil ? teks : null);
+    tampilkanToast({ pesan: berhasil ? 'Tersalin.' : TEKS.gagalSalin });
+  };
 
   return (
     <Kartu className="tumpuk blok-teks">
@@ -168,6 +178,7 @@ function BlokTeks({
       {keterangan && <p className="teks-kecil">{keterangan}</p>}
       {edit && onUbah ? (
         <textarea
+          autoFocus
           aria-labelledby={`${id}-judul`}
           rows={5}
           value={teks}
@@ -182,9 +193,9 @@ function BlokTeks({
           ukuran="sm"
           ikon={<Copy size={18} aria-hidden="true" />}
           onClick={salin}
-          aria-label={`Salin ${judul.toLowerCase()}`}
+          aria-label={`${tersalin === teks ? 'Tersalin' : 'Salin'} ${judul.toLowerCase()}`}
         >
-          Salin
+          {tersalin === teks ? 'Tersalin' : 'Salin'}
         </Tombol>
         {onUbah && (
           <Tombol

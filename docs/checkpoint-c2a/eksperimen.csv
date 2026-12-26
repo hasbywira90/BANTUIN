@@ -1,0 +1,16 @@
+strategi,kondisi,putaran,performa,aksesibilitas,lcp_simulasi_ms,lcp_teramati_ms,cls,tbt_ms,fcp_teramati_ms
+buka-koneksi,baru,1,93,100,1065,1165,0.000000,292,1165
+buka-koneksi,baru,2,96,100,1063,879,0.000964,217,879
+buka-koneksi,baru,3,96,100,1063,1101,0.000000,212,1101
+buka-koneksi,kosong,1,97,100,1064,1013,0.000052,206,1013
+buka-koneksi,kosong,2,98,100,1062,1046,0.000052,151,1046
+buka-koneksi,kosong,3,77,100,5670,1062,0.015039,157,1012
+loader-100ms,kosong,1,99,100,1062,982,0.000044,149,982
+buka-koneksi,isi,1,96,100,1064,970,0.000037,231,970
+buka-koneksi,isi,2,77,100,5667,1038,0.006208,155,1021
+buka-koneksi,isi,3,75,100,5670,1044,0.006208,210,1027
+loader-100ms,isi,1,98,100,1064,1012,0.000037,157,1012
+buka-koneksi,besar,1,94,100,1064,1020,0.000218,274,1020
+buka-koneksi,besar,2,74,100,5682,1041,0.006208,262,1025
+buka-koneksi,besar,3,76,100,5665,991,0.006208,206,975
+loader-100ms,besar,1,76,100,5669,1114,0.006208,196,1098

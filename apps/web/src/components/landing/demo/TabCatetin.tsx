@@ -10,7 +10,7 @@ import { Chip } from '../../umum/Chip.js';
 import { Tombol } from '../../umum/Tombol.js';
 import { rupiah } from '../../../lib/format.js';
 import { AngkaAnimasi } from './AngkaAnimasi.js';
-import { CONTOH_CATETIN, HARI_INI, type ContohCatetin } from './data.js';
+import { CONTOH_CATETIN, HARI_INI, kabarSisa, namaHari, type ContohCatetin } from './data.js';
 import { KerangkaTab } from './KerangkaTab.js';
 
 const JEDA_BERPIKIR = 700;
@@ -21,13 +21,22 @@ interface Pesan {
   ekspresi?: Ekspresi;
 }
 
+/** Panel Hasil mengikuti hari catatan terakhir, supaya catatan "kemarin" juga langsung terlihat. */
+const hariTerakhir = (catatan: TransaksiLaporan[]) => catatan.at(-1)?.tanggal ?? HARI_INI;
+
+/** Fokus ikut ke draf yang baru tampil: chip yang tadi diketuk dinonaktifkan selama draf terbuka. */
+const fokuskan = (el: HTMLElement | null) => el?.focus({ preventScroll: true });
+
 /**
  * Tab Catetin: kalimat contoh → Cilin berpikir 700 ms → konfirmasi → Simpan → panel Hasil.
  * Tidak memanggil AI dan tidak menyimpan apa pun (hanya state di memori).
  */
 export function TabCatetin() {
   const [pesan, setPesan] = useState<Pesan[]>([
-    { peran: 'cilin', teks: 'Ceritakan penjualan atau belanjamu hari ini, Kak.' },
+    {
+      peran: 'cilin',
+      teks: 'Ketuk cerita Bu Rina di bawah, nanti ketahuan sisa uangnya.',
+    },
   ]);
   const [berpikir, setBerpikir] = useState(false);
   const [draf, setDraf] = useState<DrafTransaksi[] | null>(null);
@@ -56,9 +65,16 @@ export function TabCatetin() {
       if (total !== null)
         baru.push({ tanggal: d.tanggal, tipe: d.tipe, item: d.item, total, pribadi: d.pribadi });
     }
-    setTersimpan((s) => [...s, ...baru]);
+    const semua = [...tersimpan, ...baru];
+    const tanggal = hariTerakhir(semua);
+    const kabar = kabarSisa(susunLaporan(semua, 'harian', tanggal).selisihKas, tanggal);
+    setTersimpan(semua);
     setDraf(null);
-    tambah({ peran: 'cilin', teks: TEKS.berhasilSimpan, ekspresi: 'berhasil' });
+    tambah({
+      peran: 'cilin',
+      teks: `${TEKS.berhasilSimpan} ${kabar}`.trim(),
+      ekspresi: 'berhasil',
+    });
   };
 
   const batal = () => {
@@ -66,8 +82,9 @@ export function TabCatetin() {
     tambah({ peran: 'cilin', teks: 'Oke Kak, tidak jadi kucatat.', ekspresi: 'senang' });
   };
 
-  const harian = susunLaporan(tersimpan, 'harian', HARI_INI);
-  const mingguan = susunLaporan(tersimpan, 'mingguan', HARI_INI);
+  const hari = hariTerakhir(tersimpan);
+  const harian = susunLaporan(tersimpan, 'harian', hari);
+  const mingguan = susunLaporan(tersimpan, 'mingguan', hari);
   const ringkas = draf ? ringkasDraf(draf) : null;
 
   return (
@@ -85,8 +102,12 @@ export function TabCatetin() {
             </GelembungChat>
           )}
           {draf && (
-            <section className="kartu demo-konfirmasi" aria-label="Konfirmasi catatan">
-              <h3>Aku catat begini, benar Kak?</h3>
+            <section
+              className="kartu demo-konfirmasi"
+              aria-label="Konfirmasi catatan"
+              tabIndex={-1}
+              ref={fokuskan}
+            >
               <ul className="daftar-transaksi">
                 {draf.map((d) => (
                   <BarisTransaksi
@@ -124,7 +145,9 @@ export function TabCatetin() {
       hasil={
         <div className="tumpuk">
           <p className="label-mono">HASIL</p>
-          <p className="demo-hari">Hari ini · {tanggalPendek(HARI_INI)}</p>
+          <p className="demo-hari">
+            {namaHari(hari)} · {tanggalPendek(hari)}
+          </p>
           <dl className="demo-angka">
             <div>
               <dt>Masuk</dt>

@@ -93,7 +93,8 @@
   --tombol-tinggi: 48px;
   --tombol-tinggi-sm: 40px;
   --chip-tinggi: 36px;
-  --nav-tinggi: 56px;
+  --nav-tinggi: calc(var(--s-10) + var(--lh-catatan));
+  --nav-tekan: 0.94;
   --rel-lebar: 96px;
   --panel-lebar: 360px;
   --konten-maks: 720px;

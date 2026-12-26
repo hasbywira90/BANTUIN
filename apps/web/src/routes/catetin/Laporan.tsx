@@ -59,7 +59,9 @@ export function Laporan() {
           ))}
         </div>
       </div>
-      {data && (
+      {data?.laporan.periode !== periode ? (
+        <p role="status">Membuka laporan…</p>
+      ) : (
         <IsiLaporan
           key={`${periode}-${data.laporan.jumlahTransaksi}`}
           laporan={data.laporan}
@@ -73,16 +75,14 @@ export function Laporan() {
 export function IsiLaporan({ laporan, untung }: { laporan: DataLaporan; untung: PerkiraanUntung }) {
   return (
     <>
-      <p className="teks-muted">{judulRentang(laporan)}</p>
-      <div className="ringkas-laporan">
-        <Kartu className="kartu-untung">
-          <RingkasUntung untung={untung} />
-        </Kartu>
-        <Kartu className="tumpuk-rapat">
-          <h3>Uang masuk dan keluar</h3>
-          <RingkasKas laporan={laporan} />
-        </Kartu>
-      </div>
+      <section className="sampul-buku ringkas-laporan" aria-label="Ringkasan laporan">
+        <p className="tanggal-laporan">{judulRentang(laporan)}</p>
+        <RingkasUntung untung={untung} />
+      </section>
+      <Kartu className="tumpuk-rapat">
+        <h3>Uang masuk dan keluar</h3>
+        <RingkasKas laporan={laporan} />
+      </Kartu>
       {laporan.jumlahTransaksi === 0 ? (
         <KeadaanKosong
           judul="Belum ada catatan di periode ini"

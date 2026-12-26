@@ -2,7 +2,8 @@ import { ArrowRightIcon as ArrowRight } from '@phosphor-icons/react/dist/csr/Arr
 import { DEMO_CHAT, type ChatRes, type Ekspresi, type Niat } from '@bantuin/shared';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router';
+import { IkonModul, type ModulId } from '../../ilustrasi/ikon-modul.js';
+import { Link, useLocation } from 'react-router';
 import { pesanModul, tambahPesan } from '../../db/chat.js';
 import { useAI } from '../../hooks/useAI.js';
 import { useDaring } from '../../hooks/useDaring.js';
@@ -14,8 +15,30 @@ import { BilahInputChat } from './BilahInputChat.js';
 import { GelembungChat } from './GelembungChat.js';
 
 export const PEMBUKA_CHAT =
-  'Halo Kak! Mau ngobrol soal apa? Aku bisa bantu catat jualan, bikin konten, cek usaha, atau soal berkas.';
+  'Halo, Kak! Mau tanya apa hari ini? Bisa juga langsung pilih kegiatan di bawah.';
 
+const BANTUAN: { modul: ModulId; aksi: string; saran: string }[] = [
+  {
+    modul: 'catetin',
+    aksi: 'Catat jualan',
+    saran: 'Mau baca laporan atau cari tahu modal per produk, Kak?',
+  },
+  {
+    modul: 'ramein',
+    aksi: 'Bikin promosi',
+    saran: 'Mau ide promosi, Kak? Ceritakan produk dan siapa pembelinya.',
+  },
+  {
+    modul: 'cekin',
+    aksi: 'Cek kondisi usaha',
+    saran: 'Bingung pilih langkah pertama? Ceritakan kendala usaha Kakak.',
+  },
+  {
+    modul: 'siapin',
+    aksi: 'Siapkan berkas',
+    saran: 'Mau merangkum usaha? Angka penjualan diambil dari Catetin, Kak.',
+  },
+];
 const CONTOH_CHAT = [
   DEMO_CHAT.masukan.pesan.at(-1)?.isi ?? 'Halo Cilin',
   'Bantu bikin caption',
@@ -43,6 +66,8 @@ interface BalasanTerakhir {
 
 /** Chat umum Cilin (`/app/cilin` dan panel kanan desktop). Riwayat tersimpan per modul `umum`. */
 export function ChatUmum({ judulId }: { judulId?: string }) {
+  const { pathname } = useLocation();
+  const saran = BANTUAN.find((b) => pathname.startsWith('/app/' + b.modul))?.saran;
   const pesan = useLiveQuery(() => pesanModul('umum'), []);
   const ai = useAI('chat');
   const daring = useDaring();
@@ -51,7 +76,7 @@ export function ChatUmum({ judulId }: { judulId?: string }) {
   const ujung = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    ujung.current?.scrollIntoView?.({ block: 'end' });
+    if (pesan?.length) ujung.current?.scrollIntoView?.({ block: 'nearest' });
   }, [pesan?.length, ai.status]);
 
   const minta = async () => {
@@ -86,9 +111,28 @@ export function ChatUmum({ judulId }: { judulId?: string }) {
         aria-labelledby={judulId}
         aria-label={judulId ? undefined : 'Percakapan dengan Cilin'}
       >
-        <GelembungChat peran="cilin">{PEMBUKA_CHAT}</GelembungChat>
+        {pesan?.length === 0 && (
+          <>
+            <GelembungChat peran="cilin">
+              {judulId ? (saran ?? 'Mau bahas usaha Kakak hari ini?') : PEMBUKA_CHAT}
+            </GelembungChat>
+            {!judulId && (
+              <div className="pintasan-cilin">
+                {BANTUAN.map(({ modul, aksi }) => (
+                  <Link key={modul} to={`/app/${modul}`}>
+                    <IkonModul modul={modul} ukuran={32} />
+                    {aksi}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </>
+        )}
         {daftar.map((p) => (
-          <div key={p.id} className="tumpuk-rapat">
+          <div
+            key={p.id}
+            className={balasan?.pesanId === p.id ? 'tumpuk-rapat langkah-baru' : 'tumpuk-rapat'}
+          >
             <GelembungChat
               peran={p.peran}
               ekspresi={p.peran === 'cilin' ? ekspresiBalasan(p.id) : 'senang'}
@@ -115,18 +159,18 @@ export function ChatUmum({ judulId }: { judulId?: string }) {
             </span>
           </GelembungChat>
         )}
-        <div ref={ujung} />
       </div>
       {!daring && <p className="teks-kecil teks-muted">{TEKS.perluInternet}</p>}
       <BilahInputChat
         label="Tulis pesan untuk Cilin"
-        placeholder="tulis pesan..."
+        placeholder="Tulis pesan…"
         contoh={CONTOH_CHAT}
         maks={MAKS_ISI}
         sibuk={sibuk}
         nonaktif={!daring}
         onKirim={kirim}
       />
+      <div ref={ujung} className="ujung-chat" aria-hidden />
     </div>
   );
 }

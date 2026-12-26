@@ -37,7 +37,7 @@ Halaman `/desain` (Could, hanya bila semua selesai), video demo (materi lomba), 
 | 2 | Cilin dan keempat modul diperkenalkan, tiap modul satu kalimat + ikon | LAN-02 |
 | 3 | Tombol Coba BANTUIN membuka `/app` dalam 1 klik dari hero, kepala, dan CTA | LAN-03 |
 | 4 | Identitas tim, sekolah, tautan GitHub, dan penjelasan penggunaan AI tersedia | LAN-04 |
-| 5 | Lighthouse mobile: Performance ≥ 90, Accessibility ≥ 95; LCP ≤ 2,5 dtk; JS awal ≤ 100 KB gzip | LAN-05 |
+| 5 | Lighthouse mobile: Performance ≥ 90, Accessibility ≥ 95; LCP ≤ 2,5 dtk; JS awal ≤ 170 KB gzip (ADR-021) | LAN-05 |
 | 6 | Demo tidak mengirim permintaan jaringan ke `/api/ai/*` dan angka di panel Hasil sama dengan fungsi shared | LAN-06, ADR-015 |
 | 7 | Dengan `prefers-reduced-motion`, Lenis tidak aktif dan semua konten berbasis gulir langsung terbaca | LAN-07, ADR-016 |
 | 8 | Tidak ada gulir horizontal halaman di 360 px; semua kontrol dapat dipakai dengan keyboard | DESIGN 10, 11 |

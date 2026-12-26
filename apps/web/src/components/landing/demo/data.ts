@@ -6,14 +6,15 @@
 import {
   DEMO_CONTENT,
   DEMO_PARSE,
-  ParseRes,
   persenKesiapan,
   tambahHari,
   type JawabanCekin,
   type Kanal,
+  type ParseRes,
   type Skor,
   type Tujuan,
 } from '@bantuin/shared';
+import { rupiah } from '../../../lib/format.js';
 import { PERTANYAAN } from '../../cekin/pertanyaan.js';
 
 export const HARI_INI = DEMO_PARSE.masukan.hariIni;
@@ -24,13 +25,12 @@ export interface ContohCatetin {
   hasil: ParseRes;
 }
 
-const urai = (hasil: unknown): ParseRes => ParseRes.parse(hasil);
-
+/** Kecocokan dengan skema `ParseRes` dijaga uji, supaya zod tidak ikut terkirim ke landing. */
 export const CONTOH_CATETIN: readonly ContohCatetin[] = [
-  { teks: DEMO_PARSE.masukan.teks, hasil: urai(DEMO_PARSE.respons) },
+  { teks: DEMO_PARSE.masukan.teks, hasil: DEMO_PARSE.respons },
   {
     teks: 'beli tepung 50rb',
-    hasil: urai({
+    hasil: {
       transaksi: [
         {
           tipe: 'keluar',
@@ -45,11 +45,11 @@ export const CONTOH_CATETIN: readonly ContohCatetin[] = [
         },
       ],
       perluKlarifikasi: null,
-    }),
+    },
   },
   {
     teks: 'kemarin laku 12 brownies @35rb',
-    hasil: urai({
+    hasil: {
       transaksi: [
         {
           tipe: 'masuk',
@@ -64,9 +64,20 @@ export const CONTOH_CATETIN: readonly ContohCatetin[] = [
         },
       ],
       perluKlarifikasi: null,
-    }),
+    },
   },
 ];
+
+/** Contoh hanya memakai dua tanggal: hari ini dan kemarin. */
+export const namaHari = (tanggal: string) => (tanggal === HARI_INI ? 'Hari ini' : 'Kemarin');
+
+/** Kabar sisa uang hari itu dari `susunLaporan`, bukan dari AI. Bukan untung: modalnya tidak diketahui. */
+export function kabarSisa(sisa: number, tanggal: string = HARI_INI): string {
+  const hari = namaHari(tanggal);
+  if (sisa > 0) return `Sisa uang ${hari.toLowerCase()} ${rupiah(sisa)}, Kak.`;
+  if (sisa < 0) return `${hari} masih minus ${rupiah(-sisa)}, Kak.`;
+  return '';
+}
 
 // ---------- Cekin ----------
 

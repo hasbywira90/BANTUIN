@@ -11,7 +11,7 @@ import {
   type DraftKonten,
 } from '@bantuin/shared';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useId, useState, type SubmitEvent } from 'react';
+import { useId, useState, type ReactNode, type SubmitEvent } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { GelembungChat } from '../../components/cilin/GelembungChat.js';
 import { HasilKonten } from '../../components/ramein/HasilKonten.js';
@@ -30,8 +30,9 @@ import { useToast } from '../../components/umum/Toast.js';
 import { db } from '../../db/db.js';
 import { hppPerNama } from '../../db/hpp.js';
 import { ambilProfil } from '../../db/profil.js';
-import { ekspresiDariStatus, useAI } from '../../hooks/useAI.js';
+import { useAI } from '../../hooks/useAI.js';
 import { useDaring } from '../../hooks/useDaring.js';
+import { useFokusLayar } from '../../hooks/useFokusLayar.js';
 import { adaDataSensitif, PESAN_SENSITIF } from '../../lib/sensitif.js';
 import { TEKS } from '../../lib/teks.js';
 import { buatId, waktuIso } from '../../lib/waktu.js';
@@ -114,6 +115,23 @@ export function Ramein() {
   const hppPerUnit = daftarHpp?.get(normalisasiItem(isian.nama))?.hppPerUnit ?? null;
   const promo = promoBerlaku(isian.harga, hppPerUnit, isian.diskon);
 
+  const [perluTinjau, setPerluTinjau] = useState(false);
+  const adaHasil = konten !== null;
+  const memuat = ai.status === 'memuat';
+  const kurang = ai.status === 'berhasil' && ai.data && !kontenDariRespons(ai.data);
+  const galat = kurang ? 'Drafnya belum lengkap, Kak.' : ai.error?.message;
+  const ulangi = Boolean(kurang || ai.error?.bisaDiulang);
+  const kabar =
+    memuat || galat ? (
+      <div role={memuat ? 'status' : 'alert'}>
+        <GelembungChat peran="cilin" ekspresi={memuat ? 'berpikir' : 'ragu'}>
+          {memuat ? 'Aku lagi menyusun draf promosi, Kak…' : galat}
+          {galat && adaHasil && ' Draf sebelumnya masih bisa dipakai.'}
+        </GelembungChat>
+      </div>
+    ) : null;
+  useFokusLayar(adaHasil ? 'hasil' : 'isian');
+
   const bikin = async () => {
     const res = await ai.jalankan({
       produk: {
@@ -129,7 +147,10 @@ export function Ramein() {
       ...(promo ? { promo } : {}),
     });
     const lengkap = res ? kontenDariRespons(res) : null;
-    if (lengkap) setKonten(lengkap);
+    if (res && lengkap) {
+      setKonten(lengkap);
+      setPerluTinjau(res.perluTinjau);
+    }
   };
 
   const simpan = async () => {
@@ -161,25 +182,44 @@ export function Ramein() {
     tampilkanToast({ pesan: 'Konten tersimpan di riwayat produk.' });
   };
 
-  if (konten && ai.data) {
+  if (konten) {
     return (
-      <div className="tumpuk">
+      <div className="tumpuk kolom-baca hasil-ramein">
         <div className="kepala-halaman">
-          <h1>{isian.nama.trim()}</h1>
-          <Tombol varian="teks" ukuran="sm" onClick={() => setKonten(null)}>
+          <div className="tumpuk-rapat">
+            <p className="label" role="status">
+              Draf promosi siap dicek
+            </p>
+            <h1>{isian.nama.trim()}</h1>
+          </div>
+          <Tombol
+            varian="teks"
+            ukuran="sm"
+            disabled={memuat}
+            onClick={() => {
+              ai.reset();
+              setKonten(null);
+            }}
+          >
             Ubah produk
           </Tombol>
         </div>
-        {ai.data.perluTinjau && (
+        {perluTinjau && (
           <p className="peringatan" role="note">
             <WarningCircle size={20} weight="bold" aria-hidden="true" />
             Ada bagian yang perlu Kakak cek lagi (klaim atau angka harga) sebelum dipakai ya.
           </p>
         )}
-        <HasilKonten konten={konten} onUbah={setKonten} />
+        <HasilKonten konten={konten} onUbah={setKonten} memuat={memuat} />
         <PenandaAI demo={ai.demo} />
         <div className="tumpuk">
-          <Tombol lebarPenuh ikon={<FloppyDisk size={20} aria-hidden="true" />} onClick={simpan}>
+          {kabar}
+          <Tombol
+            lebarPenuh
+            disabled={memuat}
+            ikon={<FloppyDisk size={20} aria-hidden="true" />}
+            onClick={simpan}
+          >
             Simpan ke riwayat
           </Tombol>
           <Tombol
@@ -190,7 +230,7 @@ export function Ramein() {
             disabled={!daring}
             onClick={bikin}
           >
-            Bikin ulang
+            {ulangi ? 'Coba lagi' : 'Bikin ulang'}
           </Tombol>
         </div>
       </div>
@@ -202,30 +242,25 @@ export function Ramein() {
       <KepalaModul
         modul="ramein"
         eyebrow="03 · Ramein"
-        judul="Bikin promosi,"
-        tekan="tanpa pusing."
-        lede="Isi produknya, Cilin bikinkan deskripsi, caption, dan kalender konten yang bisa Kakak edit."
+        judul="Bikin draf"
+        tekan="promosi"
+        lede="Isi nama dan harga. Cilin bantu buat caption, pesan WhatsApp, dan ide untuk 7 hari."
       />
       <div className="tata-samping">
         <div className="tumpuk">
           <FormProduk
             isian={isian}
             hppPerUnit={hppPerUnit}
-            onUbah={setIsian}
+            onUbah={(baru) => {
+              if (galat) ai.reset();
+              setIsian(baru);
+            }}
             onKirim={bikin}
-            memuat={ai.status === 'memuat'}
+            memuat={memuat}
+            kabar={kabar}
+            ulangi={ulangi}
             daring={daring}
           />
-          {ai.status === 'memuat' && (
-            <GelembungChat peran="cilin" ekspresi="berpikir">
-              {TEKS.memuat}
-            </GelembungChat>
-          )}
-          {ai.status === 'galat' && ai.error && (
-            <GelembungChat peran="cilin" ekspresi={ekspresiDariStatus(ai.status)}>
-              {ai.error.message}
-            </GelembungChat>
-          )}
         </div>
         <aside className="tumpuk" aria-label="Hasil, kanal, dan riwayat konten">
           <YangDibikin />
@@ -243,6 +278,8 @@ function FormProduk({
   onUbah,
   onKirim,
   memuat,
+  kabar,
+  ulangi,
   daring,
 }: {
   isian: IsianProduk;
@@ -250,6 +287,8 @@ function FormProduk({
   onUbah: (s: IsianProduk) => void;
   onKirim: () => void;
   memuat: boolean;
+  kabar: ReactNode;
+  ulangi: boolean;
   daring: boolean;
 }) {
   const id = useId();
@@ -264,7 +303,13 @@ function FormProduk({
     e.preventDefault();
     const g = periksaIsianProduk(isian);
     setGalat(g);
-    if (Object.keys(g).length === 0 && !sensitif) onKirim();
+    if (Object.keys(g).length === 0 && !sensitif && !memuat) onKirim();
+    else if (g.nama || g.harga) {
+      const form = e.currentTarget;
+      requestAnimationFrame(() =>
+        form.querySelector<HTMLInputElement>('input[aria-invalid=true]')?.focus(),
+      );
+    }
   };
 
   const tambahKlaim = () => {
@@ -277,140 +322,151 @@ function FormProduk({
   return (
     <Kartu className="tumpuk">
       <form className="tumpuk" onSubmit={kirim} noValidate aria-labelledby={`${id}-judul`}>
-        <div className="kepala-halaman">
-          <h2 id={`${id}-judul`}>Produk yang mau dipromosikan</h2>
-          <Chip onClick={() => onUbah(ISIAN_CONTOH)}>Pakai contoh</Chip>
-        </div>
-        <div className="kolom">
-          <label className="label" htmlFor={`${id}-nama`}>
-            Nama produk<span aria-hidden="true"> *</span>
-          </label>
-          <input
-            id={`${id}-nama`}
-            required
-            maxLength={80}
-            value={isian.nama}
-            aria-invalid={galat.nama ? true : undefined}
-            aria-describedby={galat.nama ? `${id}-nama-galat` : undefined}
-            onChange={(e) => ubah({ nama: e.target.value })}
+        <fieldset className="tumpuk isian-produk" disabled={memuat}>
+          <div className="kepala-halaman">
+            <h2 id={`${id}-judul`}>Produk</h2>
+            <Chip
+              onClick={() => {
+                setGalat({});
+                onUbah(ISIAN_CONTOH);
+              }}
+            >
+              Pakai contoh
+            </Chip>
+          </div>
+          <div className="kolom">
+            <label className="label" htmlFor={`${id}-nama`}>
+              Nama produk<span aria-hidden="true"> *</span>
+            </label>
+            <input
+              id={`${id}-nama`}
+              required
+              maxLength={80}
+              value={isian.nama}
+              aria-invalid={galat.nama ? true : undefined}
+              aria-describedby={galat.nama ? `${id}-nama-galat` : undefined}
+              onChange={(e) => ubah({ nama: e.target.value })}
+            />
+            {galat.nama && (
+              <p id={`${id}-nama-galat`} className="galat-kolom">
+                {galat.nama}
+              </p>
+            )}
+          </div>
+          <KolomUang
+            label="Harga"
+            wajib
+            nilai={isian.harga}
+            onUbah={(harga) => ubah({ harga })}
+            galat={galat.harga ?? null}
           />
-          {galat.nama && (
-            <p id={`${id}-nama-galat`} className="galat-kolom">
-              {galat.nama}
+          <PromoAman
+            hargaJual={isian.harga}
+            hppPerUnit={hppPerUnit}
+            diskonPersen={isian.diskon}
+            onUbah={(diskon) => ubah({ diskon })}
+          />
+          <h3 className="judul-detail">Detail tambahan</h3>
+          <div className="kolom">
+            <label className="label" htmlFor={`${id}-unggul`}>
+              Keunggulan
+            </label>
+            <input
+              id={`${id}-unggul`}
+              maxLength={200}
+              placeholder="mis. pedas manis, renyah"
+              value={isian.keunggulan}
+              onChange={(e) => ubah({ keunggulan: e.target.value })}
+            />
+          </div>
+          <div className="kolom">
+            <label className="label" htmlFor={`${id}-target`}>
+              Untuk siapa
+            </label>
+            <input
+              id={`${id}-target`}
+              maxLength={100}
+              placeholder="mis. anak sekolah"
+              value={isian.targetPembeli}
+              onChange={(e) => ubah({ targetPembeli: e.target.value })}
+            />
+          </div>
+          <div className="kolom" role="group" aria-labelledby={`${id}-nada`}>
+            <span className="label" id={`${id}-nada`}>
+              Gaya bahasa
+            </span>
+            <div className="baris">
+              {NADA.map((n) => (
+                <Chip
+                  key={n.nilai}
+                  aktif={isian.nada === n.nilai}
+                  onClick={() => ubah({ nada: n.nilai })}
+                >
+                  {n.label}
+                </Chip>
+              ))}
+            </div>
+          </div>
+          <div className="kolom">
+            <label className="label" htmlFor={`${id}-klaim`}>
+              Klaim yang boleh disebut
+            </label>
+            <div className="baris-isi">
+              <input
+                id={`${id}-klaim`}
+                maxLength={MAKS_PANJANG_KLAIM}
+                placeholder="mis. tanpa MSG"
+                value={klaimBaru}
+                aria-describedby={`${id}-klaim-ket`}
+                disabled={isian.klaim.length >= MAKS_KLAIM}
+                onChange={(e) => setKlaimBaru(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    tambahKlaim();
+                  }
+                }}
+              />
+              <Tombol
+                varian="garis"
+                ukuran="sm"
+                ikon={<Plus size={18} aria-hidden="true" />}
+                onClick={tambahKlaim}
+                disabled={!klaimBaru.trim() || isian.klaim.length >= MAKS_KLAIM}
+              >
+                Tambah
+              </Tombol>
+            </div>
+            <p id={`${id}-klaim-ket`} className="teks-kecil teks-muted">
+              Cilin tidak akan menambah klaim di luar ini. Maksimal {MAKS_KLAIM}.
+            </p>
+            {isian.klaim.length > 0 && (
+              <ul className="baris daftar-klaim" aria-label="Klaim yang boleh disebut">
+                {isian.klaim.map((k) => (
+                  <li key={k} className="chip chip-aktif">
+                    {k}
+                    <button
+                      type="button"
+                      className="tombol-ikon"
+                      aria-label={`Hapus klaim ${k}`}
+                      onClick={() => ubah({ klaim: isian.klaim.filter((x) => x !== k) })}
+                    >
+                      <X size={16} aria-hidden="true" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          {sensitif && (
+            <p className="galat-kolom" role="alert">
+              {PESAN_SENSITIF}
             </p>
           )}
-        </div>
-        <KolomUang
-          label="Harga"
-          wajib
-          nilai={isian.harga}
-          onUbah={(harga) => ubah({ harga })}
-          galat={galat.harga ?? null}
-        />
-        <PromoAman
-          hargaJual={isian.harga}
-          hppPerUnit={hppPerUnit}
-          diskonPersen={isian.diskon}
-          onUbah={(diskon) => ubah({ diskon })}
-        />
-        <div className="kolom">
-          <label className="label" htmlFor={`${id}-unggul`}>
-            Keunggulan
-          </label>
-          <input
-            id={`${id}-unggul`}
-            maxLength={200}
-            placeholder="mis. pedas manis, renyah"
-            value={isian.keunggulan}
-            onChange={(e) => ubah({ keunggulan: e.target.value })}
-          />
-        </div>
-        <div className="kolom">
-          <label className="label" htmlFor={`${id}-target`}>
-            Untuk siapa
-          </label>
-          <input
-            id={`${id}-target`}
-            maxLength={100}
-            placeholder="mis. anak sekolah"
-            value={isian.targetPembeli}
-            onChange={(e) => ubah({ targetPembeli: e.target.value })}
-          />
-        </div>
-        <div className="kolom" role="group" aria-labelledby={`${id}-nada`}>
-          <span className="label" id={`${id}-nada`}>
-            Gaya bahasa
-          </span>
-          <div className="baris">
-            {NADA.map((n) => (
-              <Chip
-                key={n.nilai}
-                aktif={isian.nada === n.nilai}
-                onClick={() => ubah({ nada: n.nilai })}
-              >
-                {n.label}
-              </Chip>
-            ))}
-          </div>
-        </div>
-        <div className="kolom">
-          <label className="label" htmlFor={`${id}-klaim`}>
-            Klaim yang boleh disebut
-          </label>
-          <div className="baris-isi">
-            <input
-              id={`${id}-klaim`}
-              maxLength={MAKS_PANJANG_KLAIM}
-              placeholder="mis. tanpa MSG"
-              value={klaimBaru}
-              aria-describedby={`${id}-klaim-ket`}
-              disabled={isian.klaim.length >= MAKS_KLAIM}
-              onChange={(e) => setKlaimBaru(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') {
-                  e.preventDefault();
-                  tambahKlaim();
-                }
-              }}
-            />
-            <Tombol
-              varian="garis"
-              ukuran="sm"
-              ikon={<Plus size={18} aria-hidden="true" />}
-              onClick={tambahKlaim}
-              disabled={!klaimBaru.trim() || isian.klaim.length >= MAKS_KLAIM}
-            >
-              Tambah
-            </Tombol>
-          </div>
-          <p id={`${id}-klaim-ket`} className="teks-kecil teks-muted">
-            Cilin tidak akan menambah klaim di luar ini. Maksimal {MAKS_KLAIM}.
-          </p>
-          {isian.klaim.length > 0 && (
-            <ul className="baris daftar-klaim" aria-label="Klaim yang boleh disebut">
-              {isian.klaim.map((k) => (
-                <li key={k} className="chip chip-aktif">
-                  {k}
-                  <button
-                    type="button"
-                    className="tombol-ikon"
-                    aria-label={`Hapus klaim ${k}`}
-                    onClick={() => ubah({ klaim: isian.klaim.filter((x) => x !== k) })}
-                  >
-                    <X size={16} aria-hidden="true" />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-        {sensitif && (
-          <p className="galat-kolom" role="alert">
-            {PESAN_SENSITIF}
-          </p>
-        )}
+        </fieldset>
+        {kabar}
         <Tombol type="submit" lebarPenuh memuat={memuat} disabled={!daring || sensitif}>
-          Bikin konten
+          {ulangi ? 'Coba lagi' : 'Bikin konten'}
         </Tombol>
         {!daring && <p className="teks-kecil teks-muted">{TEKS.perluInternet}</p>}
       </form>
@@ -459,7 +515,9 @@ function DaftarProduk() {
       <ul className="tumpuk">
         {daftar.map((p) => (
           <li key={p.id}>
-            <Link to={`/app/ramein/produk/${p.id}`}>{p.nama}</Link>
+            <Link className="tautan-panah" to={`/app/ramein/produk/${p.id}`}>
+              {p.nama}
+            </Link>
             <span className="teks-kecil teks-muted"> · {p.jumlah} konten</span>
           </li>
         ))}

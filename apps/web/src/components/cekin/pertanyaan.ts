@@ -1,5 +1,12 @@
 /** Tujuh pertanyaan Cekin (SDD 7.4, ADR-014). Skor 0 baik, 1 sedang, 2 perlu dibenahi. */
-import { JenisUsaha, Kanal, type JawabanCekin, type Skor } from '@bantuin/shared';
+import {
+  JENIS_USAHA,
+  KANAL,
+  type JawabanCekin,
+  type JenisUsaha,
+  type Kanal,
+  type Skor,
+} from '@bantuin/shared';
 import { LABEL_JENIS_USAHA, LABEL_KANAL } from '../../lib/label.js';
 
 export type KunciSkor = 'rutinPromosi' | 'pencatatan' | 'tahuUntung' | 'nib' | 'nyamanPonsel';
@@ -25,13 +32,13 @@ export const PERTANYAAN: readonly Pertanyaan[] = [
     kunci: 'jenisUsaha',
     teks: 'Usaha Kakak bergerak di bidang apa?',
     jenis: 'satu',
-    pilihan: JenisUsaha.options.map((nilai) => ({ nilai, label: LABEL_JENIS_USAHA[nilai] })),
+    pilihan: JENIS_USAHA.map((nilai) => ({ nilai, label: LABEL_JENIS_USAHA[nilai] })),
   },
   {
     kunci: 'kanalJual',
     teks: 'Di mana saja Kakak jualan? Boleh pilih lebih dari satu.',
     jenis: 'banyak',
-    pilihan: Kanal.options.map((nilai) => ({ nilai, label: LABEL_KANAL[nilai] })),
+    pilihan: KANAL.map((nilai) => ({ nilai, label: LABEL_KANAL[nilai] })),
   },
   {
     kunci: 'rutinPromosi',

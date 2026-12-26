@@ -4,6 +4,7 @@ import { TrashIcon as Trash } from '@phosphor-icons/react/dist/csr/Trash';
 import { UploadSimpleIcon as UploadSimple } from '@phosphor-icons/react/dist/csr/UploadSimple';
 import type { BerkasEkspor } from '@bantuin/shared';
 import { useRef, useState, type ChangeEvent } from 'react';
+import '../../components/pengaturan/pengaturan.css';
 import { PasangTombol } from '../../components/pengaturan/PasangTombol.js';
 import { Kartu } from '../../components/umum/Kartu.js';
 import { Sheet } from '../../components/umum/Sheet.js';

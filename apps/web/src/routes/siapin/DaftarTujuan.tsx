@@ -26,13 +26,19 @@ export function DaftarTujuan() {
       <KepalaModul
         modul="siapin"
         eyebrow="04 · Siapin"
-        judul="Siapkan berkas,"
-        tekan="satu per satu."
-        lede="Lihat dokumen yang masih kurang untuk tiap tujuan, lalu rangkum usahamu jadi satu halaman."
+        judul="Berkas"
+        tekan="usaha"
+        lede={
+          panduan.length
+            ? 'Pilih tujuan untuk melanjutkan berkas yang belum siap.'
+            : 'Mulai dari ringkasan usaha, Kak.'
+        }
       />
-      <div className="tata-samping">
+      <div className={panduan.length ? 'tata-samping' : 'tata-samping tanpa-panduan'}>
         <div className="tumpuk">
-          <h2 className="label">Mau siapin berkas untuk apa?</h2>
+          <h2 className="label">
+            {panduan.length ? 'Mau siapin berkas untuk apa?' : 'Panduan dokumen'}
+          </h2>
           {panduan.length === 0 ? (
             <div className="kosong-siapin">
               <span className="ikon-bulat" aria-hidden="true">
@@ -41,7 +47,7 @@ export function DaftarTujuan() {
               <p>
                 <strong>Panduan berkas sedang disiapkan.</strong>
                 <br />
-                Tim mengisinya dari situs resmi. Cek lagi nanti ya, Kak.
+                Daftar dokumen akan muncul setelah sumber resminya diperiksa.
               </p>
             </div>
           ) : (
@@ -58,6 +64,12 @@ export function DaftarTujuan() {
                         <span className="teks-kecil teks-muted">
                           {siap} dari {p.dokumen.length} siap · {persen}%
                         </span>
+                        <progress
+                          className="stepper-batang"
+                          max={100}
+                          value={persen}
+                          aria-label={`Kesiapan ${LABEL_TUJUAN[p.tujuan]}`}
+                        />
                         {p.contoh && (
                           <span className="lencana-demo">Contoh, belum diverifikasi</span>
                         )}
@@ -78,7 +90,7 @@ export function DaftarTujuan() {
             <span className="tumpuk-rapat">
               <strong>Ringkasan Usaha</strong>
               <span className="teks-kecil teks-muted">
-                Profil, angka penjualan, dan kesiapan berkas dalam satu halaman siap dicetak.
+                Rangkum profil dan penjualan di satu halaman siap cetak.
               </span>
             </span>
             <ArrowRight size={20} weight="bold" aria-hidden="true" />

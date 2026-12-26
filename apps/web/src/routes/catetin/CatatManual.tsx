@@ -28,7 +28,7 @@ export function CatatManual() {
   };
 
   return (
-    <form className="tumpuk" onSubmit={simpan} noValidate>
+    <form className="tumpuk kolom-baca" onSubmit={simpan} noValidate>
       <h2>Catat manual</h2>
       <Kartu>
         <FormTransaksi draf={draf} onUbah={setDraf} tampilGalat={tampilGalat} tampilTanggal />
@@ -36,7 +36,9 @@ export function CatatManual() {
       <Tombol type="submit" lebarPenuh>
         Simpan
       </Tombol>
-      <Link to="/app/catetin/riwayat">Lihat riwayat</Link>
+      <Link className="tautan-panah" to="/app/catetin/riwayat">
+        Lihat riwayat
+      </Link>
     </form>
   );
 }

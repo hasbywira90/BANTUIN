@@ -1,16 +1,16 @@
 /**
- * Bagian "Cara kerja": alur empat langkah yang tersambung garis. Garis terisi dan langkah muncul
- * berurutan saat bagian terlihat. Dengan gerak dikurangi semuanya langsung tampil.
+ * Bagian "Cara kerja": gerobak Bu Rina melaju melewati empat langkah mengikuti gulir, dan nomor
+ * langkah terisi saat dilewati (CSS). Dengan gerak dikurangi semuanya diam dan langsung tampil.
  */
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { BARIS_BUKU } from '../components/landing/data.js';
 import { Eyebrow } from '../components/umum/Eyebrow.js';
 import { JudulBagian } from '../components/landing/JudulBagian.js';
-import { Cilin } from '../components/cilin/Cilin.js';
 import { IkonModul } from './ikon-modul.js';
+import { Lapak } from './Lapak.js';
 import { useGerakDikurangi } from '../hooks/useMediaQuery.js';
 
-export default function AlurCara() {
+export function AlurCara() {
   const kurangiGerak = useGerakDikurangi();
   const ref = useRef<HTMLElement>(null);
   const [terlihat, setTerlihat] = useState(typeof IntersectionObserver === 'undefined');
@@ -35,6 +35,7 @@ export default function AlurCara() {
   return (
     <section
       ref={ref}
+      id="cara-kerja"
       className="alur-bagian"
       data-tampil={tampil || undefined}
       aria-labelledby="judul-alur"
@@ -42,6 +43,9 @@ export default function AlurCara() {
       <div className="kontainer tumpuk">
         <Eyebrow>Cara kerja</Eyebrow>
         <JudulBagian id="judul-alur" awal="Satu obrolan," tekan="empat urusan beres." />
+        <div className="alur-jalan" aria-hidden="true">
+          <Lapak />
+        </div>
         <ol className="alur-daftar">
           {BARIS_BUKU.map((b, i) => (
             <li
@@ -63,9 +67,6 @@ export default function AlurCara() {
             </li>
           ))}
         </ol>
-        <div className="alur-cilin" aria-hidden="true">
-          <Cilin ekspresi="berhasil" ukuran="kosong" dekoratif />
-        </div>
       </div>
     </section>
   );

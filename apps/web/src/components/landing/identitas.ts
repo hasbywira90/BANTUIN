@@ -6,7 +6,7 @@ export const IDENTITAS = {
   tim: 'PastiMenang',
   sekolah: 'SMKN 4 Bandung',
   github: 'https://github.com/hasbywira90/BANTUIN',
-  /** URL video YouTube demo; `null` = belum ada (tombol Tonton demo nonaktif). */
+  /** URL video YouTube demo; `null` = belum ada, tombol dan tautannya tidak ditampilkan. */
   video: null as string | null,
 } as const;
 

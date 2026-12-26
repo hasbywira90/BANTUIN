@@ -1,25 +1,43 @@
-import { useId, useRef } from 'react';
+import { lazy, Suspense, useId, useRef, useState, type ComponentType } from 'react';
 import { Link } from 'react-router';
 import { IkonModul, type ModulId } from '../../../ilustrasi/ikon-modul.js';
 import { TabCatetin } from './TabCatetin.js';
-import { TabCekin } from './TabCekin.js';
-import { TabRamein } from './TabRamein.js';
-import { TabSiapin } from './TabSiapin.js';
 
-const TAB: ReadonlyArray<{ id: ModulId; nama: string; Isi: () => React.ReactElement }> = [
+const TabGagal = () => (
+  <p className="demo-isi demo-tunggu" role="alert">
+    Contoh ini gagal dimuat. Muat ulang halaman ya, Kak.
+  </p>
+);
+
+/** Tab yang diunduh saat dibuka. Unduhan yang gagal cukup mengganti isi tab, bukan seluruh landing. */
+const malas = (muat: () => Promise<ComponentType>) =>
+  lazy(async () => ({ default: await muat().catch(() => TabGagal) }));
+
+// Hanya Catetin yang ikut termuat bersama jendela, karena hero langsung mengarah ke sana.
+const TAB: ReadonlyArray<{ id: ModulId; nama: string; Isi: ComponentType }> = [
   { id: 'catetin', nama: 'Catetin', Isi: TabCatetin },
-  { id: 'cekin', nama: 'Cekin', Isi: TabCekin },
-  { id: 'ramein', nama: 'Ramein', Isi: TabRamein },
-  { id: 'siapin', nama: 'Siapin', Isi: TabSiapin },
+  { id: 'cekin', nama: 'Cekin', Isi: malas(async () => (await import('./TabCekin.js')).TabCekin) },
+  {
+    id: 'ramein',
+    nama: 'Ramein',
+    Isi: malas(async () => (await import('./TabRamein.js')).TabRamein),
+  },
+  {
+    id: 'siapin',
+    nama: 'Siapin',
+    Isi: malas(async () => (await import('./TabSiapin.js')).TabSiapin),
+  },
 ];
 
 /**
  * Jendela demo "coba Cilin" (design-brief 5.2, LAN-06, ADR-015). Tanpa AI, tanpa simpan data.
- * Semua panel tetap terpasang (hidden) agar keadaan tiap tab terjaga saat berpindah.
+ * Panel yang pernah dibuka tetap terpasang (hidden) agar keadaan tiap tab terjaga saat berpindah.
  */
 export default function JendelaDemo({ tab, onTab }: { tab: ModulId; onTab: (m: ModulId) => void }) {
   const idDasar = useId();
   const daftar = useRef<HTMLDivElement>(null);
+  const [dibuka, setDibuka] = useState([tab]);
+  if (!dibuka.includes(tab)) setDibuka([...dibuka, tab]);
 
   const geser = (e: React.KeyboardEvent, i: number) => {
     const n = TAB.length;
@@ -89,7 +107,17 @@ export default function JendelaDemo({ tab, onTab }: { tab: ModulId; onTab: (m: M
             aria-labelledby={`${idDasar}-t-${t.id}`}
             hidden={t.id !== tab}
           >
-            <t.Isi />
+            {dibuka.includes(t.id) && (
+              <Suspense
+                fallback={
+                  <p className="demo-isi demo-tunggu" role="status">
+                    Sebentar ya, Kak. Contohnya sedang dimuat.
+                  </p>
+                }
+              >
+                <t.Isi />
+              </Suspense>
+            )}
           </div>
         ))}
       </div>

@@ -6,7 +6,7 @@
 | **Prioritas** | Should (ditambahkan PRD v0.5, disetujui tim 26 Des) |
 | **Dependensi** | PR-003 (Pengaturan), PR-006 (hosting BANTUIN) |
 | **Branch** | `feature/pr-008-tombol-landing-umkm` |
-| **Rujukan** | PRD UMU-12; DESIGN 8.9; ADR-019 |
+| **Rujukan** | PRD UMU-12; DESIGN 8.9; ADR-023 |
 
 ## Tujuan
 

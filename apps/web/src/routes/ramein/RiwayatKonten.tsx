@@ -1,3 +1,4 @@
+import '../../components/ramein/ramein.css';
 import { ArrowLeftIcon as ArrowLeft } from '@phosphor-icons/react/dist/csr/ArrowLeft';
 import type { DraftKonten } from '@bantuin/shared';
 import { useLiveQuery } from 'dexie-react-hooks';

@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { salinTeks } from '../../../lib/salin.js';
+import { TEKS } from '../../../lib/teks.js';
 import { GelembungChat } from '../../cilin/GelembungChat.js';
 import { Chip } from '../../umum/Chip.js';
 import { PenandaAI } from '../../umum/PenandaAI.js';
+import { useToast } from '../../umum/Toast.js';
 import { Tombol } from '../../umum/Tombol.js';
 import { PRODUK_DEMO } from './data.js';
 import { KerangkaTab } from './KerangkaTab.js';
@@ -17,16 +19,16 @@ const LABEL_GAYA: Record<string, string> = {
 export function TabRamein() {
   const [dipilih, setDipilih] = useState<string | null>(null);
   const [tersalin, setTersalin] = useState<number | null>(null);
+  const tampilkanToast = useToast();
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
   const produk = PRODUK_DEMO.find((p) => p.id === dipilih);
 
   const salin = async (teks: string, i: number) => {
-    if (await salinTeks(teks)) {
-      setTersalin(i);
-      clearTimeout(timer.current);
-      timer.current = setTimeout(() => setTersalin(null), 1500);
-    }
+    if (!(await salinTeks(teks))) return tampilkanToast({ pesan: TEKS.gagalSalin });
+    setTersalin(i);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setTersalin(null), 1500);
   };
 
   return (

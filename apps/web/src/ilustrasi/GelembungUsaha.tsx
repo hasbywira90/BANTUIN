@@ -25,8 +25,8 @@ export function GelembungUsaha({
       className="gelembung-usaha"
       style={gaya}
       onClick={() => onPilih(usaha.modul)}
-      aria-label={`${usaha.nama}, modul ${usaha.label}: "${usaha.teks}"${usaha.balasan ? ` Cilin: "${usaha.balasan}"` : ''}. Coba di demo.`}
     >
+      <span className="sr-only">{usaha.nama}, modul </span>
       <span
         className="gelembung-chip"
         style={{ '--warna-modul': `var(--m-${usaha.modul})` } as CSSProperties}
@@ -35,6 +35,7 @@ export function GelembungUsaha({
       </span>
       <span className="gelembung-isi">{usaha.teks}</span>
       {usaha.balasan && <span className="gelembung-balasan">Cilin: {usaha.balasan}</span>}
+      <span className="sr-only"> Coba di demo.</span>
     </button>
   );
 }

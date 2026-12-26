@@ -222,7 +222,7 @@ Format: **ID**, kebutuhan, prioritas (M = Must, S = Should, C = Could), dan krit
 | LAN-02 | Memperkenalkan Cilin dan keempat modul | M | Tiap modul memiliki satu kalimat manfaat dan ikon |
 | LAN-03 | Menampilkan demo (video atau cuplikan) dan tombol **Coba BANTUIN** | M | Tombol membuka aplikasi dalam 1 klik |
 | LAN-06 | **Demo interaktif** di bawah hero: pengunjung mencoba Catetin, Cekin, Ramein, dan Siapin dengan data contoh, tanpa memanggil AI dan tanpa menyimpan data | S | Angka di demo dihitung oleh fungsi `packages/shared` yang sama dengan aplikasi; label "Mode demo · tanpa AI" selalu tampil; dapat dipakai dengan keyboard |
-| LAN-07 | Bagian "Cara kerja" berupa buku catatan yang terisi saat digulir, dengan versi diam untuk `prefers-reduced-motion` | C | Dengan gerak dimatikan, semua baris langsung terbaca |
+| LAN-07 | Bagian "Cara kerja" yang mengikuti gulir (gerobak melewati empat langkah, ADR-019), dengan versi diam untuk `prefers-reduced-motion`. _Rumusan baru, menunggu pengesahan owner_ | C | Dengan gerak dimatikan, semua langkah langsung terbaca |
 | LAN-04 | Menampilkan identitas tim, sekolah, tautan GitHub, dan penjelasan penggunaan AI | M | Seluruh tautan valid |
 | LAN-05 | Responsif dan ringan | M | Lolos metrik Lighthouse pada bagian 3.3 |
 

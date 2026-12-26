@@ -1,13 +1,13 @@
 /** Langkah rencana yang terdeteksi selesai dari data lokal (DESIGN 8.2). */
-import { aksiTerdeteksi, type FaktaKemajuan, type KodeAksi } from '@bantuin/shared';
+import { aksiTerdeteksi, type FaktaKemajuan, type KodeAksi, type Transaksi } from '@bantuin/shared';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db.js';
-import { eksporTerakhir } from '../db/ekspor.js';
-import { adaJejak } from '../lib/jejak.js';
+import { adaJejak, eksporTerakhir } from '../lib/jejak.js';
 
-export async function kumpulkanFakta(): Promise<FaktaKemajuan> {
+/** Beranda sudah membaca riwayat untuk pengingat cadangan. Gunakan hasil yang sama. */
+export async function kumpulkanFakta(riwayat?: readonly Transaksi[]): Promise<FaktaKemajuan> {
   const [transaksi, hpp, produk, konten, checklist] = await Promise.all([
-    db.transaksi.toArray(),
+    riwayat ?? db.transaksi.toArray(),
     db.hpp.toArray(),
     db.produk.toArray(),
     db.konten.toArray(),

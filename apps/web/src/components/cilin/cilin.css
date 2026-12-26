@@ -194,3 +194,106 @@
   z-index: 10;
   box-shadow: var(--shadow-2);
 }
+/* Ujung chat tepat di atas navigasi atau papan ketik; jarak dari shell.css dikurangi lagi. */
+.ujung-chat {
+  scroll-margin-bottom: calc(var(--nav-tinggi) + var(--inset-nav) - var(--gulir-bawah));
+  @media (min-width: 1024px) {
+    scroll-margin-bottom: 0;
+  }
+}
+/* Tombol di percakapan yang difokus berhenti di atas bilah ketik, yang tingginya sampai empat sentuhan. */
+.halaman-chat .daftar-pesan :is(a, button) {
+  scroll-margin-bottom: calc(4 * var(--sentuh));
+}
+.shell .bilah-baris textarea {
+  min-width: 0;
+  background: var(--surface);
+}
+.shell .bilah-chip {
+  padding: var(--s-1);
+  scroll-snap-type: x proximity;
+  & .chip {
+    max-width: 100%;
+    padding-block: var(--s-1);
+    scroll-snap-align: start;
+    font-size: var(--fs-kecil);
+    line-height: var(--lh-kecil);
+  }
+}
+.panel-cilin .bilah-chip,
+.halaman-cilin .bilah-chip {
+  flex-wrap: wrap;
+  overflow: visible;
+  gap: var(--s-1);
+  justify-content: center;
+}
+@media (max-height: 36rem) {
+  .halaman-cilin .bilah-chip,
+  .panel-cilin .bilah-chip {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: start;
+  }
+}
+@container layar (width < 19em) {
+  .shell .bilah-chip {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+}
+.shell .tombol-kirim {
+  transition:
+    transform var(--t-fast),
+    opacity var(--t-fast);
+  &:active:not(:disabled) {
+    transform: scale(var(--nav-tekan));
+  }
+}
+.shell .gelembung {
+  min-width: 0;
+}
+.shell .gelembung-baris {
+  max-width: min(92%, var(--gelembung-maks));
+}
+.shell .gelembung-baris:has([data-ekspresi='berhasil']) .gelembung-cilin {
+  background: var(--green-50);
+  border-color: var(--green-700);
+}
+.halaman-cilin {
+  width: 100%;
+  max-width: var(--konten-maks);
+  margin-inline: auto;
+}
+.pintasan-cilin {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: var(--s-2);
+  & a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    gap: var(--s-1);
+    padding: var(--s-3) var(--s-2);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    text-decoration: none;
+    color: var(--ink);
+    font-size: var(--fs-kecil);
+    font-weight: 700;
+    background: var(--surface);
+    transition: transform var(--t-fast);
+  }
+  & a:active {
+    transform: scale(var(--nav-tekan));
+  }
+}
+@container layar (width < 22em) {
+  .shell .gelembung {
+    padding: var(--s-2) var(--s-3);
+  }
+  .shell .gelembung-baris {
+    max-width: 100%;
+  }
+}

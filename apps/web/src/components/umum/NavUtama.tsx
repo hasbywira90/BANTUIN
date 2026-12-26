@@ -37,7 +37,19 @@ export function NavUtama() {
       <ul>
         {ITEM.map(({ ke, label, Ikon, akhir, hanyaRel }) => (
           <li key={ke} className={hanyaRel ? 'hanya-rel' : undefined}>
-            <NavLink to={ke} end={akhir} className="nav-item">
+            <NavLink
+              to={ke}
+              end={akhir}
+              className="nav-item"
+              onPointerDown={(e) => {
+                if (!e.isPrimary || e.pointerType === 'mouse') return;
+                e.currentTarget.setPointerCapture(e.pointerId);
+                e.currentTarget.dataset.tekan = '';
+              }}
+              onLostPointerCapture={(e) => {
+                delete e.currentTarget.dataset.tekan;
+              }}
+            >
               {({ isActive }) => (
                 <>
                   <span className="nav-ikon">
