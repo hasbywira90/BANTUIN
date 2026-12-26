@@ -1,0 +1,71 @@
+/* Prototype B. Adegan 2.5D tampil lebih dulu, lalu kanvas 3D menggantikannya setelah siap. */
+.adegan3d {
+  position: relative;
+  aspect-ratio: 806 / 704;
+  max-width: calc((100dvh - 320px) * 806 / 704);
+  min-width: min(100%, 420px);
+  margin-inline: auto;
+
+  & > .adegan25d {
+    max-width: none;
+    min-width: 0;
+  }
+}
+
+.kanvas3d {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+
+  & canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    /* Geser mendatar memutar toko; geser tegak tetap menggulir halaman. */
+    touch-action: pan-y;
+  }
+
+  /* Saat mendekat, toko melewati tepi gambar: tepinya dilebur, bukan dipotong. */
+  &[data-dekat] canvas {
+    mask-image:
+      linear-gradient(to right, transparent, #000 9%, #000 91%, transparent),
+      linear-gradient(to bottom, transparent, #000 7%, #000 91%, transparent);
+    mask-composite: intersect;
+  }
+
+  [data-siap] > & {
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity var(--dur-3);
+  }
+}
+
+.kendali3d {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--sentuh);
+
+  & > [role='status'] {
+    flex: 1 1 12rem;
+
+    /* Tetap ada untuk pembaca layar, tetapi tidak memesan tempat saat kosong. */
+    &:empty {
+      flex-basis: 0;
+    }
+  }
+}
+
+.kendali3d-pilih,
+.kendali3d-putar {
+  display: flex;
+  gap: var(--s-2);
+}
+
+.kendali3d-putar .tombol-ikon {
+  border: 1px solid var(--line);
+  background: var(--surface);
+}

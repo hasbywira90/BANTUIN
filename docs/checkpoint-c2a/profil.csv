@@ -1,0 +1,13 @@
+versi,kondisi,putaran,judul_ms,nominal_ms,saran_ms,idb_baca_pertama_ms,idb_baca_pertama_baris,idb_riwayat_ms,idb_riwayat_baris,selesai_baca_riwayat_ms
+awal,isi,1,1557,1557,1557,10,2,10,2,1450
+awal,isi,2,1298,1298,1298,6,2,6,2,1169
+awal,isi,3,973,973,973,4,2,4,2,911
+awal,besar,1,1214,1214,1214,231,7300,231,7300,1044
+awal,besar,2,1283,1283,1283,264,7300,264,7300,1145
+awal,besar,3,1371,1371,1371,282,7300,282,7300,1271
+akhir,isi,1,833,833,1274,5,2,25,2,1181
+akhir,isi,2,780,780,1161,18,2,15,2,1097
+akhir,isi,3,766,766,1195,7,2,24,2,1119
+akhir,besar,1,809,809,1641,16,60,330,7300,1542
+akhir,besar,2,797,797,1587,20,60,296,7300,1489
+akhir,besar,3,920,920,1770,10,60,312,7300,1667

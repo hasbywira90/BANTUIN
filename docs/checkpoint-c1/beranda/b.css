@@ -1,0 +1,121 @@
+.lapak {
+  & .c1-ajakan {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 46%;
+    gap: var(--s-2);
+    align-items: center;
+    position: relative;
+    isolation: isolate;
+    & h2 {
+      font-size: clamp(var(--fs-h2), 7.6cqi, var(--fs-angka));
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.13;
+      margin-block: var(--s-2) var(--s-4);
+      text-wrap: balance;
+    }
+    & .tombol {
+      font-size: var(--fs-kecil);
+      padding-inline: var(--s-4);
+    }
+    & .c1-kata {
+      font-weight: 700;
+      color: var(--green-700);
+      font-size: var(--fs-kecil);
+    }
+    & .c1-gerobak {
+      align-self: end;
+      width: 100%;
+    }
+  }
+  & .c1-rencana {
+    padding: var(--s-3) var(--s-4);
+    border-radius: var(--r-lg);
+    background: var(--green-50);
+    & .c1-progres span:not([data-penuh]) {
+      background: var(--surface);
+    }
+    & .c1-judul {
+      font-size: var(--fs-badan);
+    }
+  }
+  & .c1-saldo {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: var(--s-1) var(--s-4) var(--s-4);
+    box-shadow: var(--shadow-1);
+    & .c1-nominal {
+      color: var(--green-700);
+    }
+    & dl {
+      border-top: 1px dashed var(--line);
+      padding-top: var(--s-3);
+      margin-top: var(--s-3);
+    }
+    & dt {
+      color: var(--ink-muted);
+    }
+    & dt svg {
+      color: var(--green-700);
+    }
+    & div + div dt svg {
+      color: var(--orange-700);
+    }
+  }
+  & .c1-pintasan a:first-child {
+    color: var(--green-700);
+    background: transparent;
+    box-shadow: none;
+    border-color: var(--green-700);
+  }
+}
+@media (width < 768px) {
+  .lapak {
+    gap: var(--s-4);
+  }
+  .lapak .c1-bagian {
+    gap: var(--s-3);
+  }
+  .lapak .c1-modul {
+    padding-top: var(--s-4);
+  }
+  .lapak .c1-modul div {
+    margin-top: var(--s-2);
+  }
+}
+@media (height <= 620px) {
+  .lapak .c1-rencana {
+    padding-block: var(--s-2);
+  }
+  .lapak .c1-saldo {
+    padding-bottom: var(--s-3);
+  }
+  .lapak .c1-saldo dl {
+    padding-top: var(--s-2);
+  }
+  .lapak .c1-ajakan h2 {
+    margin-block: var(--s-1) var(--s-3);
+  }
+}
+@container rumah (width < 20rem) {
+  .lapak .c1-ajakan {
+    grid-template-columns: minmax(0, 1fr) 42%;
+  }
+  .lapak .c1-ajakan .tombol {
+    padding-inline: var(--s-2);
+    gap: var(--s-1);
+  }
+  .lapak .c1-saldo {
+    padding-inline: var(--s-3);
+  }
+}
+@container rumah (width < 16rem) {
+  .lapak .c1-ajakan {
+    grid-template-columns: 1fr;
+  }
+  .lapak .c1-gerobak {
+    display: none;
+  }
+}

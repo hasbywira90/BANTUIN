@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dua arah visual · BANTUIN</title>
+    <link rel="stylesheet" href="/dasar.css" />
+    <style>
+      body {
+        background: var(--cream);
+        font-family: var(--font);
+        color: var(--ink);
+      }
+      main {
+        max-width: calc(var(--konten-maks-lebar) + var(--strip-jalan-lebar));
+        margin: auto;
+        padding: var(--s-6);
+        display: grid;
+        grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+        gap: var(--s-10);
+      }
+      header {
+        padding-top: var(--s-3);
+      }
+      b.merek {
+        font-size: var(--fs-h3);
+        color: var(--green-700);
+        letter-spacing: -0.04em;
+        border-bottom: var(--garis-modul) solid var(--orange-500);
+        padding-bottom: var(--s-1);
+        font-weight: 800;
+      }
+      h1 {
+        font-size: var(--fs-angka);
+        line-height: 1.12;
+        letter-spacing: -0.045em;
+        margin: var(--s-8) 0 var(--s-4);
+      }
+      p {
+        color: var(--ink-muted);
+        font-size: var(--fs-kecil);
+        line-height: var(--lh-kecil);
+      }
+      fieldset {
+        display: flex;
+        border: none;
+        padding: 0;
+        margin: var(--s-6) 0 0;
+        flex-wrap: wrap;
+        gap: var(--s-1);
+      }
+      legend {
+        font-size: var(--fs-kecil);
+        font-weight: 700;
+        padding: 0;
+        margin-bottom: var(--s-2);
+      }
+      label {
+        position: relative;
+        flex: 1 1 auto;
+      }
+      label span,
+      .lama {
+        display: grid;
+        place-items: center;
+        min-height: var(--sentuh);
+        min-width: var(--sentuh);
+        font-weight: 700;
+        border-radius: var(--r-md);
+        border: 1px solid var(--line);
+        background: var(--surface);
+        cursor: pointer;
+        font-size: var(--fs-kecil);
+        padding-inline: var(--s-2);
+        color: var(--green-700);
+      }
+      input:checked + span {
+        border-color: var(--green-700);
+        color: var(--white);
+        background: var(--green-700);
+      }
+      input:focus-visible + span {
+        outline: var(--fokus);
+        outline-offset: 2px;
+      }
+      .lama {
+        margin-block: var(--s-6) var(--s-3);
+        background: transparent;
+      }
+      section {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--s-6);
+        align-items: start;
+      }
+      article {
+        display: grid;
+        gap: var(--s-3);
+      }
+      h2 {
+        font-size: var(--fs-h3);
+        line-height: var(--lh-h3);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+      }
+      h2 b {
+        display: inline-grid;
+        place-items: center;
+        width: var(--s-8);
+        height: var(--s-8);
+        background: var(--green-50);
+        color: var(--green-700);
+        border-radius: var(--r-pill);
+        font-family: var(--font-mono);
+        font-size: var(--fs-badan);
+        margin-right: var(--s-2);
+      }
+      #opsi-b b {
+        color: var(--warn-fg);
+        background: var(--warn-bg);
+      }
+      .buka {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--s-2);
+        flex-wrap: wrap;
+      }
+      .buka a {
+        display: inline-flex;
+        align-items: center;
+        min-height: var(--sentuh);
+        font-size: var(--fs-kecil);
+        font-weight: 700;
+        text-underline-offset: var(--s-1);
+      }
+      .gambar {
+        display: block;
+        width: fit-content;
+        margin: auto;
+        border-radius: var(--r-lg);
+        outline: 1px solid var(--line);
+        box-shadow: var(--shadow-2);
+        background: var(--cream);
+        max-width: 100%;
+      }
+      .gambar:focus-visible {
+        outline: var(--fokus);
+      }
+      img {
+        display: block;
+        border-radius: inherit;
+        width: auto;
+        height: auto;
+        max-height: min(78vh, 54rem);
+      }
+      main:has(#lebar:checked) section {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      main:has(#lebar:checked) img {
+        max-height: none;
+      }
+      #pilih {
+        display: none;
+      }
+      @media (max-width: 980px) {
+        main {
+          padding: var(--s-4);
+          gap: var(--s-4);
+          grid-template-columns: minmax(0, 1fr);
+        }
+        header {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: var(--s-3);
+        }
+        header p,
+        h1,
+        legend {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+        }
+        fieldset,
+        .lama {
+          margin: 0;
+        }
+        header b {
+          margin-right: auto;
+        }
+        section {
+          gap: var(--s-4);
+        }
+      }
+      @media (max-width: 640px) {
+        header {
+          gap: var(--s-2);
+        }
+        label span {
+          padding-inline: var(--s-1);
+        }
+        #ruang {
+          order: 5;
+          width: 100%;
+        }
+        #pilih {
+          display: flex;
+          order: 6;
+        }
+        #lemas {
+          order: 7;
+          flex: 1;
+        }
+        .lama {
+          margin: 0;
+          min-width: var(--sentuh);
+        }
+        section {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        main:has(#pilih-a:checked) #opsi-b,
+        main:has(#pilih-b:checked) #opsi-a {
+          display: none;
+        }
+        img {
+          max-height: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <b class="merek">BANTUIN</b>
+        <h1>Dua arah visual</h1>
+        <p>
+          Pilih tampilan dan ukuran layar. Ketuk gambar untuk melihat ukuran asli, atau buka
+          prototipe untuk mencoba alurnya.
+        </p>
+        <fieldset id="ruang">
+          <legend>Tampilan</legend>
+          <label
+            ><input class="sr-only" name="ruang" type="radio" value="beranda" checked /><span
+              >Beranda</span
+            ></label
+          >
+          <label
+            ><input class="sr-only" name="ruang" type="radio" value="hero" /><span
+              >Hero landing</span
+            ></label
+          >
+        </fieldset>
+        <fieldset id="lemas">
+          <legend>Lebar layar (px)</legend>
+          <label
+            ><input class="sr-only" name="lebar" type="radio" value="320" /><span>320</span></label
+          >
+          <label
+            ><input class="sr-only" name="lebar" type="radio" value="390" checked /><span
+              >390</span
+            ></label
+          >
+          <label
+            ><input class="sr-only" name="lebar" type="radio" value="430" /><span>430</span></label
+          >
+          <label
+            ><input class="sr-only" name="lebar" type="radio" value="1440" id="lebar" /><span
+              >1440</span
+            ></label
+          >
+        </fieldset>
+        <fieldset id="pilih">
+          <legend>Arah</legend>
+          <label
+            ><input class="sr-only" type="radio" name="opsi" id="pilih-a" checked /><span
+              >A</span
+            ></label
+          >
+          <label
+            ><input class="sr-only" type="radio" name="opsi" id="pilih-b" /><span>B</span></label
+          >
+        </fieldset>
+        <a class="lama" href="/bukti/beranda/awal-390.webp" target="_blank" rel="noopener"
+          >Lihat versi awal</a
+        >
+        <p>
+          Bahan tinjauan C1. Keduanya memakai contoh Bu Rina. Angka Beranda tetap, meski Kakak
+          mencoba transaksi lain di prototipe.
+        </p>
+      </header>
+      <section aria-label="Perbandingan" aria-live="polite">
+        <article id="opsi-a">
+          <div class="buka">
+            <h2><b>A</b>Buku Warung</h2>
+            <a target="_blank" rel="noopener">Buka prototipe A</a>
+          </div>
+          <a class="gambar" target="_blank" rel="noopener"><img alt="" /></a>
+          <p></p>
+        </article>
+        <article id="opsi-b">
+          <div class="buka">
+            <h2><b>B</b>Lapak Cilin</h2>
+            <a target="_blank" rel="noopener">Buka prototipe B</a>
+          </div>
+          <a class="gambar" target="_blank" rel="noopener"><img alt="" /></a>
+          <p></p>
+        </article>
+      </section>
+    </main>
+    <script>
+      const tampilkan = () => {
+        const layar = document.querySelector('[name=ruang]:checked').value;
+        const w = document.querySelector('[name=lebar]:checked').value;
+        const beranda = layar === 'beranda';
+        const folder = '/bukti/' + (beranda ? 'beranda' : 'landing') + '/';
+        const deskripsi = beranda
+          ? [
+              'Buku kas menonjolkan untung mingguan, dengan Catat transaksi dan Tutup toko tepat di bawahnya.',
+              'Cilin mengajak Kakak membuat promo es teh. Progres mingguan muncul sebelum ringkasan uang.',
+            ]
+          : [
+              'Judul mengenalkan manfaat BANTUIN. Deretan lapak mengantar pembaca ke demo empat modul.',
+              'Cerita Bu Rina memberi alasan untuk mencoba demo. Pilih Coba hitung dan konfirmasikan dua transaksi.',
+            ];
+        document.querySelector('.lama').href = folder + 'awal-' + w + '.webp';
+        for (const [i, opsi] of ['a', 'b'].entries()) {
+          const article = document.getElementById('opsi-' + opsi);
+          const gambar = folder + opsi + '-' + w + '.webp';
+          const img = article.querySelector('img');
+          img.alt =
+            layar + ' opsi ' + opsi.toUpperCase() + ' pada ' + w + ' piksel. ' + deskripsi[i];
+          img.src = gambar;
+          article.querySelector('.gambar').href = gambar;
+          article.querySelector('.buka a').href =
+            'http://localhost:' + (4323 + i) + (beranda ? '/app' : '/');
+          article.querySelector('p').textContent = deskripsi[i];
+        }
+      };
+      document.addEventListener('change', tampilkan);
+      tampilkan();
+    </script>
+  </body>
+</html>

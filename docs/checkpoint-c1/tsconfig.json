@@ -1,0 +1,4 @@
+{
+  "extends": "../../apps/web/tsconfig.json",
+  "include": ["beranda/*.tsx", "beranda/*.ts", "landing/*.tsx", "umum/*.tsx"]
+}

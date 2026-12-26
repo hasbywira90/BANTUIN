@@ -1,0 +1,20 @@
+{
+  "name": "@bantuin/prototipe-toko",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Eksplorasi toko virtual BANTUIN (Phase D). Terpisah dari aplikasi: bukan npm workspace.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "tinjau": "vite build && node skrip/sajikan.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.188.0"
+  }
+}

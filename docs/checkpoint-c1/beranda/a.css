@@ -1,0 +1,128 @@
+.buku {
+  & .c1-saldo {
+    position: relative;
+    padding: var(--s-2) var(--s-5) var(--s-5) var(--s-8);
+    color: var(--cream);
+    background: linear-gradient(100deg, var(--green-700), var(--btn-utama-garis));
+    border-radius: var(--r-lg);
+    box-shadow:
+      inset 0 -3px var(--btn-utama-garis),
+      0 2px 0 var(--cream),
+      0 3px 0 var(--line);
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      left: var(--s-3);
+      width: var(--s-1);
+      border-inline: 1px solid color-mix(in srgb, var(--cream) 18%, transparent);
+      background: var(--btn-utama-garis);
+    }
+    &::after {
+      position: absolute;
+      content: '';
+      background: var(--orange-500);
+      width: var(--s-4);
+      height: var(--s-6);
+      right: var(--s-8);
+      bottom: calc(-1 * var(--s-3));
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%);
+    }
+    & .c1-nominal {
+      color: var(--white);
+    }
+    & .c1-nominal::after {
+      content: '';
+      display: inline-block;
+      width: var(--s-6);
+      height: var(--s-6);
+      margin-left: var(--s-2);
+      vertical-align: top;
+      background: var(--orange-500);
+      clip-path: polygon(
+        0 40%,
+        12% 0,
+        24% 1%,
+        10% 42%,
+        70% 13%,
+        78% 24%,
+        28% 60%,
+        96% 58%,
+        97% 70%,
+        17% 74%,
+        28% 60%,
+        10% 42%
+      );
+    }
+    & a {
+      color: var(--white);
+    }
+    & a:focus-visible {
+      outline-color: var(--cream);
+    }
+    & dl {
+      border-top: 1px dashed color-mix(in srgb, var(--cream) 40%, transparent);
+      padding-top: var(--s-3);
+    }
+    & dt {
+      color: var(--green-50);
+    }
+    & dt svg {
+      color: var(--cream);
+    }
+    & div + div dt svg {
+      color: var(--orange-500);
+    }
+  }
+  & .c1-pintasan {
+    margin-top: var(--s-1);
+  }
+  & .c1-saran {
+    display: grid;
+    grid-template-columns: min(20%, var(--cilin-kosong)) 1fr;
+    align-items: center;
+    gap: var(--s-3);
+    & img {
+      width: 100%;
+      height: auto;
+      align-self: end;
+    }
+    & div {
+      padding-inline: var(--s-4);
+      padding-block: var(--s-3) var(--s-1);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg) var(--r-lg) var(--r-lg) var(--s-1);
+    }
+    & p {
+      font-weight: 500;
+    }
+    & a {
+      display: inline-flex;
+      gap: var(--s-2);
+      align-items: center;
+    }
+  }
+}
+@container rumah (width < 20rem) {
+  .buku .c1-saldo {
+    padding-inline: var(--s-6) var(--s-3);
+  }
+  .buku .c1-saldo::before {
+    left: var(--s-2);
+  }
+}
+@media (height <= 620px) {
+  .buku .c1-saldo {
+    padding-block: var(--s-1) var(--s-3);
+  }
+  .buku .c1-saldo dl {
+    padding-top: var(--s-2);
+  }
+  .buku .c1-saran div {
+    padding: var(--s-2) var(--s-3) 0;
+  }
+  .buku .c1-rencana summary {
+    gap: var(--s-2);
+  }
+}

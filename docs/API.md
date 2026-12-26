@@ -45,12 +45,12 @@ Server BANTUIN adalah **proxy AI tanpa status**. Server tidak punya basis data, 
 | Metode dan jalur | Fungsi | Batas isi | Suhu | Maks token | Modul |
 |---|---|---|---|---|---|
 | `GET /api/health` | Status server, versi, mode | – | – | – | Umum |
-| `POST /api/ai/parse-transactions` | Ekstraksi transaksi dari kalimat | 1 KB | 0 | 600 | Catetin |
+| `POST /api/ai/parse-transactions` | Ekstraksi transaksi dari kalimat | 1 KB | 0 | 2.200 | Catetin |
 | `POST /api/ai/explain` | Penjelasan sederhana atas angka laporan atau HPP | 4 KB | 0,3 | 300 | Catetin |
 | `POST /api/ai/content` | Deskripsi, caption, teks WA, kalender | 4 KB | 0,8 | 1.200 | Ramein |
 | `POST /api/ai/cekin/interpret` | Tafsir kalimat bebas menjadi jawaban Cekin | 2 KB | 0 | 400 | Cekin |
-| `POST /api/ai/cekin/plan` | Ringkasan dan alasan per aksi rencana | 4 KB | 0,4 | 700 | Cekin |
-| `POST /api/ai/siapin/ask` | Tanya jawab berbasis basis pengetahuan | 1 KB | 0,1 | 500 | Siapin |
+| `POST /api/ai/cekin/plan` | Ringkasan dan alasan per aksi rencana | 4 KB | 0,4 | 1.000 | Cekin |
+| `POST /api/ai/siapin/ask` | Tanya jawab berbasis basis pengetahuan | 1 KB | 0,1 | 700 | Siapin |
 | `POST /api/ai/siapin/summary` | Narasi Ringkasan Usaha | 4 KB | 0,4 | 500 | Siapin |
 | `POST /api/ai/chat` | Chat umum Cilin dengan klasifikasi niat | 8 KB | 0,5 | 400 | Umum |
 

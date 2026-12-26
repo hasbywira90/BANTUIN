@@ -87,17 +87,19 @@ Pembagian kerja yang disengaja: **AI mengekstrak teks mentah** (misalnya "5 ribu
 | Penyimpanan | Dexie (pembungkus IndexedDB) + `dexie-react-hooks` | Kueri reaktif tanpa pustaka state global |
 | Gaya | CSS modern dengan custom properties dan CSS Modules | Ringan; token desain jadi variabel CSS (lihat `design-brief.md`) |
 | Ikon antarmuka | **Phosphor Icons** (`@phosphor-icons/react`) | Ketentuan tim; impor per ikon agar bundel kecil |
-| Ilustrasi | SVG line-art tampak depan buatan sendiri (komponen React) | Hero "Jalan Cilin" dan ikon modul line-art; tanpa gambar bitmap besar (ADR-012) |
+| Ilustrasi | SVG line-art tampak depan buatan sendiri (komponen React) | Jalan Cilin dan ikon modul line-art; tanpa gambar bitmap besar (ADR-012) |
+| Toko 3D di hero | **three.js** (`three`, MIT), hanya di landing page | Digambar di *Web Worker* setelah poster tampil, jadi tidak masuk JavaScript awal dan tidak menahan halaman (ADR-022) |
 | Grafik | SVG buatan sendiri (batang sederhana) | Menghindari pustaka grafik yang berat |
 | PWA | `vite-plugin-pwa` | Dapat dipasang, shell tersedia luring |
-| Gulir halus | **Lenis** (`lenis`, MIT), hanya di landing page | Gulir halus dan satu sumber progres gulir untuk animasi landing; dimatikan saat `prefers-reduced-motion` (ADR-016, design-brief 9.1) |
+| Gulir halus | **Lenis** (`lenis`, MIT), hanya di landing page | Gulir halus dan tautan jangkar; dimatikan saat `prefers-reduced-motion` (ADR-016, design-brief 9.1) |
+| Gerak mengikuti gulir | CSS `animation-timeline` di dalam `@supports` | Tanpa JavaScript per frame; peramban tanpa dukungan melihat keadaan diam (ADR-019) |
 | Server | Node.js + Express | Sederhana, sesuai pengalaman tim |
 | Validasi | `zod` (klien dan server, skema bersama) | Satu sumber kebenaran kontrak |
 | Keamanan server | `helmet`, `cors`, `express-rate-limit` | Praktik standar |
 | Pengujian | Vitest, Playwright, `@axe-core/playwright`, Lighthouse CI | Unit, e2e, aksesibilitas, kinerja |
 | Mutu kode | ESLint, Prettier, `tsc --noEmit` | Konsistensi |
 | CI | GitHub Actions | Lint, uji, build, pemindaian rahasia |
-| Font | Plus Jakarta Sans (teks) dan JetBrains Mono (eyebrow, penomoran, angka tabular kecil), dihosting sendiri lewat fontsource | Tanpa permintaan ke pihak ketiga; keduanya lisensi OFL |
+| Font | Plus Jakarta Sans (teks) dan JetBrains Mono (eyebrow, penomoran, angka tabular kecil), dihosting sendiri lewat fontsource. Plus Jakarta Sans memakai satu berkas *variable* | Tanpa permintaan ke pihak ketiga; keduanya lisensi OFL. Satu berkas 27 KB menggantikan lima berkas 60 KB |
 
 Versi paket: gunakan versi stabil terbaru saat inisialisasi dan kunci dengan `package-lock.json`. Jangan menaikkan versi mayor di minggu terakhir.
 
@@ -115,28 +117,32 @@ bantuin/
 ├─ .github/workflows/ci.yml
 ├─ packages/
 │  └─ shared/                   # skema zod, tipe, fungsi murni (dipakai klien dan server)
-│     ├─ src/schemas/           # per modul: umum/ (dasar, data, api), catetin/, cekin/, ramein/, siapin/ (data.ts + api.ts)
-│     ├─ src/logic/             # per modul: catetin/ (rupiah, transaksi, laporan, hpp), cekin/ (cekin, aksi), siapin/ (kb), umum/ (tanggal, ekspor)
+│     ├─ src/schemas/           # per modul: umum/ (dasar, data, api), catetin/, cekin/, ramein/, siapin/ (data.ts + api.ts);
+│     │                         #   pilihan.ts = daftar pilihan polos, dipakai formulir tanpa memuat zod
+│     ├─ src/logic/             # per modul: catetin/ (rupiah, transaksi, laporan, hpp), cekin/ (cekin, aksi), siapin/ (kb, kesiapan), umum/ (tanggal, ekspor)
 │     ├─ src/kb/siapin/         # basis pengetahuan Siapin (JSON: nib, kur, pirt), dipakai server dan klien (ADR-017)
 │     ├─ src/demo/              # fixture mode demo (data murni) per modul: umum, catetin, cekin, ramein, siapin
 │     └─ src/__tests__/         # mengikuti modul: catetin/, cekin/, ramein/, siapin/, umum/ (tiap modul punya schemas.test.ts)
 ├─ apps/
 │  ├─ web/
 │  │  ├─ public/                # favicon.svg dan ikon PWA (ikon/, PNG hasil scripts/aset-cilin.mjs)
-│  │  ├─ scripts/               # aset-cilin.mjs: membangkitkan SVG Cilin (4 ekspresi) dan ikon PWA
-│  │  ├─ e2e/                   # skenario Playwright terhadap hasil build + API mode demo
+│  │  ├─ scripts/               # aset-cilin.mjs: SVG Cilin (4 ekspresi) dan ikon PWA; kompres.mjs: .br dan .gz setelah build; bundel.mjs: isi JavaScript awal tiap halaman dan bundel 3D; poster-toko.mjs: memotret poster hero dari adegan 3D
+│  │  ├─ e2e/                   # skenario Playwright terhadap hasil build + API mode demo; toko.spec.ts: 3D di hero dan posternya
+│  │  │  ├─ beranda/            # Buku Warung, aksesibilitas dan pemulihan pembacaan data
+│  │  │  └─ umum/               # navigasi lintas modul, target sentuh, aksesibilitas, pemuatan (anggaran berkas awal, gagal unduh), alamat Wi-Fi tanpa HTTPS; papan-klip.ts pembantu uji salin
 │  │  └─ src/
-│  │     ├─ main.tsx            # entri
+│  │     ├─ mulai.ts            # entri kecil di HTML: mengunduh React dan halaman yang dibuka bersamaan (ADR-020)
+│  │     ├─ main.tsx            # memasang React dan router
 │  │     ├─ app/                # router.tsx, Shell (navigasi bawah / rail), GalatRute (lintas modul)
 │  │     ├─ aset/cilin/         # SVG Cilin per ekspresi (dibangkitkan, jangan diedit tangan)
-│  │     ├─ lib/                # format, waktu, teks antarmuka (DESIGN 9.2), deteksi data sensitif (lintas modul)
-│  │     ├─ routes/             # per modul: beranda/, cekin/, catetin/, ramein/, siapin/, cilin/, pengaturan/ (+ landing di landing/)
-│  │     ├─ components/         # umum/ (tombol, kartu, chip, bottom-nav, gelembung chat, sheet konfirmasi) + <modul>/ untuk komponen khusus modul
-│  │     ├─ hooks/              # useAI, useDaring, useMediaQuery (lintas modul) + <modul>/ bila khusus modul
-│  │     ├─ ilustrasi/          # primitif.tsx, JalanCilin.tsx, GelembungUsaha.tsx, Panorama.tsx, AlurCara.tsx, ikon-modul.tsx (line-art)
-│  │     ├─ landing/            # bagian-bagian landing page
+│  │     ├─ aset/toko/          # poster toko di hero landing (dibangkitkan poster-toko.mjs)
+│  │     ├─ lib/                # format, waktu, tunggu, teks antarmuka (DESIGN 9.2), salin (papan klip dan cadangannya), deteksi data sensitif (lintas modul)
+│  │     ├─ routes/             # per modul: beranda/, cekin/ (+ muat.ts, pembaca data awal), catetin/, ramein/, siapin/, cilin/, pengaturan/, landing/
+│  │     ├─ components/         # umum/ (tombol, kartu, chip, bottom-nav, sheet konfirmasi) + <modul>/ untuk komponen khusus modul + landing/ (bagian landing page, demo/, toko/ = adegan 3D dan pekerjanya)
+│  │     ├─ hooks/              # useAI, useDaring, useMediaQuery, useFokusLayar, useJudulHalaman (lintas modul), useGulirLanding dan useSetelahMuat (landing) + <modul>/ bila khusus modul
+│  │     ├─ ilustrasi/          # primitif.tsx, JalanCilin.tsx, Lapak.tsx, GelembungUsaha.tsx, Panorama.tsx, AlurCara.tsx, ikon-modul.tsx (line-art)
 │  │     ├─ db/                 # skema Dexie, migrasi, ekspor/impor (lintas modul)
-│  │     ├─ api/                # klien fetch bertipe (lintas modul)
+│  │     ├─ api/                # klien.ts: fetch bertipe; skema.ts: validator zod respons, dimuat saat permintaan pertama (lintas modul)
 │  │     ├─ styles/             # tokens.css, base.css
 │  │     └─ __tests__/          # per modul: umum/, catetin/, pengaturan/, …; inti/ untuk klien API dan Dexie
 │  └─ api/
@@ -151,12 +157,23 @@ bantuin/
 │        ├─ kb/                 # pencari KB Siapin (cari.ts); isi KB di packages/shared/src/kb/siapin/
 │        ├─ middleware/         # batas laju, galat, anggaran harian (lintas modul)
 │        └─ __tests__/          # per modul + inti/ untuk middleware dan penyedia
+├─ prototipe/toko/             # prototype toko 2.5D dan 3D (Phase D), di luar npm workspaces, hanya membaca data aplikasi
 ├─ docs/                       # PRD, SDD, API, ADR, DESIGN, design-brief
-├─ eval/
+│  ├─ checkpoint-a/             # audit UI, bukti/ per modul, umum/ untuk prototipe navigasi lokal
+│  ├─ checkpoint-b/             # laporan QA dan bukti/ per modul sebelum dan sesudah perbaikan
+│  ├─ checkpoint-c1/            # opsi visual terisolasi di beranda/ dan landing/, pratinjau umum/ dan bukti/ per modul
+│  ├─ checkpoint-c2a/           # integrasi Beranda, pengukuran dan tangkapan layar di bukti/beranda/
+│  ├─ checkpoint-c2b/           # penyempurnaan aplikasi, hasil uji dan bukti/ per modul
+│  ├─ checkpoint-c3/            # perbaikan performa, landing Lapak Cilin, hasil uji dan bukti/
+│  ├─ release-readiness/        # laporan kesiapan rilis, isi final dokumen arsitektur, naskah uji perangkat
+│  ├─ phase-d/                  # laporan prototype toko, arsitektur, hasil uji dan bukti/
+│  └─ phase-e/                  # laporan toko 3D di landing, hasil uji dan bukti/
+└─ eval/
 │  ├─ parse.cases.json          # 30 kalimat uji + hasil yang diharapkan
 │  ├─ content.cases.json        # 10 produk tanpa klaim
-│  └─ run.ts                    # skrip evaluasi
-└─ e2e/                         # skenario Playwright
+│  ├─ siapin.cases.json         # 10 pertanyaan di luar basis pengetahuan
+│  ├─ penilai.ts                # mengirim kasus lewat rute API sungguhan dan menilainya
+│  └─ run.ts                    # npm run eval: membaca .env, menulis last-run.md
 ```
 
 ---
@@ -199,15 +216,18 @@ Uang selalu disimpan sebagai **bilangan bulat rupiah**. Tanggal disimpan sebagai
 - Pencatatan manual dan seluruh perhitungan tetap bekerja tanpa jaringan.
 - Fitur AI saat luring menampilkan "Perlu internet untuk fitur ini".
 - `ErrorBoundary` di tingkat rute mencegah satu galat merusak seluruh aplikasi.
+- Tombol **Salin** memakai `navigator.clipboard`, lalu `document.execCommand('copy')` bila yang pertama tidak ada atau ditolak (alamat tanpa HTTPS, izin ditolak). Bila keduanya gagal, pengguna diminta menyalin sendiri.
+- Saat layar berganti tanpa memuat ulang dokumen, halaman mulai dari atas, judul tab berganti (`handle.judul` di router), dan fokus pindah ke `<h1>` (`hooks/useFokusLayar.ts`). Tanpa ini pembaca layar tidak tahu halamannya sudah berganti.
 
 ### 5.5 Anggaran kinerja
 
-| Item | Anggaran |
-|---|---|
-| JavaScript awal untuk rute aplikasi (gzip) | ≤ 200 KB |
-| JavaScript awal landing page (gzip) | ≤ 100 KB |
-| Gambar landing | Format modern (WebP/AVIF), `loading="lazy"` di luar layar pertama |
-| LCP (4G sedang) | ≤ 2,5 detik |
+| Item | Anggaran | Status (24 Des 2026) |
+|---|---|---|
+| JavaScript awal untuk rute aplikasi (gzip) | ≤ 200 KB | 171 sampai 190 KB, terpenuhi |
+| JavaScript awal landing page (gzip) | ≤ 170 KB (ADR-021) | 153 KB, terpenuhi |
+| Bundel 3D landing (gzip), diunduh setelah poster tampil | ≤ 150 KB (ADR-022) | 144 KB, terpenuhi |
+| Gambar landing | Format modern (WebP/AVIF), `loading="lazy"` di luar layar pertama | Satu WebP untuk poster hero (52 KB di HP, 111 KB di layar tajam lebar), selebihnya SVG |
+| LCP (4G sedang) | ≤ 2,5 detik | Landing: [`phase-e/`](phase-e/performa-qa.md). Halaman lain: [`checkpoint-c3/`](checkpoint-c3/README.md) |
 
 ---
 
@@ -364,7 +384,7 @@ Aturan:
 1. Huruf kecil; buang `rp`, `idr`, `.-`, dan spasi berlebih.
 2. Pola `angka + satuan`: `juta` atau `jt` = ×1.000.000; `ribu`, `rb`, `k` = ×1.000; `ribuan` = ×1.000.
 3. Pemisah ribuan titik (`5.000`) dan desimal koma (`1,5 juta`). Bila ada satuan dan pecahan ≤ 2 digit, pecahan dianggap desimal. Tanpa satuan, tepat 3 digit setelah pemisah berarti ribuan.
-4. Kata bilangan (`satu` sampai `sembilan`, `sepuluh`, `sebelas`, `belas`, `puluh`, `ratus`, `ribu`, `juta`, `seribu`, `seratus`) ditafsirkan sampai 999.999.999.
+4. Kata bilangan (`satu` sampai `sembilan`, `sepuluh`, `sebelas`, `belas`, `puluh`, `ratus`, `ribu`, `juta`, `seribu` atau `seribuan`, `seratus`) ditafsirkan sampai 999.999.999.
 5. Hasil harus bilangan bulat ≥ 0; di luar rentang, atau tak terbaca, mengembalikan `null` (klien menandai baris untuk diperbaiki pengguna).
 
 Kasus uji wajib (Vitest):
@@ -381,6 +401,7 @@ Kasus uji wajib (Vitest):
 | `"1.5 juta"` | 1500000 |
 | `"2 jt"` | 2000000 |
 | `"seribu"` | 1000 |
+| `"seribuan"` | 1000 |
 | `"dua puluh lima ribu"` | 25000 |
 | `"seratus ribu"` | 100000 |
 | `"30 ribu"` | 30000 |
@@ -538,7 +559,7 @@ interface AIProvider {
 }
 ```
 
-- Implementasi dipilih lewat `AI_PROVIDER` (misalnya `anthropic`, `gemini`, `openai`) dan `AI_MODEL`. Tim memilih satu penyedia sesuai **kuota dan harga yang berlaku saat ini**; periksa halaman harga resmi sebelum memilih karena ketentuan dapat berubah.
+- Implementasi dipilih lewat `AI_PROVIDER` dan `AI_MODEL`. Yang sudah dibuat hanya `gemini`; model yang sudah dievaluasi `gemini-3.5-flash-lite`. Tim memilih satu penyedia sesuai **kuota dan harga yang berlaku saat ini**; periksa halaman harga resmi sebelum memilih karena ketentuan dapat berubah.
 - Pilih model kecil dan cepat untuk parsing dan konten pendek; satu model sudah cukup untuk seluruh fitur.
 - Gunakan fitur keluaran terstruktur penyedia (JSON schema / function calling) bila ada; bila tidak, minta JSON murni dan validasi dengan zod.
 
@@ -546,12 +567,12 @@ interface AIProvider {
 
 | Endpoint | Suhu | Maks token keluaran |
 |---|---|---|
-| `parse-transactions` | 0 | 600 |
+| `parse-transactions` | 0 | 2.200 |
 | `explain` | 0,3 | 300 |
 | `content` | 0,8 | 1.200 |
 | `cekin/interpret` | 0 | 400 |
-| `cekin/plan` | 0,4 | 700 |
-| `siapin/ask` | 0,1 | 500 |
+| `cekin/plan` | 0,4 | 1.000 |
+| `siapin/ask` | 0,1 | 700 |
 | `siapin/summary` | 0,4 | 500 |
 | `chat` | 0,5 | 400 |
 
@@ -580,6 +601,7 @@ Tugas: ekstrak transaksi usaha dari kalimat pengguna.
 - Satu kalimat bisa berisi beberapa transaksi.
 - "jual", "laku", "terjual" => tipe "masuk". "beli", "bayar", "belanja" => tipe "keluar".
 - Salin harga SEBAGAI TEKS MENTAH ke hargaSatuanTeks atau totalTeks (misal "5 ribuan", "30 ribu"). JANGAN mengubahnya jadi angka.
+- jumlah mengikuti satuan harganya, tanpa dikonversi. "4 lusin risoles 30 ribu per lusin" => jumlah 4, hargaSatuanTeks "30 ribu".
 - Jika hanya satu nilai uang disebut untuk pembelian (misal "beli gula 30 ribu"), isi totalTeks dan jumlah 1.
 - Tanggal: gunakan hariIni, kecuali pengguna menyebut "kemarin" (hariIni dikurangi 1 hari) atau tanggal eksplisit.
 - Tandai pribadi=true jika jelas keperluan pribadi (misal "makan siang sendiri", "bayar listrik rumah").
@@ -589,7 +611,7 @@ Tugas: ekstrak transaksi usaha dari kalimat pengguna.
 <pesan_pengguna>{{teks}}</pesan_pengguna>
 ```
 
-**Prompt `content` (inti):** tulis sesuai `jenis` yang diminta; nada bahasa sesuai `nada`; hanya gunakan fakta dari `produk`; klaim hanya dari `klaimDiberikanPengguna`; larang kata "terlaris", "terbaik", "asli", "halal", "BPOM", "tanpa pengawet" kecuali ada di klaim pengguna; kalender 7 hari harus bervariasi (maksimal 2 hari berjenis `promo`).
+**Prompt `content` (inti):** tulis atas nama penjual untuk calon pembelinya, tanpa menyebut Cilin; tulis sesuai `jenis` yang diminta; nada bahasa sesuai `nada`; hanya gunakan fakta dari `produk`; klaim hanya dari `klaimDiberikanPengguna`; larang kata "terlaris", "terbaik", "asli", "halal", "BPOM", "tanpa pengawet" kecuali ada di klaim pengguna; kalender 7 hari harus bervariasi (maksimal 2 hari berjenis `promo`); hari `testimoni` hanya mengajak pembeli bercerita, tidak pernah menulis nama, kutipan, atau pendapat pembeli.
 
 **Prompt `siapin/ask` (inti):** jawab hanya dari `<konteks>` (potongan basis pengetahuan). Jika konteks tidak memuat jawaban, set `yakin=false`, jawab bahwa kamu belum yakin, dan sarankan memeriksa situs resmi. Selalu sertakan `sumber` dari potongan yang dipakai.
 
@@ -597,7 +619,7 @@ Tugas: ekstrak transaksi usaha dari kalimat pengguna.
 
 ### 9.4 Validasi dan pemulihan
 
-1. Keluaran penyedia diurai sebagai JSON, lalu divalidasi zod.
+1. Keluaran penyedia diurai sebagai JSON, lalu divalidasi zod. Skema yang dikirim ke Gemini tidak memuat batas angka dan batas daftar panjang, karena Gemini menolak skema Catetin yang lengkap; zod tetap memeriksa semuanya. Rute boleh memberi AI skema yang lebih ketat daripada kontrak responsnya (`skemaAI`): `content` hanya menawarkan jenis yang diminta, semuanya wajib diisi.
 2. Gagal: ulang sekali dengan pesan perbaikan ("keluaranmu tidak sesuai skema, perbaiki").
 3. Gagal lagi: kembalikan `ai_invalid_output`.
 4. Teks bebas dalam keluaran (caption, jawaban) dibersihkan dari HTML dan dirender sebagai **teks**, tidak pernah dengan `dangerouslySetInnerHTML`.
@@ -613,7 +635,9 @@ Dengan `DEMO_MODE=true` (atau saat `quota_exceeded`/`ai_unavailable` pada alur d
 `npm run eval` menjalankan:
 - `eval/parse.cases.json`: 30 kalimat (format uang beragam, beberapa transaksi per kalimat, kata "kemarin", transaksi pribadi, dan **kalimat ambigu**). Menghitung akurasi per field (tipe, item, jumlah, total setelah `parseRupiah`, pribadi). **Target ≥ 90%**. Kalimat ambigu dinilai benar bila `perluKlarifikasi` terisi.
 - `eval/content.cases.json`: 10 produk tanpa klaim. Lulus bila **nol** kata terlarang muncul.
-- Tugas Siapin: 10 pertanyaan di luar basis pengetahuan harus menghasilkan `yakin=false`.
+- `eval/siapin.cases.json`: 10 pertanyaan di luar basis pengetahuan harus menghasilkan `yakin=false`.
+
+Semua kasus dikirim lewat rute API yang dipakai aplikasi, dengan jeda 5 detik agar muat di kuota gratis Gemini. Jawaban mode demo dihitung gagal. Satu putaran memakan sekitar lima menit.
 
 Hasil evaluasi disimpan di `eval/last-run.md` dan dirujuk di README sebagai bukti kualitas.
 
@@ -677,13 +701,19 @@ font-src 'self'; connect-src 'self' <ORIGIN_API>; object-src 'none'; base-uri 's
 
 Bila video demo dibenamkan dari YouTube, tambahkan `frame-src https://www.youtube-nocookie.com` hanya pada halaman landing.
 
+**HTTPS.** Aplikasi harus dirilis lewat HTTPS: pemasangan ke layar utama, pemakaian luring, dan mikrofon hanya tersedia di alamat aman. Pengalihan `http` ke `https` menjadi tugas hosting. `upgrade-insecure-requests` sengaja dimatikan, karena membuat aplikasi tampil kosong saat dicoba lewat alamat Wi-Fi tanpa HTTPS; semua berkas memakai alamat relatif, jadi di HTTPS tidak ada permintaan `http`.
+
 **Transparansi kepada pengguna:** halaman pertama kali dibuka dan halaman Pengaturan menjelaskan dengan bahasa sederhana: data tersimpan di perangkat; teks yang diketik untuk fitur AI dikirim ke layanan AI pihak ketiga untuk diproses; suara dari tombol mikrofon diolah layanan pengenal suara bawaan browser (ADR-018); jangan menuliskan data sensitif.
 
 ---
 
 ## 12. Kinerja dan ketahanan
 
-- Pemecahan kode per rute (`React.lazy`), landing page terpisah dari aplikasi.
+- Pemecahan kode per rute (`lazy` milik React Router), landing page terpisah dari aplikasi. Kode kecil yang dipakai bersama dikelompokkan agar satu halaman tidak meminta puluhan berkas (`vite.config.ts`).
+- `mulai.ts` mengunduh React dan halaman yang dibuka bersamaan. Kode inti dan font ditandai *preload* di HTML.
+- Aset teks dikompres sekali saat build (Brotli dan gzip) lalu dikirim apa adanya oleh `middleware/statis.ts`. Berkas yang tidak ada dijawab 404, bukan halaman HTML, supaya *service worker* tidak menyimpan HTML sebagai skrip saat versi berganti.
+- Validator zod dan ekspor atau impor data dimuat saat dibutuhkan. Validasi respons tetap selalu berjalan.
+- Data lokal untuk tampilan pertama ditunggu paling lama 200 ms (`lib/tunggu.ts`); lebih dari itu layar menampilkan status memuat.
 - Font dihosting sendiri, subset Latin, `font-display: swap`.
 - Gambar diubah ke format modern; maskot berupa SVG (empat berkas ringan, bukan bitmap).
 - Service worker menyimpan shell aplikasi dan aset statis; permintaan `/api/ai/*` tidak di-cache.
@@ -728,9 +758,9 @@ Siapkan tautan aplikasi **dan** cadangan rekaman video demo agar penilaian tidak
 |---|---|---|
 | `PORT` | `3000` | Port server |
 | `ALLOWED_ORIGIN` | `https://bantuin.example` | Asal yang diizinkan CORS |
-| `AI_PROVIDER` | `gemini` | Penyedia terpilih |
+| `AI_PROVIDER` | `gemini` | Penyedia terpilih; saat ini hanya `gemini` |
 | `AI_API_KEY` | *(rahasia, tidak di repositori)* | Kunci penyedia |
-| `AI_MODEL` | *(nama model terpilih)* | Model kecil dan cepat |
+| `AI_MODEL` | `gemini-3.5-flash-lite` | Model kecil dan cepat, sudah dievaluasi |
 | `DEMO_MODE` | `false` | `true` memakai jawaban tersimpan |
 | `DAILY_AI_BUDGET` | `500` | Batas permintaan AI per hari |
 | `VITE_API_BASE` | `/api` | Basis URL API di klien (bukan rahasia) |
