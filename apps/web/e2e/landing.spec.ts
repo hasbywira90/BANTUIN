@@ -27,7 +27,7 @@ test('demo Catetin: chip → Simpan → Rp100.000/Rp30.000/Rp70.000, tanpa permi
   await expect(demo.getByTestId('demo-masuk')).toHaveAttribute('data-nilai', '100000');
   await expect(demo.getByTestId('demo-masuk')).toHaveText(/Rp\s?100\.000/);
   expect(teksAngka(await demo.getByTestId('demo-keluar').textContent())).toMatch(/Rp 30\.000/);
-  await expect(demo.getByTestId('demo-untung')).toHaveText(/Rp\s?70\.000/);
+  await expect(demo.getByTestId('demo-sisa')).toHaveText(/Rp\s?70\.000/);
   expect(permintaanAi).toEqual([]);
 });
 

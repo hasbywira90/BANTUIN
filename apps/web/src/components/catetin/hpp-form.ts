@@ -2,7 +2,14 @@
  * Isian kalkulator HPP (DESIGN 8.5) dan pengubahnya ke masukan `hitungHPP` (SDD 7.3).
  * Semua angka dihitung fungsi shared; berkas ini hanya memeriksa isian.
  */
-import { MARKUP_BAWAAN, konversiSatuan, type MasukanHPP, type Satuan } from '@bantuin/shared';
+import {
+  MARKUP_BAWAAN,
+  konversiSatuan,
+  type MasukanHPP,
+  type PerhitunganHPP,
+  type Produk,
+  type Satuan,
+} from '@bantuin/shared';
 import { buatId } from '../../lib/waktu.js';
 
 export interface IsianBahan {
@@ -65,6 +72,21 @@ export const isianAwal = (): IsianHPP => ({
   markupPersen: MARKUP_BAWAAN * 100,
   hargaSekarang: null,
 });
+
+/** Isian dari perhitungan yang pernah disimpan, agar pengguna tidak mengetik ulang bahannya. */
+export function isianDariHpp(produk: Produk, h: PerhitunganHPP): IsianHPP {
+  return {
+    namaProduk: produk.nama,
+    hasilPerBatch: h.hasilPerBatch,
+    bahan: h.bahan.map((b) => ({ kunci: buatId(), ...b })),
+    tenagaKerja: h.tenagaKerja,
+    overhead: h.overhead,
+    kemasanPerUnit: h.kemasanPerUnit,
+    alat: h.penyusutan.map((a) => ({ kunci: buatId(), ...a })),
+    markupPersen: Math.round(h.markup * 100),
+    hargaSekarang: produk.hargaJual,
+  };
+}
 
 export type GalatLangkah = Record<string, string>;
 

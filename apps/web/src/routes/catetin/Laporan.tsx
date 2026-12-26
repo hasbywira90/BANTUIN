@@ -1,13 +1,14 @@
-import { susunLaporan, type Laporan as DataLaporan, type Periode } from '@bantuin/shared';
+import type { Laporan as DataLaporan, Periode, PerkiraanUntung } from '@bantuin/shared';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
 import { GrafikBatang } from '../../components/catetin/GrafikBatang.js';
+import { RingkasKas, RingkasUntung } from '../../components/catetin/RingkasUang.js';
 import { GelembungChat } from '../../components/cilin/GelembungChat.js';
 import { Chip } from '../../components/umum/Chip.js';
 import { Kartu } from '../../components/umum/Kartu.js';
 import { PenandaAI } from '../../components/umum/PenandaAI.js';
 import { Tombol } from '../../components/umum/Tombol.js';
-import { db } from '../../db/db.js';
+import { muatKeuangan } from '../../db/keuangan.js';
 import { ekspresiDariStatus, useAI } from '../../hooks/useAI.js';
 import { useDaring } from '../../hooks/useDaring.js';
 import { namaBulan, rupiah, tanggalPanjang, tanggalPendek } from '../../lib/format.js';
@@ -30,14 +31,14 @@ export function judulRentang(l: DataLaporan): string {
   return `Bulan ini, ${namaBulan(l.mulai)}`;
 }
 
-/** Laporan untung-rugi (DESIGN 8.4). Semua angka dari `susunLaporan`; kata-kata penjelasan dari AI. */
+/**
+ * Laporan (DESIGN 8.4). Perkiraan untung dan uang masuk-keluar ditampilkan terpisah; semua angka
+ * dari fungsi shared, kata-kata penjelasan dari AI.
+ */
 export function Laporan() {
   const [periode, setPeriode] = useState<Periode>('harian');
   const hari = hariIni();
-  const laporan = useLiveQuery(async () => {
-    const semua = await db.transaksi.toArray();
-    return susunLaporan(semua, periode, hari);
-  }, [periode, hari]);
+  const data = useLiveQuery(() => muatKeuangan(periode, hari), [periode, hari]);
 
   return (
     <div className="tumpuk">
@@ -58,46 +59,34 @@ export function Laporan() {
           ))}
         </div>
       </div>
-      {laporan && <IsiLaporan key={`${periode}-${laporan.jumlahTransaksi}`} laporan={laporan} />}
+      {data && (
+        <IsiLaporan
+          key={`${periode}-${data.laporan.jumlahTransaksi}`}
+          laporan={data.laporan}
+          untung={data.untung}
+        />
+      )}
     </div>
   );
 }
 
-export function IsiLaporan({ laporan }: { laporan: DataLaporan }) {
-  const rugi = laporan.labaBersih < 0;
+export function IsiLaporan({ laporan, untung }: { laporan: DataLaporan; untung: PerkiraanUntung }) {
   return (
     <>
       <p className="teks-muted">{judulRentang(laporan)}</p>
       <div className="ringkas-laporan">
         <Kartu className="kartu-untung">
-          <p className="label">{rugi ? 'Rugi bersih' : 'Untung bersih'}</p>
-          <p
-            className={['angka-besar', rugi && 'angka-rugi'].filter(Boolean).join(' ')}
-            data-testid="untung-bersih"
-          >
-            {rupiah(Math.abs(laporan.labaBersih))}
-          </p>
-          <p className="teks-kecil teks-muted">{TEKS.pribadiTidakDihitung}</p>
+          <RingkasUntung untung={untung} />
         </Kartu>
-        <div className="dua-kolom">
-          <Kartu>
-            <p className="label">Masuk</p>
-            <p className="uang" data-testid="total-masuk">
-              {rupiah(laporan.pemasukan)}
-            </p>
-          </Kartu>
-          <Kartu>
-            <p className="label">Keluar</p>
-            <p className="uang" data-testid="total-keluar">
-              {rupiah(laporan.pengeluaran)}
-            </p>
-          </Kartu>
-        </div>
+        <Kartu className="tumpuk-rapat">
+          <h3>Uang masuk dan keluar</h3>
+          <RingkasKas laporan={laporan} />
+        </Kartu>
       </div>
       {laporan.jumlahTransaksi === 0 ? (
         <KeadaanKosong
           judul="Belum ada catatan di periode ini"
-          teks="Ceritakan satu penjualan atau belanja, nanti grafik dan untung-ruginya muncul di sini."
+          teks="Ceritakan satu penjualan atau belanja, nanti grafik dan ringkasannya muncul di sini."
           aksi={
             <Link className="tombol tombol-utama" to="/app/catetin">
               Catat sekarang
@@ -123,7 +112,7 @@ export function IsiLaporan({ laporan }: { laporan: DataLaporan }) {
               </Kartu>
             )}
           </div>
-          <PenjelasanCilin laporan={laporan} />
+          <PenjelasanCilin laporan={laporan} untung={untung} />
         </>
       )}
     </>
@@ -131,7 +120,7 @@ export function IsiLaporan({ laporan }: { laporan: DataLaporan }) {
 }
 
 /** Penjelasan singkat dari Cilin (`explain`, Should): angka dari kode, kata dari AI. */
-function PenjelasanCilin({ laporan }: { laporan: DataLaporan }) {
+function PenjelasanCilin({ laporan, untung }: { laporan: DataLaporan; untung: PerkiraanUntung }) {
   const ai = useAI('explain');
   const daring = useDaring();
   const minta = () =>
@@ -140,8 +129,9 @@ function PenjelasanCilin({ laporan }: { laporan: DataLaporan }) {
       angka: {
         pemasukan: laporan.pemasukan,
         pengeluaran: laporan.pengeluaran,
-        labaBersih: laporan.labaBersih,
+        selisihKas: laporan.selisihKas,
         jumlahHari: laporan.perHari.length,
+        ...(untung.untung === null ? {} : { perkiraanUntung: Math.round(untung.untung) }),
       },
       konteks: { periode: laporan.periode },
     });

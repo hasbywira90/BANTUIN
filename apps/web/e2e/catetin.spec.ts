@@ -28,11 +28,11 @@ test('catat lewat chat (mode demo) → laporan menampilkan angka benar', async (
   await expect(page.getByTestId('total-masuk')).toBeVisible();
   expect(teksAngka(await page.getByTestId('total-masuk').textContent())).toBe('Rp 100.000');
   expect(teksAngka(await page.getByTestId('total-keluar').textContent())).toBe('Rp 30.000');
-  expect(teksAngka(await page.getByTestId('untung-bersih').textContent())).toBe('Rp 70.000');
+  expect(teksAngka(await page.getByTestId('sisa-uang').textContent())).toBe('Rp 70.000');
 
   // Muat ulang tidak menghilangkan data (UMU-04).
   await page.reload();
-  expect(teksAngka(await page.getByTestId('untung-bersih').textContent())).toBe('Rp 70.000');
+  expect(teksAngka(await page.getByTestId('sisa-uang').textContent())).toBe('Rp 70.000');
 });
 
 for (const lebar of [360, 768, 1280]) {

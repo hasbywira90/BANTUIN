@@ -53,7 +53,9 @@ describe('Tutup Toko (CAT-12)', () => {
     vi.stubGlobal('fetch', f);
     renderDiRute(<TutupToko />);
 
-    expect(await screen.findByTestId('untung-hari-ini')).toHaveTextContent(/100\.000/);
+    // Masuk 130.000, keluar 30.000. Untung belum ditebak karena HPP belum ada.
+    expect(await screen.findByTestId('sisa-uang')).toHaveTextContent(/100\.000/);
+    expect(screen.getByTestId('perkiraan-untung')).toHaveTextContent('Belum ketahuan');
     expect(screen.getByTestId('produk-andalan')).toHaveTextContent(
       'Andalan hari ini: es teh. Paling banyak terjual hari ini: 20.',
     );
@@ -98,6 +100,9 @@ describe('Tutup Toko (CAT-12)', () => {
     expect(await screen.findByTestId('produk-andalan')).toHaveTextContent(
       'Andalan hari ini: keripik. Untungnya paling besar hari ini:',
     );
+    // 30.000 − 2 × 5.000; es teh belum ber-HPP jadi disebut belum termasuk.
+    expect(screen.getByTestId('perkiraan-untung')).toHaveTextContent(/20\.000/);
+    expect(screen.getByTestId('ringkas-untung')).toHaveTextContent('Belum termasuk es teh');
     await userEvent.click(screen.getByRole('button', { name: 'Diskon 10%' }));
     await userEvent.click(screen.getByRole('button', { name: 'Bikin teks promo WA' }));
     await waitFor(() => expect(panggilan).toHaveLength(1));

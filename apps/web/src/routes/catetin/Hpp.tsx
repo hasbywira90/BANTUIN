@@ -4,16 +4,19 @@ import {
   Satuan,
   hitungHPP,
   nilaiHarga,
+  normalisasiItem,
   type HasilHPP,
   type PenilaianHarga,
   type StatusHarga,
 } from '@bantuin/shared';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useId, useState, type ReactNode } from 'react';
+import { useSearchParams } from 'react-router';
 import {
   alatKosong,
   bahanKosong,
   isianAwal,
+  isianDariHpp,
   keMasukanHPP,
   periksaLangkah,
   type GalatLangkah,
@@ -54,10 +57,40 @@ export function teksStatusHarga(p: PenilaianHarga): string {
     : `Untung${untung} per produk.`;
 }
 
-/** Kalkulator HPP 4 langkah (DESIGN 8.5). Angka dari `hitungHPP`, `hargaSaran`, `nilaiHarga`. */
+/** `?produk=` membuka hitungan terakhir produk itu di langkah hasil; bila belum ada, namanya terisi. */
+async function awalDariTautan(nama: string): Promise<{ isian: IsianHPP; langkah: number }> {
+  const produk = (await db.produk.toArray()).find(
+    (p) => normalisasiItem(p.nama) === normalisasiItem(nama),
+  );
+  const riwayat = produk
+    ? await db.hpp.where('produkId').equals(produk.id).sortBy('dibuatPada')
+    : [];
+  const terakhir = riwayat.at(-1);
+  if (produk && terakhir) {
+    const isian = isianDariHpp(produk, terakhir);
+    return { isian, langkah: keMasukanHPP(isian) ? TOTAL_LANGKAH : 1 };
+  }
+  return {
+    isian: { ...isianAwal(), namaProduk: nama, hargaSekarang: produk?.hargaJual ?? null },
+    langkah: 1,
+  };
+}
+
 export function Hpp() {
-  const [langkah, setLangkah] = useState(1);
-  const [isian, setIsian] = useState<IsianHPP>(isianAwal);
+  const [cari] = useSearchParams();
+  const nama = (cari.get('produk') ?? '').trim().slice(0, 80);
+  return nama ? <HppProdukTertentu key={nama} nama={nama} /> : <KalkulatorHpp />;
+}
+
+function HppProdukTertentu({ nama }: { nama: string }) {
+  const awal = useLiveQuery(() => awalDariTautan(nama), [nama]);
+  return awal ? <KalkulatorHpp awal={awal} /> : null;
+}
+
+/** Kalkulator HPP 4 langkah (DESIGN 8.5). Angka dari `hitungHPP`, `hargaSaran`, `nilaiHarga`. */
+function KalkulatorHpp({ awal }: { awal?: { isian: IsianHPP; langkah: number } }) {
+  const [langkah, setLangkah] = useState(awal?.langkah ?? 1);
+  const [isian, setIsian] = useState<IsianHPP>(awal?.isian ?? isianAwal);
   const [galat, setGalat] = useState<GalatLangkah>({});
   const produk = useLiveQuery(() => db.produk.orderBy('nama').toArray(), []);
   const tampilkanToast = useToast();

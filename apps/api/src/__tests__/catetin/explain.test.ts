@@ -5,7 +5,7 @@ import { PenyediaTiruan, appUji } from '../bantu.js';
 
 const masukan = {
   jenis: 'laporan',
-  angka: { pemasukan: 1_250_000, pengeluaran: 400_000, labaBersih: 850_000 },
+  angka: { pemasukan: 1_250_000, pengeluaran: 400_000, selisihKas: 850_000 },
   konteks: { periode: 'mingguan' },
 };
 
@@ -28,7 +28,7 @@ describe('POST /api/ai/explain', () => {
   it('angka asing → ulang dengan perbaikan, lalu lolos', async () => {
     const penyedia = new PenyediaTiruan([
       { penjelasan: 'Untung Kakak Rp900.000 minggu ini.' },
-      { penjelasan: 'Untung bersih Kakak Rp850.000 minggu ini.' },
+      { penjelasan: 'Sisa uang Kakak Rp850.000 minggu ini.' },
     ]);
     const { app } = appUji({ penyedia });
     const res = await request(app).post('/api/ai/explain').send(masukan);

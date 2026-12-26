@@ -1,5 +1,7 @@
 /**
- * Ringkasan laporan usaha (SDD 7.2, PRD CAT-06 dan CAT-07).
+ * Ringkasan uang masuk dan keluar usaha (SDD 7.2, PRD CAT-06 dan CAT-07).
+ * Ini arus kas, bukan untung-rugi: belanja stok untuk seminggu ikut terhitung di hari belinya.
+ * Untung jualan dihitung terpisah dari HPP di `untung.ts`.
  * Transaksi `pribadi` tidak pernah dihitung.
  */
 import type { Periode, Transaksi } from '../../schemas/catetin/data.js';
@@ -29,7 +31,8 @@ export interface Laporan extends Rentang {
   periode: Periode;
   pemasukan: number;
   pengeluaran: number;
-  labaBersih: number;
+  /** `pemasukan − pengeluaran`. Bukan laba. */
+  selisihKas: number;
   jumlahTransaksi: number;
   /** Maksimal 5, dikelompokkan per item, menurun. */
   pengeluaranTerbesar: PengeluaranItem[];
@@ -105,7 +108,7 @@ export function susunLaporan(
     ...rentang,
     pemasukan,
     pengeluaran,
-    labaBersih: pemasukan - pengeluaran,
+    selisihKas: pemasukan - pengeluaran,
     jumlahTransaksi: dipakai.length,
     pengeluaranTerbesar,
     perHari: [...perTanggal.values()],

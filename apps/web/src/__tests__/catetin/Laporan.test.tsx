@@ -1,8 +1,15 @@
-import { formatRupiah, susunLaporan, type Transaksi } from '@bantuin/shared';
-import { render, screen, within } from '@testing-library/react';
+import {
+  formatRupiah,
+  perkiraanUntung,
+  rekapPenjualan,
+  susunLaporan,
+  type Laporan,
+  type Transaksi,
+} from '@bantuin/shared';
+import { screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { IsiLaporan } from '../../routes/catetin/Laporan.js';
-import { PenyediaToast } from '../../components/umum/Toast.js';
+import { renderDiRute } from '../bantu.js';
 
 const t = (sebagian: Partial<Transaksi>): Transaksi => ({
   id: crypto.randomUUID(),
@@ -28,25 +35,24 @@ const transaksi = [
   t({ tipe: 'masuk', total: 999_000, tanggal: '2026-12-20' }), // minggu lalu
 ];
 
+function tampilkan(laporan: Laporan, daftar = transaksi, hpp = new Map<string, number>()) {
+  const untung = perkiraanUntung(rekapPenjualan(daftar, laporan, hpp));
+  renderDiRute(<IsiLaporan laporan={laporan} untung={untung} />);
+}
+
 describe('Laporan', () => {
   it('angka di layar sama dengan susunLaporan (pribadi tidak dihitung)', () => {
     const laporan = susunLaporan(transaksi, 'mingguan', '2026-12-27');
-    render(
-      <PenyediaToast>
-        <IsiLaporan laporan={laporan} />
-      </PenyediaToast>,
-    );
-    expect(screen.getByTestId('untung-bersih').textContent).toContain(
-      formatRupiah(laporan.labaBersih),
-    );
+    tampilkan(laporan);
+    expect(screen.getByTestId('sisa-uang').textContent).toContain(formatRupiah(laporan.selisihKas));
     expect(screen.getByTestId('total-masuk').textContent).toContain(
       formatRupiah(laporan.pemasukan),
     );
     expect(screen.getByTestId('total-keluar').textContent).toContain(
       formatRupiah(laporan.pengeluaran),
     );
-    expect(laporan.labaBersih).toBe(500_000);
-    expect(screen.getByText('Uang pribadi tidak dihitung.')).toBeInTheDocument();
+    expect(laporan.selisihKas).toBe(500_000);
+    expect(screen.getByText(/Uang pribadi tidak dihitung\./)).toBeInTheDocument();
 
     const terbesar = screen.getByRole('heading', { name: 'Pengeluaran terbesar' }).parentElement!;
     const baris = within(terbesar)
@@ -58,28 +64,39 @@ describe('Laporan', () => {
 
   it('grafik punya tabel alternatif dengan satu baris per hari', () => {
     const laporan = susunLaporan(transaksi, 'mingguan', '2026-12-27');
-    render(
-      <PenyediaToast>
-        <IsiLaporan laporan={laporan} />
-      </PenyediaToast>,
-    );
+    tampilkan(laporan);
     expect(screen.getByRole('img', { name: /Grafik batang/ })).toBeInTheDocument();
     const tabel = screen.getByRole('table', { hidden: true });
     expect(within(tabel).getAllByRole('row', { hidden: true })).toHaveLength(1 + 7);
   });
 
-  it('rugi ditampilkan sebagai Rugi bersih', () => {
-    const laporan = susunLaporan(
-      [t({ tipe: 'keluar', item: 'gula', total: 30_000, kategori: 'bahan' })],
-      'harian',
-      '2026-12-21',
+  it('belanja stok tidak disebut rugi: kas minus, untung tetap dari HPP', () => {
+    const daftar = [
+      t({ item: 'es teh', jumlah: 20, total: 100_000 }),
+      t({ tipe: 'keluar', item: 'gula 10 kg', total: 160_000, kategori: 'bahan' }),
+    ];
+    const laporan = susunLaporan(daftar, 'harian', '2026-12-21');
+    tampilkan(laporan, daftar, new Map([['es teh', 2_000]]));
+    expect(screen.getByText('Lebih banyak keluar')).toBeInTheDocument();
+    expect(screen.getByTestId('sisa-uang').textContent).toContain(formatRupiah(60_000));
+    expect(screen.getByText('Perkiraan untung jualan')).toBeInTheDocument();
+    expect(screen.getByTestId('perkiraan-untung').textContent).toBe(formatRupiah(60_000));
+    expect(screen.queryByText(/[Rr]ugi/)).not.toBeInTheDocument();
+  });
+
+  it('tanpa HPP untung tidak ditebak, ada ajakan menghitung modal', () => {
+    tampilkan(susunLaporan(transaksi, 'mingguan', '2026-12-27'));
+    expect(screen.getByTestId('perkiraan-untung')).toHaveTextContent('Belum ketahuan');
+    expect(screen.getByRole('link', { name: 'Hitung modal es teh' })).toHaveAttribute(
+      'href',
+      '/app/catetin/hpp?produk=es+teh',
     );
-    render(
-      <PenyediaToast>
-        <IsiLaporan laporan={laporan} />
-      </PenyediaToast>,
-    );
-    expect(screen.getByText('Rugi bersih')).toBeInTheDocument();
-    expect(screen.getByTestId('untung-bersih').textContent).toContain(formatRupiah(30_000));
+  });
+
+  it('harga di bawah modal ditampilkan sebagai perkiraan rugi', () => {
+    const daftar = [t({ item: 'es teh', jumlah: 10, total: 20_000 })];
+    tampilkan(susunLaporan(daftar, 'harian', '2026-12-21'), daftar, new Map([['es teh', 2_500]]));
+    expect(screen.getByText('Perkiraan rugi jualan')).toBeInTheDocument();
+    expect(screen.getByTestId('perkiraan-untung').textContent).toBe(formatRupiah(5_000));
   });
 });

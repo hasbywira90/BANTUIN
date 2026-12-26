@@ -6,11 +6,12 @@ import { GearIcon as Gear } from '@phosphor-icons/react/dist/csr/Gear';
 import { InfoIcon as Info } from '@phosphor-icons/react/dist/csr/Info';
 import { NotePencilIcon as NotePencil } from '@phosphor-icons/react/dist/csr/NotePencil';
 import { StorefrontIcon as Storefront } from '@phosphor-icons/react/dist/csr/Storefront';
-import { mingguBerjalan, susunLaporan, type HasilCekin } from '@bantuin/shared';
+import { mingguBerjalan, type HasilCekin } from '@bantuin/shared';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { lazy, Suspense, useState } from 'react';
 import { Link } from 'react-router';
-import { perluPengingatEkspor, pilihSaran } from '../../components/beranda/saran.js';
+import { isiTemuan, perluPengingatEkspor, pilihSaran } from '../../components/beranda/saran.js';
+import { labelSelisih, labelUntung } from '../../components/catetin/RingkasUang.js';
 import { DaftarRencana } from '../../components/cekin/DaftarRencana.js';
 import { KartuKondisi } from '../../components/cekin/KartuKondisi.js';
 import { Cilin } from '../../components/cilin/Cilin.js';
@@ -22,6 +23,7 @@ import { UbinModul } from '../../components/umum/UbinModul.js';
 import '../../components/beranda/beranda.css';
 import { db } from '../../db/db.js';
 import { eksporTerakhir, unduhEkspor } from '../../db/ekspor.js';
+import { muatKeuangan, muatTemuan } from '../../db/keuangan.js';
 import { cekinTerakhir } from '../../db/profil.js';
 import { useAksiTerdeteksi } from '../../hooks/useKemajuan.js';
 import { rupiah, tanggalPanjang } from '../../lib/format.js';
@@ -95,13 +97,18 @@ function SapaanPertama({ onSelesai }: { onSelesai: () => void }) {
 
 function RingkasanBeranda() {
   const data = useLiveQuery(async () => {
-    const [transaksi, cekin] = await Promise.all([db.transaksi.toArray(), cekinTerakhir()]);
+    const [transaksi, cekin, uang] = await Promise.all([
+      db.transaksi.toArray(),
+      cekinTerakhir(),
+      muatKeuangan('mingguan', hariIni()),
+    ]);
     const pertama = transaksi.reduce<string | null>(
       (min, t) => (min === null || t.dibuatPada < min ? t.dibuatPada : min),
       null,
     );
     return {
-      laporan: susunLaporan(transaksi, 'mingguan', hariIni()),
+      laporan: uang.laporan,
+      untung: uang.untung,
       cekin: cekin ?? null,
       dataPertama: pertama,
     };
@@ -109,6 +116,9 @@ function RingkasanBeranda() {
 
   if (!data) return null;
   const { laporan, cekin } = data;
+  // Untung hanya ditampilkan bila modalnya diketahui; selain itu sisa uang, dengan label jujur.
+  const { untung, tanpaHpp } = data.untung;
+  const angkaUtama = untung === null ? laporan.selisihKas : Math.round(untung);
   return (
     <div className="beranda">
       <section className="beranda-hero" aria-labelledby="judul-beranda">
@@ -135,10 +145,20 @@ function RingkasanBeranda() {
         {laporan.jumlahTransaksi > 0 ? (
           <dl className="statistik-minggu">
             <div className="stat stat-utama">
-              <dt>{laporan.labaBersih >= 0 ? 'Untung' : 'Rugi'} bersih minggu ini</dt>
-              <dd className="uang" data-testid="untung-minggu">
-                {rupiah(Math.abs(laporan.labaBersih))}
+              <dt>
+                {untung === null ? labelSelisih(angkaUtama) : labelUntung(angkaUtama)} minggu ini
+              </dt>
+              <dd
+                className={untung !== null && angkaUtama < 0 ? 'uang uang-rugi' : 'uang'}
+                data-testid="untung-minggu"
+              >
+                {rupiah(Math.abs(angkaUtama))}
               </dd>
+              {untung !== null && tanpaHpp.length > 0 && (
+                <span className="teks-kecil teks-muted">
+                  Belum termasuk {tanpaHpp.length} produk tanpa HPP
+                </span>
+              )}
               <Link className="tautan-panah" to="/app/catetin/laporan">
                 Lihat laporan
                 <ArrowRight size={16} weight="bold" aria-hidden="true" />
@@ -202,26 +222,29 @@ function RingkasanBeranda() {
 function SaranCilin({ cekin }: { cekin: HasilCekin | null }) {
   const terdeteksi = useAksiTerdeteksi();
   const minggu = cekin ? mingguBerjalan(cekin.dibuatPada.slice(0, 10), hariIni()) : 1;
-  const saran = pilihSaran(cekin?.rencana ?? null, terdeteksi, minggu);
+  const temuan = useLiveQuery(() => muatTemuan(hariIni()), []);
+  const saran = pilihSaran(cekin?.rencana ?? null, terdeteksi, minggu, temuan);
 
   const isi =
-    saran.jenis === 'cekin'
-      ? {
-          teks: 'Yuk cek kondisi usaha dulu, biar aku tahu harus bantu dari mana.',
-          ke: '/app/cekin',
-          aksi: 'Cek kondisi usahaku',
-        }
-      : saran.jenis === 'langkah'
+    saran.jenis === 'temuan'
+      ? isiTemuan(saran.temuan)
+      : saran.jenis === 'cekin'
         ? {
-            teks: `Hari ini kita mulai dari: ${saran.aksi.judul.toLowerCase()}, ya.`,
-            ke: saran.aksi.rute,
-            aksi: 'Mulai sekarang',
+            teks: 'Yuk cek kondisi usaha dulu, biar aku tahu harus bantu dari mana.',
+            ke: '/app/cekin',
+            aksi: 'Cek kondisi usahaku',
           }
-        : {
-            teks: 'Semua langkah rencana sudah beres. Hebat, Kak! Tetap catat penjualan tiap hari ya.',
-            ke: '/app/catetin',
-            aksi: 'Catat sekarang',
-          };
+        : saran.jenis === 'langkah'
+          ? {
+              teks: `Hari ini kita mulai dari: ${saran.aksi.judul.toLowerCase()}, ya.`,
+              ke: saran.aksi.rute,
+              aksi: 'Mulai sekarang',
+            }
+          : {
+              teks: 'Semua langkah rencana sudah beres. Hebat, Kak! Tetap catat penjualan tiap hari ya.',
+              ke: '/app/catetin',
+              aksi: 'Catat sekarang',
+            };
 
   return (
     <Kartu className="tumpuk kartu-saran" data-testid="saran-cilin">

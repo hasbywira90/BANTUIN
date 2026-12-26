@@ -38,7 +38,7 @@ describe('JendelaDemo (LAN-06, ADR-015)', () => {
       ),
     );
     expect(teks(screen.getByTestId('demo-keluar'))).toBe(formatRupiah(30_000).replace(/\s/g, ' '));
-    expect(teks(screen.getByTestId('demo-untung'))).toBe(formatRupiah(70_000).replace(/\s/g, ' '));
+    expect(teks(screen.getByTestId('demo-sisa'))).toBe(formatRupiah(70_000).replace(/\s/g, ' '));
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 

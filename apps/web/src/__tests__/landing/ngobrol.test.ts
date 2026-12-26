@@ -47,7 +47,7 @@ describe('teks statis landing dicocokkan dengan logika shared', () => {
     expect(p.hasil).toEqual([
       ['Masuk', formatRupiah(l.pemasukan)],
       ['Keluar', formatRupiah(l.pengeluaran)],
-      ['Untung', formatRupiah(l.labaBersih)],
+      ['Sisa uang', formatRupiah(l.selisihKas)],
     ]);
     expect(p.chat[1]![1]).toBe(DEMO_PARSE.masukan.teks);
   });

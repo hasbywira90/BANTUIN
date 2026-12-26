@@ -1,46 +1,23 @@
 import { ArrowRightIcon as ArrowRight } from '@phosphor-icons/react/dist/csr/ArrowRight';
-import { susunLaporan } from '@bantuin/shared';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Link } from 'react-router';
-import { db } from '../../db/db.js';
-import { rupiah } from '../../lib/format.js';
+import { muatKeuangan } from '../../db/keuangan.js';
 import { hariIni } from '../../lib/waktu.js';
 import { Kartu } from '../umum/Kartu.js';
+import { RingkasKas, RingkasUntung } from './RingkasUang.js';
 
 /**
- * Kolom samping halaman Catat di layar lebar: angka hari ini dari `susunLaporan` (bukan AI),
+ * Kolom samping halaman Catat di layar lebar: angka hari ini dari `muatKeuangan` (bukan AI),
  * diperbarui langsung setiap transaksi tersimpan.
  */
 export function RingkasanHariIni() {
-  const laporan = useLiveQuery(
-    async () => susunLaporan(await db.transaksi.toArray(), 'harian', hariIni()),
-    [],
-  );
-  if (!laporan) return null;
-  const rugi = laporan.labaBersih < 0;
+  const data = useLiveQuery(() => muatKeuangan('harian', hariIni()), []);
+  if (!data) return null;
   return (
     <Kartu className="tumpuk ringkasan-hari-ini">
       <p className="label-mono">HARI INI</p>
-      <div className="tumpuk-rapat">
-        <span className="teks-kecil teks-muted">{rugi ? 'Rugi bersih' : 'Untung bersih'}</span>
-        <strong className={rugi ? 'angka-besar angka-rugi' : 'angka-besar'}>
-          {rupiah(Math.abs(laporan.labaBersih))}
-        </strong>
-      </div>
-      <dl className="ringkasan-hari-baris">
-        <div>
-          <dt>Masuk</dt>
-          <dd className="uang">{rupiah(laporan.pemasukan)}</dd>
-        </div>
-        <div>
-          <dt>Keluar</dt>
-          <dd className="uang">{rupiah(laporan.pengeluaran)}</dd>
-        </div>
-        <div>
-          <dt>Transaksi</dt>
-          <dd>{laporan.jumlahTransaksi}</dd>
-        </div>
-      </dl>
+      <RingkasUntung untung={data.untung} />
+      <RingkasKas laporan={data.laporan} />
       <div className="tumpuk-rapat">
         <Link className="tautan-panah" to="/app/catetin/laporan">
           Lihat laporan

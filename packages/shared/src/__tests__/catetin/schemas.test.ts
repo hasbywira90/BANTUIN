@@ -76,7 +76,7 @@ describe('3.3 explain', () => {
     });
     lolos(ExplainReq, {
       jenis: 'laporan',
-      angka: { pemasukan: 520000, pengeluaran: 122000, labaBersih: 398000, jumlahHari: 7 },
+      angka: { pemasukan: 520000, pengeluaran: 122000, selisihKas: 398000, jumlahHari: 7 },
       konteks: { periode: 'mingguan' },
     });
     const banyak = Object.fromEntries(Array.from({ length: 21 }, (_, i) => [`a${i}`, i]));

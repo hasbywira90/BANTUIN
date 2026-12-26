@@ -45,7 +45,7 @@ async function simpanHppEsTeh(page: Page, hppPerUnit: number) {
   );
 }
 
-test('Tutup Toko: catat → untung hari ini → promo WA besok → Salin → tutup (mode demo)', async ({
+test('Tutup Toko: catat → sisa uang hari ini → promo WA besok → Salin → tutup (mode demo)', async ({
   page,
   context,
 }) => {
@@ -61,7 +61,8 @@ test('Tutup Toko: catat → untung hari ini → promo WA besok → Salin → tut
   await expect(page.getByText('Belum ada penjualan tercatat hari ini.')).toBeVisible();
 
   await catatContoh(page);
-  await expect(page.getByTestId('untung-hari-ini')).toHaveText(/70\.000/);
+  await expect(page.getByTestId('sisa-uang')).toHaveText(/70\.000/);
+  await expect(page.getByTestId('perkiraan-untung')).toHaveText('Belum ketahuan');
   await expect(page.getByTestId('produk-andalan')).toContainText('es teh');
 
   await page.getByRole('button', { name: 'Bikin teks promo WA' }).click();
@@ -82,6 +83,9 @@ test('Promo Aman: dengan HPP, diskon 10% → teks demo Rp4.500', async ({ page }
   await catatContoh(page);
   await simpanHppEsTeh(page, 2000);
   await page.reload(); // ditulis di luar Dexie, jadi muat ulang agar terbaca
+
+  // 100.000 − 20 × 2.000: belanja gula 30.000 tidak ikut mengurangi untung.
+  await expect(page.getByTestId('perkiraan-untung')).toHaveText(/60\.000/);
 
   const promo = page.getByTestId('promo-aman');
   await expect(promo.getByTestId('batas-promo')).toContainText('Modal per produk');

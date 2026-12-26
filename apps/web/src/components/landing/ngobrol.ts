@@ -42,7 +42,7 @@ export const PASANGAN_NGOBROL: readonly PasanganNgobrol[] = [
     hasil: [
       ['Masuk', `Rp${NBSP}100.000`],
       ['Keluar', `Rp${NBSP}30.000`],
-      ['Untung', `Rp${NBSP}70.000`],
+      ['Sisa uang', `Rp${NBSP}70.000`],
     ],
     catatan: 'Angka dihitung kode, bukan AI.',
   },

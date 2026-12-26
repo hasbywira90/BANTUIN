@@ -139,9 +139,9 @@ export function TabCatetin() {
               </dd>
             </div>
             <div className="demo-untung">
-              <dt>Untung</dt>
+              <dt>Sisa uang</dt>
               <dd>
-                <AngkaAnimasi nilai={harian.labaBersih} testId="demo-untung" />
+                <AngkaAnimasi nilai={harian.selisihKas} testId="demo-sisa" />
               </dd>
             </div>
           </dl>

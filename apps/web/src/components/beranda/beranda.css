@@ -80,6 +80,9 @@
     color: var(--green-700);
     letter-spacing: -0.02em;
   }
+  & .uang-rugi {
+    color: var(--danger-fg);
+  }
 }
 
 .stat-masuk {

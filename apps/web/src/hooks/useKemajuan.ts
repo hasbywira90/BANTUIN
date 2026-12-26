@@ -16,7 +16,11 @@ export async function kumpulkanFakta(): Promise<FaktaKemajuan> {
   const produkBerHpp = new Set(hpp.map((h) => h.produkId));
   const adaKonten = (jenis: string) => konten.some((k) => k.jenis === jenis);
   return {
-    adaTransaksi: transaksi.length > 0,
+    hariPenjualanTercatat: new Set(
+      transaksi
+        .filter((t) => t.tipe === 'masuk' && t.kategori === 'penjualan' && !t.pribadi)
+        .map((t) => t.tanggal),
+    ).size,
     adaTransaksiChat: transaksi.some((t) => t.sumber === 'chat'),
     adaTransaksiPribadi: transaksi.some((t) => t.pribadi),
     adaHpp: hpp.length > 0,
