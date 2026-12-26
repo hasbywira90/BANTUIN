@@ -12,6 +12,22 @@ const terverifikasi: EntriKb = {
   sumber: [{ judul: 'OSS', url: 'https://oss.go.id', diverifikasiPada: '2026-12-20' }],
 };
 
+/** Contoh yang belum diisi; sengaja tidak memakai KB asli agar uji tetap berlaku setelah KB diisi. */
+const belumDiisi: EntriKb = {
+  ...terverifikasi,
+  id: 'kur-uji',
+  tujuan: 'kur',
+  ringkasan: '[ISI dari sumber resmi]',
+};
+
+/** Draf lengkap yang tanggal verifikasinya belum diisi tim. */
+const draf: EntriKb = {
+  ...terverifikasi,
+  id: 'pirt-uji',
+  tujuan: 'pirt',
+  sumber: [{ ...terverifikasi.sumber[0]!, diverifikasiPada: '2026-12-DD' }],
+};
+
 describe('KB Siapin', () => {
   it('semua berkas KB lolos skema', () => {
     expect(muatKb().length).toBeGreaterThan(0);
@@ -22,21 +38,21 @@ describe('KB Siapin', () => {
       expect(entriTerverifikasi(e)).toBe(false);
     }
     expect(entriTerverifikasi(terverifikasi)).toBe(true);
-    expect(
-      entriTerverifikasi({
-        ...terverifikasi,
-        sumber: [{ ...terverifikasi.sumber[0]!, diverifikasiPada: '2026-12-DD' }],
-      }),
-    ).toBe(false);
+    expect(entriTerverifikasi(belumDiisi)).toBe(false);
+    expect(entriTerverifikasi(draf)).toBe(false);
     expect(entriTerverifikasi({ ...terverifikasi, dokumen: [] })).toBe(false);
   });
 
   it('produksi hanya menampilkan entri terverifikasi; pengembangan menampilkan contoh berlabel', () => {
-    const kb = [terverifikasi, ...muatKb()];
+    const kb = [terverifikasi, belumDiisi, draf];
     expect(entriTampil(kb, { pengembangan: false }).map((e) => e.id)).toEqual(['nib-uji']);
     const dev = entriTampil(kb, { pengembangan: true });
     expect(dev.length).toBe(kb.length);
     expect(dev.filter((e) => !e.terverifikasi).length).toBe(kb.length - 1);
+  });
+
+  it('isi KB tidak menjanjikan persetujuan dan tidak menyebut skor kelayakan (SIA-06)', () => {
+    expect(JSON.stringify(muatKb())).not.toMatch(/skor kelayakan|pasti (cair|disetujui)|dijamin/i);
   });
 
   it('tidak ada entri halal yang tampil di produksi tanpa verifikasi', () => {

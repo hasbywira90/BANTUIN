@@ -1,13 +1,22 @@
 import { muatKb, type EntriKb } from '@bantuin/shared';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { panduanPerTujuan } from '../../components/siapin/kb.js';
 import { db } from '../../db/db.js';
 import { Checklist } from '../../routes/siapin/Checklist.js';
 import { kosongkanDb, renderDiRute } from '../bantu.js';
 
-beforeEach(kosongkanDb);
+/** Bawaan memakai KB asli; uji tertentu menggantinya agar tidak bergantung pada isi KB. */
+vi.mock('@bantuin/shared', async (impor) => {
+  const asli = await impor<typeof import('@bantuin/shared')>();
+  return { ...asli, muatKb: vi.fn(asli.muatKb) };
+});
+
+beforeEach(async () => {
+  vi.mocked(muatKb).mockReset();
+  await kosongkanDb();
+});
 
 const terverifikasi: EntriKb = {
   id: 'nib-uji',
@@ -22,24 +31,34 @@ const terverifikasi: EntriKb = {
   sumber: [{ judul: 'OSS', url: 'https://oss.go.id', diverifikasiPada: '2026-12-20' }],
 };
 
+const belumDiisi: EntriKb = { ...terverifikasi, id: 'kur-uji', tujuan: 'kur', ringkasan: '[ISI]' };
+
+/** Draf lengkap yang tanggal verifikasinya belum diisi tim. */
+const draf: EntriKb = {
+  ...terverifikasi,
+  id: 'nib-draf',
+  sumber: [{ ...terverifikasi.sumber[0]!, diverifikasiPada: '2026-12-DD' }],
+};
+
 describe('KB Siapin di klien', () => {
   it('produksi: entri berpenanda tidak tampil, tujuan tanpa entri tidak tampil', () => {
-    expect(panduanPerTujuan(false, muatKb())).toEqual([]);
-    const p = panduanPerTujuan(false, [terverifikasi, ...muatKb()]);
+    expect(panduanPerTujuan(false, [belumDiisi, draf])).toEqual([]);
+    const p = panduanPerTujuan(false, [terverifikasi, belumDiisi]);
     expect(p.map((x) => x.tujuan)).toEqual(['nib']);
     expect(p[0]?.contoh).toBe(false);
   });
 
   it('pengembangan: entri contoh tampil dengan penanda contoh', () => {
-    const p = panduanPerTujuan(true, muatKb());
-    expect(p.length).toBeGreaterThan(0);
+    const p = panduanPerTujuan(true, [draf, belumDiisi]);
+    expect(p.map((x) => x.tujuan)).toEqual(['nib', 'kur']);
     expect(p.every((x) => x.contoh)).toBe(true);
-    expect(p.some((x) => x.tujuan === 'halal')).toBe(false);
+    expect(panduanPerTujuan(true).some((x) => x.tujuan === 'halal')).toBe(false);
   });
 });
 
 describe('Checklist Siapin', () => {
   it('status dokumen tersimpan dan persentase kesiapan berubah', async () => {
+    vi.mocked(muatKb).mockReturnValue([draf]);
     renderDiRute(<Checklist />, '/app/siapin/nib', '/app/siapin/:tujuan');
     expect(screen.getByRole('heading', { name: 'NIB' })).toBeInTheDocument();
     expect(screen.getByText('Contoh, belum diverifikasi')).toBeInTheDocument();

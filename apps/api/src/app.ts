@@ -5,7 +5,7 @@ import express, { type Express } from 'express';
 import helmet from 'helmet';
 import type { AIProvider } from './ai/provider.js';
 import type { Konfigurasi } from './konfigurasi.js';
-import { muatKb, type EntriKb } from '@bantuin/shared';
+import { entriTampil, muatKb, type EntriKb } from '@bantuin/shared';
 import { AnggaranHarian } from './middleware/anggaran.js';
 import { BATAS_AI_PER_MENIT, BATAS_API_PER_MENIT, batasLaju } from './middleware/batas-laju.js';
 import { jalurTidakDikenal, penanganGalat } from './middleware/galat.js';
@@ -75,7 +75,8 @@ export function createApp(deps: DepsApp): Express {
         modeDemo: konfigurasi.modeDemo,
         anggaran: new AnggaranHarian(konfigurasi.anggaranHarian, deps.sekarang),
       },
-      deps.kb ?? muatKb(),
+      // Di produksi, draf yang belum diverifikasi tim tidak boleh jadi bahan jawaban (ADR-017).
+      entriTampil(deps.kb ?? muatKb(), { pengembangan: !konfigurasi.produksi }),
     ),
   );
   app.use('/api', jalurTidakDikenal);

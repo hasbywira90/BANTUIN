@@ -3,16 +3,54 @@
     "id": "kur-dasar",
     "tujuan": "kur",
     "judul": "Mengajukan KUR",
-    "ringkasan": "[ISI dari sumber resmi]",
-    "langkah": ["[ISI dari sumber resmi]"],
-    "dokumen": [{ "id": "[ISI id dokumen]", "nama": "[ISI dari sumber resmi]" }],
-    "sumber": [
+    "ringkasan": "KUR (Kredit Usaha Rakyat) adalah pinjaman modal kerja atau investasi untuk usaha yang produktif dan layak, tapi agunan tambahannya belum ada atau belum cukup. Panduan ini memakai syarat dari Bank Mandiri. Bank lain bisa berbeda.",
+    "langkah": [
+      "Pastikan usaha sudah berjalan paling singkat 6 bulan.",
+      "Kalau usahanya belum 6 bulan, tanyakan KUR Super Mikro. Syaratnya salah satu dari ini: mengikuti pendampingan, mengikuti pelatihan kewirausahaan atau pelatihan lain, tergabung dalam kelompok usaha, atau punya anggota keluarga yang sudah punya usaha produktif.",
+      "Pastikan usia minimal 21 tahun atau sudah menikah.",
+      "Pastikan belum pernah menerima kredit komersial dengan plafon di atas Rp20 juta. Ada pengecualian, misalnya kredit konsumsi rumah tangga dan pinjaman dari layanan pendanaan digital. Tanyakan ke bank kalau pernah punya kredit.",
+      "Siapkan dokumen sesuai checklist.",
+      "Hubungi kantor cabang atau unit mikro bank terdekat untuk mengajukan. Tanyakan juga soal biayanya.",
+      "Bank akan mengecek riwayat kredit lewat SLIK. SLIK bukan daftar hitam dan bukan satu-satunya dasar keputusan."
+    ],
+    "dokumen": [
       {
-        "judul": "[nama halaman resmi]",
-        "url": "[URL resmi, diverifikasi]",
-        "diverifikasiPada": "2026-12-DD"
+        "id": "nib",
+        "nama": "NIB atau Surat Keterangan Usaha (SKU)"
+      },
+      {
+        "id": "ktp",
+        "nama": "e-KTP atau surat keterangan pembuatan e-KTP"
+      },
+      {
+        "id": "kk",
+        "nama": "Fotokopi Kartu Keluarga"
+      },
+      {
+        "id": "nikah-cerai",
+        "nama": "Fotokopi surat nikah atau cerai (kalau sudah menikah atau cerai)"
+      },
+      {
+        "id": "npwp",
+        "nama": "NPWP (kalau pinjaman di atas Rp50 juta)"
+      },
+      {
+        "id": "bpjs-tk",
+        "nama": "Kepesertaan BPJS Ketenagakerjaan (khusus KUR Kecil dan KUR Khusus di atas Rp100 juta)"
       }
     ],
-    "catatan": "Persyaratan dapat berubah. Periksa ulang di situs resmi."
+    "sumber": [
+      {
+        "judul": "Bank Mandiri: Kredit Usaha Rakyat (KUR)",
+        "url": "https://www.bankmandiri.co.id/kur-kum-mandiri",
+        "diverifikasiPada": "2026-12-26"
+      },
+      {
+        "judul": "OJK: Layanan Informasi Debitur (iDebku)",
+        "url": "https://idebku.ojk.go.id/Public/HomePage",
+        "diverifikasiPada": "2026-12-26"
+      }
+    ],
+    "catatan": "Halaman Bank Mandiri menulis periode program sampai 31 Desember 2026, jadi pastikan dulu programnya masih berjalan. Keputusan ada di bank, dan BANTUIN tidak menjamin pengajuan disetujui. Persyaratan dapat berubah. Periksa ulang di situs resmi atau kantor bank."
   }
 ]
