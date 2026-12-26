@@ -1,8 +1,8 @@
 import { ReactLenis } from 'lenis/react';
 import 'lenis/dist/lenis.css';
 import type { ReactNode } from 'react';
+import { lenisLanding } from '../../hooks/useGulirLanding.js';
 import { useGerakDikurangi } from '../../hooks/useMediaQuery.js';
-import { OFFSET_KEPALA } from '../../hooks/useGulirLanding.js';
 
 /**
  * Kehalusan gulir roda/touchpad: makin kecil makin "meluncur". 0,1 (bawaan Lenis) terasa nyaris
@@ -19,12 +19,13 @@ export function LandingLayout({ children }: { children: ReactNode }) {
   if (kurangiGerak) return <>{children}</>;
   return (
     <ReactLenis
+      ref={lenisLanding}
       root
       options={{
         lerp: LERP_LANDING,
         smoothWheel: true,
         syncTouch: false,
-        anchors: { offset: OFFSET_KEPALA },
+        anchors: true,
         // Panel demo yang bisa digulir bergulir sendiri; bila isinya pendek atau sudah mentok,
         // roda mouse menggulir halaman (bukan macet seperti dengan data-lenis-prevent).
         allowNestedScroll: true,

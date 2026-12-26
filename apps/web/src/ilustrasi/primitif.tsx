@@ -135,12 +135,17 @@ export function Kios({ x, w = 110, papan }: Posisi & { w?: number; papan: string
   );
 }
 
-export function Gerobak({ x }: Posisi) {
+export function Gerobak({ x, papan }: Posisi & { papan?: string }) {
   return (
     <g>
       <path d={`M${x} ${TANAH - 70}a46 30 0 0 1 92 0z`} className="il-g il-oranye" />
       <path d={`M${x + 46} ${TANAH - 70}v62`} className="il-g" />
       <rect x={x + 6} y={TANAH - 44} width="80" height="26" rx="3" className="il-g il-p" />
+      {papan && (
+        <text x={x + 46} y={TANAH - 27} textAnchor="middle" className="il-papan">
+          {papan}
+        </text>
+      )}
       <circle cx={x + 22} cy={TANAH - 8} r="9" className="il-g il-p" />
       <circle cx={x + 70} cy={TANAH - 8} r="9" className="il-g il-p" />
       <path d={`M${x + 86} ${TANAH - 34}h14`} className="il-g" />

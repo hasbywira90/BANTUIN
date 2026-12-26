@@ -128,7 +128,7 @@ export function JalanCilin({ varian }: { varian: 'latar' | 'panorama' }) {
       <Lapisan nama="usaha">
         <Ruko x={130} w={170} h={190} papan="Kopi Pak Dedi" aktif />
         <Kios x={312} papan="Pulsa" />
-        <Gerobak x={436} />
+        <Gerobak x={436} papan="Es Teh" />
         <Warung x={545} papan="Dimsum Bu Rina" aktif />
         <Ruko x={748} w={130} h={150} papan="Kelontong" />
         <Ruko x={892} w={170} h={175} papan="Baju Kak Sinta" aktif />
@@ -143,7 +143,7 @@ export function JalanCilin({ varian }: { varian: 'latar' | 'panorama' }) {
       </Lapisan>
       {penuh && (
         <Lapisan nama="tokoh">
-          <Pembeli x={500} />
+          <Pembeli x={534} />
           <Pembeli x={1150} />
           <g>
             <image href={cilinSenang} x="690" y="276" width="96" height="96" />

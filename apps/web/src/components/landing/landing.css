@@ -7,6 +7,7 @@
   font-weight: 500;
   font-size: 1.125rem;
   line-height: 1.6;
+  text-wrap: pretty;
   overflow-x: clip;
 }
 @media (min-width: 1024px) {
@@ -24,10 +25,15 @@ html:has(.landing) {
   margin-inline: auto;
 }
 
+/* Tombol seukuran di aplikasi, walau teks landing lebih besar. */
+.landing .tombol {
+  font-size: var(--fs-badan);
+}
+
 .lewati-landing {
   position: absolute;
   left: var(--s-4);
-  top: -80px;
+  bottom: 100%;
   z-index: 60;
   padding: var(--s-2) var(--s-4);
   border-radius: var(--r-pill);
@@ -37,6 +43,7 @@ html:has(.landing) {
 
   &:focus {
     top: var(--s-2);
+    bottom: auto;
   }
 }
 
@@ -76,6 +83,10 @@ html:has(.landing) {
   gap: var(--s-3);
   min-height: 56px;
   padding: 6px 6px 6px var(--s-4);
+
+  & .logotype {
+    min-height: var(--sentuh);
+  }
 }
 .logotype {
   display: inline-flex;
@@ -102,7 +113,7 @@ html:has(.landing) {
   display: none;
   margin-inline: auto;
   gap: var(--s-1);
-  padding: 4px;
+  padding-inline: var(--s-1);
   border-radius: var(--r-pill);
 
   & a {
@@ -110,7 +121,7 @@ html:has(.landing) {
     z-index: 1;
     display: inline-flex;
     align-items: center;
-    min-height: 36px;
+    min-height: var(--sentuh);
     padding-inline: var(--s-4);
     border-radius: var(--r-pill);
     color: var(--ink);
@@ -294,6 +305,11 @@ html:has(.landing) {
   --pudar: clamp(48px, 8vw, 96px);
   padding-block: clamp(48px, 8vw, 96px);
 }
+/* Dilewati browser sampai gilirannya ditata (`useTataBertahap`) atau sampai didekati pengguna. */
+.landing :is(.demo-bagian ~ *, .footer-landing):not([data-tertata]) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1000px;
+}
 /* Pergantian krem ↔ putih memudar halus, tanpa garis tegas. */
 .bagian-putih {
   background: linear-gradient(
@@ -323,40 +339,61 @@ html:has(.landing) {
 }
 
 /* ---------- Hero ---------- */
+/* Teks lebih dulu, warung di bawahnya. Mulai 900 px keduanya bersebelahan. */
 .hero {
-  position: relative;
-  isolation: isolate;
-  padding-block: clamp(40px, 8vw, 88px) clamp(120px, 16vw, 200px);
+  padding-block: var(--s-5) var(--s-6);
   text-align: center;
 }
-.hero-latar {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  min-height: 100%;
-  opacity: 0.35;
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 70%, transparent 100%);
-  pointer-events: none;
-
-  & svg {
-    width: 100%;
-    height: 100%;
-  }
-}
 .hero-isi {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--s-3);
+}
+.hero-teks {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--s-5);
-  position: relative;
+  gap: var(--s-4);
 
-  &::before {
-    content: '';
-    position: absolute;
-    inset: -56px -16%;
-    z-index: -1;
-    background: radial-gradient(closest-side, var(--cream) 72%, transparent);
+  & .eyebrow {
+    align-self: center;
   }
+}
+/* Rasionya sama dengan poster, jadi tidak ada yang bergeser saat gambar atau 3D datang. */
+.toko {
+  position: relative;
+  isolation: isolate;
+  width: min(100vw, 560px);
+  aspect-ratio: 6 / 5;
+  /* Di HP selebar layar, melewati tepi wadah. */
+  margin-inline: -100%;
+
+  & > :is(img, canvas) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  /* Selama pudar silang keduanya dijumlahkan, jadi bayangan tanahnya tidak menebal di tengah. */
+  & > canvas {
+    opacity: 0;
+    mix-blend-mode: plus-lighter;
+    pointer-events: none;
+  }
+  &[data-hidup] > canvas {
+    opacity: 1;
+    mix-blend-mode: normal;
+  }
+  /* Bukan `visibility`: keterangan gambarnya tetap dibacakan saat 3D menggantikannya. */
+  &[data-hidup] > img {
+    opacity: 0;
+  }
+}
+.toko-jeda {
+  position: absolute;
+  right: 5%;
+  bottom: 3%;
 }
 .judul-hero {
   font-size: clamp(2.25rem, 1.5rem + 3.2vw, 3.75rem);
@@ -365,55 +402,161 @@ html:has(.landing) {
   word-spacing: 0.06em;
   font-weight: 800;
   text-wrap: balance;
+  overflow-wrap: anywhere;
   /* Tinggi tetap dua baris agar tidak menggeser tata letak sebelum font termuat. */
   min-height: 2.16em;
+  margin-bottom: var(--s-2);
 
   & > .judul-hero-tekan {
     display: block;
     color: var(--green-700);
   }
+  & em {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    font-style: normal;
+  }
   &:focus {
     outline: none;
   }
 }
-.hero-kalimat {
-  max-width: 36rem;
-  font-size: 1.125rem;
-  color: var(--ink);
+.coretan {
+  position: absolute;
+  left: 0;
+  bottom: -0.19em;
+  width: 100%;
+  height: 0.24em;
+  pointer-events: none;
 }
+.hero-kalimat {
+  max-width: 31rem;
+  font-size: 1.125rem;
+  text-wrap: balance;
+
+  /* "untung-rugi" tidak terpenggal di tanda hubungnya. */
+  & span {
+    white-space: nowrap;
+  }
+}
+/* Dua tombol berdampingan; membungkus ke baris baru bila tidak muat. Dipakai juga CTA akhir. */
 .hero-aksi {
   display: flex;
-  flex-direction: column;
-  gap: var(--s-3);
-  width: 100%;
+  flex-wrap: wrap;
   justify-content: center;
+  gap: var(--s-2);
+  width: 100%;
 
   & .tombol {
-    width: 100%;
+    flex: 1 1 auto;
+    padding-inline: var(--s-3);
   }
 }
-@media (min-width: 600px) {
-  .hero-aksi {
-    flex-direction: row;
+/* HP sempit: judul tetap dua baris dan kedua tombol tetap berdampingan. Dalam rem, jadi tetap ikut
+   membesar saat pengguna memperbesar teks. */
+@media (width < 390px) {
+  .judul-hero {
+    font-size: 2.1rem;
   }
-  .hero-aksi .tombol {
-    width: auto;
+  .hero-aksi svg {
+    display: none;
+  }
+}
+@media (width < 360px) {
+  .judul-hero {
+    font-size: 1.8rem;
+  }
+  .hero-isi .eyebrow {
+    letter-spacing: 0.08em;
+  }
+  .landing .hero-aksi .tombol {
+    padding-inline: var(--s-2);
   }
 }
 .hero-catatan {
   color: var(--ink-muted);
+  text-align: center;
+  text-wrap: balance;
+
+  /* Sebaris dengan teks, supaya gembok tetap menempel saat kalimat turun baris. */
+  & svg {
+    display: inline;
+    margin-inline-end: var(--s-2);
+    vertical-align: -0.125em;
+  }
+}
+@media (min-width: 600px) {
+  .hero-teks {
+    gap: var(--s-5);
+  }
+  .hero-aksi {
+    gap: var(--s-3);
+  }
+  .hero-aksi .tombol {
+    flex: none;
+    padding-inline: var(--s-6);
+  }
+}
+@media (min-width: 900px) {
+  .hero {
+    text-align: left;
+  }
+  .hero-isi {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    align-items: center;
+    gap: var(--s-4);
+  }
+  .hero-teks {
+    align-items: flex-start;
+
+    & .eyebrow {
+      align-self: flex-start;
+    }
+  }
+  .hero .hero-aksi {
+    justify-content: flex-start;
+  }
+  .hero .hero-catatan {
+    text-align: left;
+  }
+  .judul-hero {
+    font-size: clamp(2.5rem, 0.9rem + 2.9vw, 3.5rem);
+  }
+  /* Melewati tepi kanan wadah sejauh sisa layarnya, supaya warung tampil sebagai gambar utama. */
+  .toko {
+    --luber: clamp(0px, (100vw - 1200px) / 2, 130px);
+    width: calc(100% + var(--luber));
+    margin-inline: 0;
+    justify-self: start;
+  }
+}
+
+/* ---------- Gerobak es teh (Lapak) ---------- */
+/* Dipakai di atas alur. `--jalan` = jarak tempuh dalam kali lebar gerobak. */
+.lapak {
+  overflow: visible;
+}
+.lapak-papan {
+  font-weight: 800;
+  text-anchor: middle;
+  fill: var(--ink-muted);
+  stroke: none;
 }
 
 /* ---------- Demo ---------- */
-.demo-bagian {
-  position: relative;
-  z-index: 2;
-  margin-top: calc(-1 * clamp(80px, 12vw, 160px));
-  padding-bottom: clamp(48px, 8vw, 96px);
+.demo-bagian:focus {
+  outline: none;
 }
 .demo-wadah {
+  /* Tinggi jendela demo saat pertama tampil, dipesan sebelum isinya termuat. */
+  --tinggi-demo: 890px;
   max-width: 1120px;
   margin-inline: auto;
+}
+@media (min-width: 768px) {
+  .demo-wadah {
+    --tinggi-demo: 645px;
+  }
 }
 .jendela-demo {
   background: var(--surface);
@@ -497,30 +640,44 @@ html:has(.landing) {
 }
 .demo-isi {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 @media (min-width: 768px) {
   .demo-isi {
-    grid-template-columns: 1.5fr 1fr;
-    height: 440px;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    height: 490px;
   }
+}
+/* Tab yang masih diunduh memesan tempat, supaya bagian di bawahnya tidak melompat. */
+.demo-tunggu {
+  place-content: center;
+  min-height: 490px;
+  margin: 0;
+  padding: var(--s-4);
 }
 .demo-chat {
   display: flex;
   flex-direction: column;
   min-width: 0;
-}
-.demo-chat {
   min-height: 0;
-  /* Tinggi chat mengikuti panel Hasil, bukan sebaliknya. */
-  contain: size;
 }
 .demo-pesan {
-  flex: 1;
-  min-height: 220px;
-  overflow-y: auto;
+  /* Di ponsel, pesan dan draf ikut menentukan tinggi sebelum panel hasil. */
+  min-height: calc(4 * var(--lh-badan) + var(--s-8));
+
+  /* Jarak di bawah pesan terbaru saat panel digulir ke sana. */
+  & > :last-child {
+    scroll-margin-bottom: var(--s-4);
+  }
+
+  @media (min-width: 768px) {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
 }
 .demo-chip {
-  mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - var(--s-4)), transparent);
   display: flex;
   gap: var(--s-2);
   padding: var(--s-2) var(--s-4) var(--s-3);
@@ -528,6 +685,14 @@ html:has(.landing) {
   border-top: 1px solid var(--line);
   background: var(--cream);
   scrollbar-width: none;
+
+  & .chip {
+    max-width: 100%;
+    white-space: normal;
+    text-wrap: balance;
+    padding-block: var(--s-1);
+    line-height: var(--lh-kecil);
+  }
 }
 .demo-hasil {
   padding: var(--s-4);
@@ -544,7 +709,8 @@ html:has(.landing) {
     margin: 0;
   }
   & .grafik {
-    max-width: 160px;
+    /* Label hari jadi 12 px, sama dengan teks terkecil di token. */
+    max-width: 240px;
   }
 }
 @media (min-width: 768px) {
@@ -558,6 +724,22 @@ html:has(.landing) {
   flex-direction: column;
   gap: var(--s-3);
   max-width: 100%;
+  container-type: inline-size;
+
+  & > .uang {
+    white-space: normal;
+  }
+}
+@container (width < 19rem) {
+  .demo-konfirmasi .baris-transaksi {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'ikon isi'
+      'ikon total';
+  }
+  .demo-konfirmasi .baris-transaksi-total {
+    justify-self: start;
+  }
 }
 .demo-hari {
   font-weight: 700;
@@ -569,6 +751,7 @@ html:has(.landing) {
 
   & > div {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     padding: var(--s-2) 0;
     border-bottom: 1px solid var(--line);
@@ -591,6 +774,7 @@ html:has(.landing) {
   display: grid;
   gap: var(--s-2);
   margin: 0;
+  min-width: 0;
   max-width: 100%;
 }
 .demo-persen {
@@ -667,11 +851,14 @@ html:has(.landing) {
     padding-left: var(--s-3);
   }
 }
+/* Di ponsel hanya kertas catatan yang berserak, sebagai pembuka; mulai 600 px mengelilingi HP. */
 .masalah-gambar {
+  order: -1;
   position: relative;
-  display: grid;
-  place-items: center;
-  min-height: 360px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-4);
 }
 .mockup-hp {
   display: none;
@@ -703,13 +890,7 @@ html:has(.landing) {
   font-size: var(--fs-kecil);
   font-weight: 600;
 }
-@media (min-width: 600px) {
-  .mockup-hp {
-    display: block;
-  }
-}
-.kertas-melayang {
-  position: absolute;
+.kertas {
   max-width: 150px;
   padding: var(--s-2) var(--s-3);
   background: #fffdf5;
@@ -719,44 +900,77 @@ html:has(.landing) {
   line-height: 1.3;
   font-weight: 600;
   color: var(--ink-muted);
-  animation: melayang 6s ease-in-out infinite;
-  animation-delay: calc(var(--i) * -1.4s);
 
   &:nth-of-type(1) {
-    top: 6%;
-    left: 0;
     rotate: -6deg;
   }
   &:nth-of-type(2) {
-    top: 20%;
-    right: 0;
     rotate: 5deg;
   }
   &:nth-of-type(3) {
-    bottom: 22%;
-    left: 2%;
     rotate: 4deg;
   }
   &:nth-of-type(4) {
-    bottom: 6%;
-    right: 4%;
     rotate: -4deg;
   }
 }
-@keyframes melayang {
-  50% {
-    transform: translateY(4px);
+@media (min-width: 600px) {
+  .masalah-gambar {
+    order: 0;
+    display: grid;
+    place-items: center;
+    min-height: 360px;
+  }
+  .mockup-hp {
+    display: block;
+  }
+  .kertas {
+    position: absolute;
+
+    &:nth-of-type(1) {
+      top: 6%;
+      left: 0;
+    }
+    &:nth-of-type(2) {
+      top: 20%;
+      right: 0;
+    }
+    &:nth-of-type(3) {
+      bottom: 22%;
+      left: 2%;
+    }
+    &:nth-of-type(4) {
+      bottom: 6%;
+      right: 4%;
+    }
+  }
+}
+/* Kolom sempit: kertas pindah ke atas dan bawah HP, supaya tulisan di layarnya tidak tertutup. */
+@media (900px <= width < 1200px) {
+  .masalah-gambar {
+    padding-block: var(--s-16);
+  }
+  .kertas {
+    &:nth-of-type(1) {
+      top: 0;
+    }
+    &:nth-of-type(2) {
+      top: var(--s-2);
+    }
+    &:nth-of-type(3) {
+      bottom: var(--s-2);
+    }
+    &:nth-of-type(4) {
+      bottom: 0;
+    }
   }
 }
 
 /* ---------- Alur cara kerja ---------- */
+/* Jarak bawahnya milik bagian berikutnya, yang sama-sama krem. */
 .alur-bagian {
-  position: relative;
-  padding-block: clamp(48px, 8vw, 96px);
+  padding-top: clamp(48px, 8vw, 96px);
   background: var(--cream);
-}
-.alur-bagian .kontainer {
-  position: relative;
 }
 .alur-daftar {
   display: grid;
@@ -766,11 +980,8 @@ html:has(.landing) {
   list-style: none;
 }
 .alur-daftar li {
-  position: relative;
   display: grid;
   gap: var(--s-2);
-  padding-left: var(--s-5);
-  border-left: 3px solid var(--warna-modul);
 }
 /* Angka besar: hanya garis tepi, terisi warna modul setelah alur terlihat. */
 .alur-simpul {
@@ -805,6 +1016,7 @@ html:has(.landing) {
 }
 .alur-catatan {
   max-width: 28ch;
+  text-wrap: balance;
   font-size: var(--fs-kecil);
   line-height: var(--lh-kecil);
   color: var(--ink-muted);
@@ -826,34 +1038,46 @@ html:has(.landing) {
   border-radius: 50%;
   background: var(--warna-modul);
 }
-.alur-cilin {
-  display: none;
+/* Jalan di atas langkah. Lebar gerobak = lebar jalan / (--jalan + 1), jadi ia tepat sampai ujung. */
+.alur-jalan {
+  --jalan: 3.5;
+  view-timeline: --alur block;
+  border-bottom: 2px solid var(--art-line);
+
+  & .lapak {
+    display: block;
+    width: calc(100% / (var(--jalan) + 1));
+    /* Roda menapak di garis jalan: 10 dari 240 satuan gambar ada di bawah roda. */
+    margin-bottom: calc(-4.2% / (var(--jalan) + 1));
+  }
 }
 @media (min-width: 900px) {
+  .alur-jalan {
+    --jalan: 10;
+  }
   .alur-daftar {
     grid-template-columns: repeat(4, 1fr);
     gap: var(--s-6);
     align-items: start;
   }
-  .alur-cilin {
-    display: block;
-    position: absolute;
-    right: 0;
-    top: 0;
-    width: 96px;
+}
+/* Langkah bertumpuk disambung garisnya sendiri; langkah sejajar disambung jalan gerobak. */
+@media (width < 900px) {
+  .alur-daftar li {
+    padding-left: var(--s-5);
+    background: linear-gradient(var(--warna-modul), var(--warna-modul)) left top / 3px 100%
+      no-repeat;
+  }
+  .landing[data-gerak] .alur-bagian:not([data-tampil]) .alur-daftar li {
+    background-size: 3px 0;
   }
 }
 /* Garis tiap langkah tumbuh ke bawah berurutan, lalu isinya muncul. */
 .landing[data-gerak] .alur-daftar li {
-  border-left-color: transparent;
-  background: linear-gradient(var(--warna-modul), var(--warna-modul)) left top / 3px 0 no-repeat;
   transition:
     opacity var(--dur-3) var(--ease-keluar) calc(var(--i) * 280ms),
     transform var(--dur-3) var(--ease-keluar) calc(var(--i) * 280ms),
     background-size 900ms var(--ease-keluar) calc(var(--i) * 280ms);
-}
-.landing[data-gerak] .alur-bagian[data-tampil] .alur-daftar li {
-  background-size: 3px 100%;
 }
 .landing[data-gerak] .alur-bagian:not([data-tampil]) .alur-daftar li {
   opacity: 0;
@@ -869,6 +1093,7 @@ html:has(.landing) {
 }
 .ngobrol-grid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-4);
   align-items: start;
 }
@@ -919,6 +1144,12 @@ html:has(.landing) {
   gap: var(--s-4);
   padding-block: var(--s-1);
   font-size: var(--fs-kecil);
+
+  /* Lencana tidak bisa dipatahkan: turun baris bila teks diperbesar. */
+  &:has(.lencana) {
+    flex-wrap: wrap;
+    row-gap: var(--s-1);
+  }
 }
 .hasil-nilai {
   white-space: normal;
@@ -1181,13 +1412,15 @@ html:has(.landing) {
   display: grid;
   gap: 2px;
   width: clamp(130px, 13vw, 190px);
+  /* Melebar sendiri bila teks diperbesar, supaya nama modul tidak keluar dari gelembung. */
+  min-width: min-content;
   padding: var(--s-2) var(--s-3);
   text-align: left;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 16px 16px 16px 4px;
   box-shadow: var(--shadow-2);
-  font-size: clamp(0.6875rem, 0.9vw, 0.8125rem);
+  font-size: clamp(var(--fs-catatan), 0.9vw, 0.8125rem);
   line-height: 1.35;
   font-weight: 600;
   cursor: pointer;
@@ -1230,7 +1463,7 @@ html:has(.landing) {
   background: var(--sand);
   border-left: 3px solid var(--warna-modul);
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: var(--fs-catatan);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -1262,6 +1495,7 @@ html:has(.landing) {
   & li > span {
     display: inline-flex;
     align-items: center;
+    min-width: var(--sentuh);
     min-height: var(--sentuh);
   }
 }
@@ -1295,7 +1529,6 @@ html:has(.landing) {
 
 /* ---------- Gerak dikurangi ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .kertas-melayang,
   .ngobrol-pesan .muncul {
     animation: none;
   }
@@ -1325,28 +1558,19 @@ html:has(.landing) {
   translate: 24px 0;
 }
 
-/* Hero: masuk berurutan saat dimuat. Judul (LCP) sengaja tidak dianimasikan. */
-.landing[data-gerak] .hero-isi > :not(h1) {
-  animation: naik var(--dur-3) var(--ease-keluar) both;
-  animation-delay: calc(var(--dur-2) + var(--urut, 0) * var(--jeda));
+/* Hero: teks dan tombol langsung terbaca. Yang bergerak hanya jalan yang datang belakangan dan
+   coretan di bawah "kecilmu.", sekali. */
+.landing[data-gerak] .hero-deret svg {
+  animation: pudar var(--dur-4) var(--ease-keluar) both;
 }
-.hero-isi > :nth-child(1) {
-  --urut: 0;
+.landing[data-gerak] .coretan {
+  transform-origin: left;
+  animation: coret var(--dur-3) var(--ease-keluar) var(--dur-2) both;
 }
-.hero-isi > :nth-child(3) {
-  --urut: 1;
-}
-.hero-isi > :nth-child(4) {
-  --urut: 2;
-}
-.hero-isi > :nth-child(5) {
-  --urut: 3;
-}
-.landing[data-gerak] .hero-latar svg {
-  animation: pudar var(--dur-4) var(--ease-keluar) var(--dur-3) both;
-}
-.landing[data-gerak] .demo-wadah {
-  animation: naik var(--dur-4) var(--ease-keluar) var(--dur-3) both;
+@keyframes coret {
+  from {
+    transform: scaleX(0);
+  }
 }
 @keyframes pudar {
   from {
@@ -1396,6 +1620,7 @@ html:has(.landing) {
 /* Kata judul naik dari balik topeng; mulai saat judul memasuki layar (kelas `tampil`). */
 .kata {
   display: inline-block;
+  max-width: 100%;
   overflow: hidden;
   vertical-align: top;
   /* Ruang ekstra agar ekor huruf (g, y) dan miring tidak terpotong topeng. */
@@ -1404,6 +1629,8 @@ html:has(.landing) {
 }
 .kata-isi {
   display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 .landing[data-gerak] .judul-bagian {
   /* Judul tidak ikut naik; kata-katanya yang bergerak. */
@@ -1415,15 +1642,6 @@ html:has(.landing) {
 }
 .landing[data-gerak] .judul-bagian:not(.tampil) .kata-isi {
   transform: translateY(110%);
-}
-.landing[data-gerak] .judul-hero .kata-isi {
-  animation: kata-naik var(--dur-4) var(--ease-keluar) both;
-  animation-delay: calc(80ms + var(--k, 0) * 90ms);
-}
-@keyframes kata-naik {
-  from {
-    transform: translateY(110%);
-  }
 }
 
 /* Kartu terangkat saat disorot. */
@@ -1439,38 +1657,49 @@ html:has(.landing) {
   }
 }
 
-/* Cilin pada alur melayang pelan setelah alur terisi. */
-.alur-bagian[data-tampil] .alur-cilin {
-  animation: melayang 4s ease-in-out 1.6s infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .alur-bagian[data-tampil] .alur-cilin {
-    animation: none;
-  }
-}
-
-/* Paralaks hero dan jendela demo mengikuti gulir (peningkatan bertahap tanpa JS). */
+/* Gerobak melaju melewati empat langkah mengikuti gulir, dan mundur bila digulir balik. Peningkatan
+   bertahap tanpa JS; tanpa dukungan, gerobak diam di tempat berangkatnya.
+   Roda tidak selip: jarak 240 satuan / jari-jari 23 = 598 derajat per lebar gerobak. */
 @supports (animation-timeline: scroll()) {
-  .landing[data-gerak] .hero-latar {
-    animation: paralaks-latar linear both;
-    animation-timeline: scroll(root block);
-    animation-range: 0 100vh;
+  .landing[data-gerak] .lapak-badan {
+    animation: lapak-melaju linear both;
   }
-  .landing[data-gerak] .hero-isi {
-    animation: hero-pudar linear both;
-    animation-timeline: scroll(root block);
-    animation-range: 0 70vh;
+  .landing[data-gerak] .lapak-roda {
+    animation: lapak-berputar linear both;
+  }
+  .landing[data-gerak] .alur-jalan :is(.lapak-badan, .lapak-roda) {
+    animation-timeline: --alur;
+    animation-range: cover 25% cover 70%;
+  }
+  /* Di kolom sejajar, nomor langkah terisi saat gerobak lewat di atasnya. */
+  @media (min-width: 900px) {
+    .alur-bagian {
+      timeline-scope: --alur;
+    }
+    .landing[data-gerak] .alur-simpul {
+      --lewat: calc(25% + var(--i) * 12.4%);
+      animation: simpul-terisi linear both;
+      animation-timeline: --alur;
+      animation-range: cover var(--lewat) cover calc(var(--lewat) + 5%);
+    }
   }
 }
-@keyframes paralaks-latar {
+@keyframes lapak-melaju {
   to {
-    transform: translateY(90px);
+    transform: translateX(calc(var(--jalan) * 240px));
   }
 }
-@keyframes hero-pudar {
+@keyframes lapak-berputar {
   to {
-    opacity: 0.2;
-    transform: translateY(-24px) scale(0.98);
+    transform: rotate(calc(var(--jalan) * 598deg));
+  }
+}
+@keyframes simpul-terisi {
+  from {
+    color: transparent;
+  }
+  to {
+    color: var(--warna-angka);
   }
 }
 

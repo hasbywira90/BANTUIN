@@ -1,9 +1,12 @@
+import { DEMO_PARSE, hitungTotalDariTeks } from '@bantuin/shared';
 import { render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createMemoryRouter, RouterProvider } from 'react-router';
-import AlurCara from '../../ilustrasi/AlurCara.js';
+import { AlurCara } from '../../ilustrasi/AlurCara.js';
 import { Landing } from '../../routes/landing/Landing.js';
 import { adaTautan } from '../../components/landing/identitas.js';
+import { LandingLayout } from '../../components/landing/LandingLayout.js';
+import { useGulirKe } from '../../hooks/useGulirLanding.js';
 
 function tiruMatchMedia(reduce: boolean) {
   vi.stubGlobal('matchMedia', (q: string) => ({
@@ -26,6 +29,29 @@ describe('Landing', () => {
     const tautan = screen.getAllByRole('link', { name: 'Coba BANTUIN' });
     expect(tautan.length).toBeGreaterThanOrEqual(3);
     for (const a of tautan) expect(a).toHaveAttribute('href', '/app');
+  });
+
+  it('hero membawa pesan utama dan tombol keduanya menuju Cara kerja (design-brief 5.1)', () => {
+    tiruMatchMedia(true);
+    const { container } = renderLanding();
+    const hero = screen.getByRole('region', { name: 'Teman cerdik untuk usaha kecilmu.' });
+    expect(within(hero).getByText('Untuk UMKM mikro di Indonesia')).toBeInTheDocument();
+    expect(hero).toHaveTextContent(
+      'Ceritakan usahamu ke Cilin. Cilin bantu catat untung-rugi, bikin konten promosi, dan siapkan berkas.',
+    );
+    const kedua = within(hero).getByRole('link', { name: 'Lihat cara kerja' });
+    expect(kedua).toHaveAttribute('href', '#cara-kerja');
+    expect(container.querySelector('#cara-kerja')).toBeInTheDocument();
+  });
+
+  it('gerobak es teh hanya gambar, dengan harga yang sama dengan contoh pertama di demo', () => {
+    tiruMatchMedia(true);
+    renderLanding();
+    const jual = DEMO_PARSE.respons.transaksi[0]!;
+    expect(jual).toMatchObject({ item: 'es teh', jumlah: 20 });
+    expect(hitungTotalDariTeks(jual)!.total / 20).toBe(5_000);
+    // Satu gerobak di Cara kerja. Yang di hero bagian dari gambar warung (TokoHero.test.tsx).
+    expect(screen.getByText('5 RIBU').closest('[aria-hidden="true"]')).not.toBeNull();
   });
 
   it('memperkenalkan empat modul dan menyertakan sumber untuk setiap angka (LAN-01, LAN-02)', () => {
@@ -52,7 +78,31 @@ describe('Landing', () => {
     expect(document.documentElement.classList.contains('lenis')).toBe(false);
   });
 
-  it('identitas tim tampil, GitHub jadi tautan aman, video belum ada tetap nonaktif (LAN-04)', () => {
+  it('Lenis yang baru siap tidak merender ulang isi halaman', () => {
+    tiruMatchMedia(false);
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        observe() {}
+        disconnect() {}
+      },
+    );
+    let jumlahRender = 0;
+    const Isi = () => {
+      useGulirKe();
+      jumlahRender += 1;
+      return null;
+    };
+    render(
+      <LandingLayout>
+        <Isi />
+      </LandingLayout>,
+    );
+    expect(document.documentElement).toHaveClass('lenis');
+    expect(jumlahRender).toBe(1);
+  });
+
+  it('identitas tim tampil, GitHub jadi tautan aman, video belum ada jadi tidak ditampilkan (LAN-04)', () => {
     tiruMatchMedia(true);
     renderLanding();
     expect(screen.getByText(/Tim PastiMenang · SMKN 4 Bandung/)).toBeInTheDocument();
@@ -60,7 +110,7 @@ describe('Landing', () => {
     expect(github).toHaveAttribute('href', 'https://github.com/hasbywira90/BANTUIN');
     expect(github).toHaveAttribute('rel', 'noopener noreferrer');
     expect(screen.queryByText(/\[ISI/)).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Tonton demo/ })).toBeDisabled();
+    expect(screen.queryByText(/Tonton demo|Video demo|segera hadir/)).not.toBeInTheDocument();
   });
 
   it('adaTautan menolak penanda [ISI, null, dan URL non-https (LAN-04)', () => {

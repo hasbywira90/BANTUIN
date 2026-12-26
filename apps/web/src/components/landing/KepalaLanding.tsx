@@ -93,10 +93,15 @@ export function KepalaLanding() {
     <header className="kepala-landing" ref={kepala} data-buka={buka || undefined}>
       <div className="kepala-pil">
         <div className="kepala-isi">
-          <Link to="/" className="logotype" aria-label="BANTUIN, ke atas halaman">
+          <a
+            href="#utama"
+            className="logotype"
+            aria-label="BANTUIN, ke atas halaman"
+            onClick={ke('utama')}
+          >
             <span className="logotype-titik" aria-hidden="true" />
             BANTUIN
-          </Link>
+          </a>
           <nav
             aria-label="Navigasi halaman"
             className="kepala-nav"
@@ -140,7 +145,11 @@ export function KepalaLanding() {
             aria-label={buka ? 'Tutup menu' : 'Buka menu'}
             onClick={() => setBuka((b) => !b)}
           >
-            {buka ? <X size={22} weight="bold" /> : <List size={22} weight="bold" />}
+            {buka ? (
+              <X size={22} weight="bold" aria-hidden="true" />
+            ) : (
+              <List size={22} weight="bold" aria-hidden="true" />
+            )}
           </button>
         </div>
         <div className="kepala-menu" id="menu-ponsel" inert={!buka}>

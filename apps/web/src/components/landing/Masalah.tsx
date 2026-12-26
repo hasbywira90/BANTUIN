@@ -4,7 +4,6 @@ import { ReceiptIcon as Receipt } from '@phosphor-icons/react/dist/csr/Receipt';
 import { Eyebrow } from '../umum/Eyebrow.js';
 import { AngkaHitung } from './AngkaHitung.js';
 import { JudulBagian } from './JudulBagian.js';
-import { KertasMelayang } from './KertasMelayang.js';
 import { MockupHP } from './MockupHP.js';
 import { ANGKA_MASALAH, KERTAS } from './data.js';
 
@@ -64,7 +63,7 @@ export function Masalah() {
             {ANGKA_MASALAH.map((a, i) => (
               <span key={a.angka}>
                 {i > 0 && ' · '}
-                {a.angka} {a.teks.toLowerCase()} ({a.sumber})
+                {a.angka} {a.teks} ({a.sumber})
               </span>
             ))}
             . Angka-angka ini gambaran umum, bukan jaminan hasil.
@@ -72,8 +71,10 @@ export function Masalah() {
         </div>
         <div className="masalah-gambar" data-muncul="gambar">
           <MockupHP />
-          {KERTAS.map((k, i) => (
-            <KertasMelayang key={k} teks={k} indeks={i} />
+          {KERTAS.map((k) => (
+            <span key={k} className="kertas" aria-hidden="true">
+              {k}
+            </span>
           ))}
         </div>
       </div>

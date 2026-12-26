@@ -3,10 +3,101 @@ import { expect, test, type Page } from '@playwright/test';
 
 const teksAngka = (s: string | null) => (s ?? '').replace(/\s/g, ' ');
 
+test('demo ponsel menempatkan semua pilihan dan draf sebelum hasil', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/');
+  const demo = page.locator('#demo');
+  const panel = demo.getByRole('tabpanel');
+  const periksa = async () => {
+    // Satu bidikan untuk ketiganya: halaman bisa sedang bergulir ke pesan terbaru.
+    const kotak = await panel.evaluate((p) => {
+      const ukur = (s: string) => p.querySelector(s)!.getBoundingClientRect();
+      return {
+        tinggiChat: ukur('[role=log]').height,
+        bawahPilihan: ukur('.demo-chip').bottom,
+        atasHasil: ukur('aside').top,
+      };
+    });
+    expect(kotak.tinggiChat).toBeGreaterThan(0);
+    expect(kotak.bawahPilihan).toBeLessThanOrEqual(kotak.atasHasil + 1);
+  };
+  for (const nama of ['Cekin', 'Ramein', 'Siapin', 'Catetin']) {
+    await demo.getByRole('tab', { name: nama }).tap();
+    await expect(panel.getByRole('log')).toBeVisible();
+    await periksa();
+    await panel.locator('.demo-chip button').first().tap();
+  }
+  await expect(panel.getByRole('button', { name: 'Simpan 2 transaksi' })).toBeVisible();
+  await periksa();
+  await panel.getByRole('button', { name: 'Simpan 2 transaksi' }).tap();
+  await expect(panel.getByTestId('demo-untung')).toHaveAttribute('data-nilai', '70000');
+});
+
 test('hero → Coba BANTUIN membuka /app dalam satu klik (LAN-03)', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('main').getByRole('link', { name: 'Coba BANTUIN' }).first().click();
   await expect(page).toHaveURL(/\/app$/);
+});
+
+test('hero → Lihat cara kerja membawa fokus ke bagian Cara kerja', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Lihat cara kerja' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(
+    page.getByRole('heading', { name: 'Satu obrolan, empat urusan beres.' }),
+  ).toBeFocused();
+  // Bagian berhenti tepat di bawah kepala setinggi 72 px.
+  const atas = (await page.locator('#cara-kerja').boundingBox())!.y;
+  expect(Math.abs(atas - 72)).toBeLessThanOrEqual(8);
+});
+
+test('demo Catetin: cerita es teh terjawab Rp70.000 dengan keyboard saja (LAN-06)', async ({
+  page,
+}) => {
+  const permintaanAi: string[] = [];
+  page.on('request', (r) => {
+    if (new URL(r.url()).pathname.startsWith('/api/ai')) permintaanAi.push(r.url());
+  });
+  await page.goto('/');
+  const demo = page.locator('#demo');
+  const tab = demo.getByRole('tab', { name: 'Catetin' });
+  await expect(tab).toBeVisible();
+  // Demo tepat setelah tombol hero, jadi satu Tab sudah sampai.
+  await page.getByRole('link', { name: 'Lihat cara kerja' }).focus();
+  await page.keyboard.press('Tab');
+  await expect(tab).toBeFocused();
+  await expect(demo).toBeInViewport();
+
+  const cerita = demo.getByRole('button', { name: /tadi jual 20 es teh/ });
+  const tabKe = async (sasaran: typeof cerita) => {
+    for (let i = 0; i < 3; i += 1) {
+      await page.keyboard.press('Tab');
+      if (await sasaran.evaluate((e) => e === document.activeElement)) return;
+    }
+    await expect(sasaran).toBeFocused();
+  };
+  await tabKe(cerita);
+  await page.keyboard.press('Enter');
+  await expect(demo.getByRole('region', { name: 'Konfirmasi catatan' })).toBeFocused();
+  await tabKe(demo.getByRole('button', { name: 'Simpan 2 transaksi' }));
+  await page.keyboard.press('Enter');
+  await expect(demo.getByRole('log')).toContainText(/Untung hari ini Rp\s?70\.000, Kak\./);
+  expect(permintaanAi).toEqual([]);
+});
+
+test('gerobak melaju mengikuti gulir dan kembali saat digulir balik', async ({ page }) => {
+  await page.goto('/');
+  const jalan = page.locator('.alur-jalan');
+  const letak = () =>
+    jalan.locator('.lapak-badan').evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).e);
+  const gulir = (block: ScrollLogicalPosition) =>
+    jalan.evaluate((e, block) => e.scrollIntoView({ block }), block);
+  await gulir('end');
+  const awal = await letak();
+  await gulir('start');
+  await expect.poll(letak).toBeGreaterThan(awal + 50);
+  await gulir('end');
+  await expect.poll(letak).toBeCloseTo(awal, 0);
 });
 
 test('demo Catetin: chip → Simpan → Rp100.000/Rp30.000/Rp70.000, tanpa permintaan /api/ai (LAN-06)', async ({
@@ -48,6 +139,8 @@ test.describe('gerak dikurangi (LAN-07, ADR-016)', () => {
     await page.goto('/');
     await page.locator('#cara-kerja').scrollIntoViewIfNeeded();
     await expect(page.locator('html')).not.toHaveClass(/lenis/);
+    // Tidak ada animasi yang berjalan atau terikat gulir di seluruh halaman.
+    expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
     const buku = page.locator('section.alur-bagian');
     await expect(buku).toHaveAttribute('data-tampil', 'true');
     const baris = buku.getByRole('listitem');
@@ -73,6 +166,46 @@ test.describe('desktop', () => {
     await expect(page.locator('html')).toHaveClass(/lenis/);
     await page.getByRole('banner').getByRole('link', { name: 'Tanya jawab' }).click();
     await expect(page.getByRole('heading', { name: /Yang sering ditanyakan/ })).toBeFocused();
+    // Bagian berhenti tepat di bawah kepala setinggi 72 px.
+    const atas = (await page.locator('#tanya-jawab').boundingBox())!.y;
+    expect(Math.abs(atas - 72)).toBeLessThanOrEqual(8);
+
+    await page.getByRole('link', { name: 'BANTUIN, ke atas halaman' }).click();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(5);
+  });
+
+  test('tautan jangkar yang ditekan sebelum semua bagian ditata tetap berhenti tepat', async ({
+    page,
+  }) => {
+    // Browser tidak pernah luang, jadi bagian bawah masih setinggi perkiraan saat tautan ditekan.
+    await page.addInitScript(() => {
+      window.requestIdleCallback = () => 0;
+      let terjauh = 0;
+      window.addEventListener('scroll', () => {
+        terjauh = Math.max(terjauh, window.scrollY);
+        document.documentElement.dataset.terjauh = String(terjauh);
+      });
+    });
+    await page.goto('/');
+    await expect(page.locator('#tanya-jawab')).not.toHaveAttribute('data-tertata');
+    await page.getByRole('banner').getByRole('link', { name: 'Tanya jawab' }).click();
+    await expect(page.getByRole('heading', { name: 'Yang sering ditanyakan.' })).toBeFocused();
+    const { atas, kebablasan } = await page.locator('#tanya-jawab').evaluate((e) => ({
+      atas: e.getBoundingClientRect().top,
+      kebablasan: Number(document.documentElement.dataset.terjauh) - window.scrollY,
+    }));
+    expect(Math.abs(atas - 72)).toBeLessThanOrEqual(8);
+    expect(kebablasan).toBeLessThanOrEqual(8);
+  });
+
+  test('draf dan tombol Simpan langsung terlihat di panel chat', async ({ page }) => {
+    await page.goto('/');
+    const demo = page.locator('#demo');
+    await expect(demo.getByRole('tab', { name: 'Catetin' })).toBeVisible();
+    await demo.evaluate((e) => e.scrollIntoView());
+    await demo.getByRole('button', { name: /tadi jual 20 es teh/ }).click();
+    const simpan = demo.getByRole('button', { name: 'Simpan 2 transaksi' });
+    await expect(simpan).toBeInViewport({ ratio: 1 });
   });
 
   // Roda mouse sungguhan (page.mouse.wheel), bukan scrollTo: memeriksa jalur Lenis yang dipakai orang.
