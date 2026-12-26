@@ -1,0 +1,64 @@
+/* Grafik batang: dibawa komponennya sendiri karena juga tampil di demo landing. */
+.grafik {
+  width: 100%;
+  height: auto;
+  max-height: var(--grafik-maks);
+
+  & .batang-masuk {
+    fill: var(--m-catetin);
+  }
+  & .batang-keluar {
+    fill: var(--orange-500);
+  }
+  & .garis-dasar {
+    stroke: var(--line);
+  }
+  & text {
+    fill: var(--ink-muted);
+    font-size: 10px;
+    font-family: var(--font);
+  }
+}
+
+.legenda {
+  flex-wrap: wrap;
+  display: flex;
+  gap: var(--s-4);
+  font-size: var(--fs-kecil);
+
+  & span::before {
+    content: '';
+    display: inline-block;
+    width: var(--s-3);
+    height: var(--s-3);
+    margin-right: var(--s-1);
+    border-radius: 2px;
+    vertical-align: middle;
+  }
+  & .legenda-masuk::before {
+    background: var(--m-catetin);
+  }
+  & .legenda-keluar::before {
+    background: var(--orange-500);
+  }
+}
+
+.tabel {
+  table-layout: fixed;
+  overflow-wrap: anywhere;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-kecil);
+
+  & th,
+  & td {
+    padding: var(--s-2);
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+  }
+
+  & td.uang,
+  & th.uang {
+    text-align: right;
+  }
+}

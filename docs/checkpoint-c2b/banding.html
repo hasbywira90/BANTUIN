@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BANTUIN · Perbandingan C2-B</title>
+<link rel="stylesheet" href="../../apps/web/src/styles/tokens.css">
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:var(--cream);color:var(--ink);font:var(--fs-badan)/1.5 var(--font)}
+main {max-width:90rem;margin:auto;padding:var(--s-4)}
+header,.kontrol {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3)}
+header {padding-bottom:var(--s-4);border-bottom:1px solid var(--line)}
+strong, a, h2 {color:var(--green-700)}
+strong {border-bottom:var(--garis-modul) solid var(--orange-500)}
+h1 {font-size:var(--fs-h2);margin:0}
+h2 {font-size:var(--fs-h3);margin:0 0 var(--s-2)}
+.kontrol {margin:var(--s-4) auto;justify-content:center}
+label {font-weight:700}
+select,button {font:inherit;min-height:var(--sentuh);max-width:100%;border-radius:var(--r-md);padding:var(--s-2) var(--s-3);border:1px solid var(--line);color:inherit;background:var(--surface)}
+button {color:var(--white);background:var(--green-700);font-weight:600;cursor:pointer}
+:focus-visible {outline:var(--fokus);outline-offset:var(--s-1)}
+section {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-5);margin:auto;max-width:calc(var(--ukuran) * 2 + var(--s-5))}
+article a,img {display:block;width:100%;border-radius:var(--r-lg)}
+img {box-shadow:var(--shadow-2);outline:1px solid var(--line)}
+p {margin:var(--s-3) 0;color:var(--ink-muted);text-align:center;font-size:var(--fs-kecil)}
+@media (max-width:38rem) {section {grid-template-columns:minmax(0,1fr);max-width:var(--ukuran)}.kontrol label {width:100%;text-align:center}select{width:100%}}
+</style>
+</head>
+<body>
+<main>
+<header><strong>BANTUIN</strong><h1>Buku Warung · C2-B</h1><a href="bukti/umum/perbandingan.webp">Lihat lima modul</a></header>
+<div class="kontrol">
+<label for="pilihan">Tampilan</label>
+<select id="pilihan">
+<option value="catetin/kosong-390" >Catetin kosong · 390 px</option>
+<option value="catetin/konfirmasi-390" >Konfirmasi penyimpanan · 390 px</option>
+<option value="catetin/manual-320" >Catat manual · 320 px</option>
+<option value="catetin/riwayat-390" >Riwayat · 390 px</option>
+<option value="catetin/laporan-390" selected>Laporan · 390 px</option>
+<option value="catetin/laporan-1440" >Laporan · 1440 px</option>
+<option value="catetin/bahan-320" >HPP, langkah bahan · 320 px</option>
+<option value="catetin/tutup-390" >Tutup Toko · 390 px</option>
+<option value="cekin/cekin-390" >Mulai Cekin · 390 px</option>
+<option value="cekin/tanya-390" >Jawab pertanyaan · 390 px</option>
+<option value="cekin/tanya-1440" >Jawab pertanyaan · 1440 px</option>
+<option value="cekin/hasil-320" >Kondisi usaha · 320 px</option>
+<option value="ramein/ramein-390" >Produk · 390 px</option>
+<option value="ramein/ramein-1440" >Produk · 1440 px</option>
+<option value="ramein/konten-390" >Hasil promosi · 390 px</option>
+<option value="ramein/kalender-390" >Kalender · 390 px</option>
+<option value="siapin/siapin-390" >Siapin produksi · 390 px</option>
+<option value="siapin/siapin-1440" >Siapin produksi · 1440 px</option>
+<option value="siapin/ringkasan-390" >Ringkasan Usaha · 390 px</option>
+<option value="siapin/dokumen-390" >Checklist contoh, mode pengembangan · 390 px</option>
+<option value="cilin/cilin-390" >Buka chat · 390 px</option>
+<option value="cilin/cilin-1440" >Buka chat · 1440 px</option>
+<option value="cilin/balasan-320" >Respons mode demo · 320 px</option>
+</select>
+<button type="button" id="mundur">Sebelumnya</button>
+<button type="button" id="maju">Berikutnya</button>
+</div>
+<p id="catatan" role="status"></p>
+<section aria-label="Dua versi">
+<article><h2>Sebelum · C2-A</h2><a id="awal"><img alt="Sebelum"></a></article>
+<article><h2>Sesudah · C2-B</h2><a id="akhir"><img alt="Sesudah"></a></article>
+</section>
+<p>Data uji lokal. Pilih gambar untuk melihat ukuran asli.</p>
+</main>
+<script>
+const pilihan=document.getElementById('pilihan')
+function tampilkan(){
+ const [modul,layar]=pilihan.value.split('/')
+ const lebar=Number(layar.split('-').at(-1))
+ document.querySelector('section').style.setProperty('--ukuran',lebar+'px')
+ const judul=pilihan.selectedOptions[0].textContent
+ const catatan=layar.startsWith('dokumen')?' · Contoh belum diverifikasi, hanya di mode pengembangan':''
+ document.getElementById('catatan').textContent=(pilihan.selectedIndex+1)+' dari '+pilihan.length+' · '+judul+catatan
+ for (const versi of ['awal','akhir']){
+   const tautan=document.getElementById(versi)
+   const gambar=tautan.querySelector('img')
+   tautan.href='bukti/'+modul+'/'+versi+'-'+layar+'.webp'
+   gambar.src=tautan.href
+   gambar.alt=(versi==='awal'?'C2-A':'C2-B')+' · '+judul
+ }
+}
+function pindah(delta) {
+ pilihan.selectedIndex=(pilihan.selectedIndex+delta+pilihan.length)%pilihan.length
+ tampilkan()
+}
+pilihan.addEventListener('change',tampilkan)
+document.getElementById('mundur').addEventListener('click',()=>pindah(-1))
+document.getElementById('maju').addEventListener('click',()=>pindah(1))
+tampilkan()
+</script>
+</body>
+</html>

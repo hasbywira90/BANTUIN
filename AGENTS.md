@@ -23,8 +23,18 @@ React + Vite + TypeScript (klien), Express + TypeScript (proxy AI), npm workspac
 - **Setiap keluaran AI lolos skema zod.** Teks dari AI dirender sebagai teks, tidak pernah lewat `dangerouslySetInnerHTML`.
 - **Rahasia.** Kunci API hanya di variabel lingkungan server. Jangan pernah di kode klien, `VITE_*`, log, atau berkas yang di-commit. Hanya `.env.example` (tanpa nilai) yang masuk repo.
 - **Log server** tidak boleh memuat isi permintaan atau respons.
-- **Siapin** hanya menjawab dari basis pengetahuan di `apps/api/src/kb/`. Jangan mengisi persyaratan legalitas dari ingatan atau dari keluaran AI; penanda `[ISI` harus diisi tim dari situs resmi.
+- **Siapin** hanya menjawab dari basis pengetahuan di `packages/shared/src/kb/siapin/` (ADR-017). Jangan mengisi persyaratan legalitas dari ingatan atau dari keluaran AI; penanda `[ISI` harus diisi tim dari situs resmi.
 - **Cakupan.** Jangan menambah fitur di luar Must dan Should pada PRD tanpa persetujuan tim.
+
+## Struktur folder: kelompokkan per modul
+
+Berlaku untuk **semua** workspace (`packages/shared`, `apps/api`, `apps/web`) dan folder baru apa pun. Jangan menumpuk berkas dari modul yang berbeda di satu folder datar.
+
+- **Pola:** folder lapisan tetap (`schemas/`, `logic/`, `routes/`, `ai/prompts/`, `components/`, `__tests__/`, dst.), lalu di dalamnya **subfolder per modul**: `umum/`, `catetin/`, `cekin/`, `ramein/`, `siapin/` (web menambah `beranda/`, `cilin/`, `pengaturan/`).
+- **`umum/`** untuk hal yang dipakai lebih dari satu modul (tipe dasar, galat, health, chat, komponen dasar seperti tombol dan kartu). Jangan menaruh berkas khusus satu modul di `umum/`.
+- **Infrastruktur lintas modul** (mis. `middleware/`, `ai/provider.ts`, `db/`, `api/`, `styles/`, `hooks/` umum) boleh berada di folder lapisannya tanpa subfolder modul.
+- **Uji mengikuti modul** yang diuji: `__tests__/<modul>/…test.ts`. Uji infrastruktur lintas modul (middleware, penyedia AI, Dexie) di `__tests__/inti/`.
+- Contoh dan peta lengkap ada di [SDD bagian 4](docs/SDD.md#4-struktur-repositori). Bila membuat folder baru, ikuti pola yang sama dan perbarui SDD bagian 4.
 
 ## Tampilan
 

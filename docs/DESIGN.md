@@ -124,7 +124,7 @@ Cilin adalah **karakter orisinal** buatan tim (bukan tiruan karakter yang sudah 
 
 ### 3.2 Tipografi
 
-- **Font teks:** Plus Jakarta Sans (lisensi OFL), dihosting sendiri, bobot 400, 500, 600, 700, 800; `font-display: swap`.
+- **Font teks:** Plus Jakarta Sans (lisensi OFL), dihosting sendiri sebagai satu berkas *variable* (bobot 200 sampai 800, 27 KB); yang dipakai 400, 500, 600, 700, 800; `font-display: swap`.
 - **Font mono:** JetBrains Mono (lisensi OFL), bobot 500, hanya untuk eyebrow huruf kapital, penomoran ubin ("01 / 04"), dan angka kecil tabular. Tidak untuk teks badan.
 - Satuan `rem` agar mengikuti pengaturan ukuran teks pengguna. Dasar 16 px.
 
@@ -229,7 +229,7 @@ Hanya **Phosphor Icons** (`@phosphor-icons/react`), diimpor per ikon. Bobot `reg
 
 | Komponen | Spesifikasi |
 |---|---|
-| **Tombol utama** | Pil (radius 999), gradasi hijau `--btn-utama` (lihat design-brief), teks putih tebal, tinggi 48 px, lebar penuh di ponsel. Disabled: opasitas 0,5 dan `aria-disabled`. Saat memuat: spinner kecil + teks tetap terbaca |
+| **Tombol utama** | Pil (radius 999), gradasi hijau `--btn-utama` (lihat design-brief), teks putih tebal, tinggi 48 px, lebar penuh di ponsel. Disabled: opasitas 0,5 dan `aria-disabled`. Saat memuat: spinner kecil + teks tetap terbaca, tombol tetap memegang fokus |
 | **Tombol aksen** | Pil, gradasi oranye `--btn-aksen`, **teks tinta**; untuk aksi sekunder penting (misalnya "Bikin konten") |
 | **Tombol sekunder** | Pil, gradasi putih ke krem dengan garis `--line`, teks tinta (gaya "garis" di design-brief) |
 | **Tombol bahaya** | Latar `--danger`, teks putih; selalu memakai konfirmasi |
@@ -556,10 +556,11 @@ Bagian: **Data saya** (Ekspor, Impor, Hapus semua data), **Privasi** (penjelasan
 | Kuota habis | "Hari ini jatah bantuan AI sudah habis. Kakak tetap bisa mencatat manual, besok kita lanjut." |
 | Keadaan kosong (Catetin) | "Belum ada catatan. Ketik penjualan pertama Kakak, aku bantu catat." |
 | Penanda AI | "Dibuat dengan bantuan AI. Ini draf, boleh diedit." |
-| Privasi | "Data usaha disimpan di HP Kakak. Teks yang diketik untuk fitur AI diproses layanan AI pihak ketiga. Jangan tulis nomor rekening, PIN, atau KTP." |
+| Privasi | "Data usaha disimpan di HP Kakak. Teks yang diketik untuk fitur AI diproses layanan AI pihak ketiga, dan suara dari tombol mikrofon diolah layanan bawaan browser. Jangan sebut nomor rekening, PIN, atau KTP." |
 | Peringatan harga rugi | "Harga jual Kakak di bawah modal per produk. Setiap penjualan bisa bikin rugi." |
 | Peringatan Siapin | "Syarat bisa berubah. Cek ulang di situs resmi sebelum mengurus." |
 | Sebelum hapus semua | "Semua catatan, produk, dan konten di HP ini akan terhapus dan tidak bisa dikembalikan. Sudah ekspor cadangan?" |
+| Gagal menyalin | "Belum bisa menyalin otomatis, Kak. Blok teksnya, lalu salin sendiri ya." |
 | Penolakan data sensitif | "Sebaiknya jangan tulis nomor rekening, PIN, atau KTP di sini, Kak. Hapus dulu ya." |
 
 ---
@@ -572,7 +573,7 @@ Bagian: **Data saya** (Ekspor, Impor, Hapus semua data), **Privasi** (penjelasan
 | Kontras | Seluruh pasangan warna lulus tabel pada bagian 3.1 |
 | Target sentuh | ≥ 44 × 44 px dengan jarak memadai antartarget |
 | Keyboard | Semua fungsi dapat dioperasikan; urutan fokus logis; indikator fokus jelas (garis 3 px `--green-700`, offset 2 px) |
-| Pembaca layar | Label pada semua kolom; `aria-live="polite"` untuk pesan chat baru dan status memuat; lencana status memiliki teks; grafik memiliki tabel alternatif |
+| Pembaca layar | Tiap halaman punya judul tab sendiri, dan fokus pindah ke judul halaman saat layar berganti; label pada semua kolom; `aria-live="polite"` untuk pesan chat baru dan status memuat; lencana status memiliki teks; grafik memiliki tabel alternatif |
 | Warna | Status tidak hanya dibedakan warna: selalu ada ikon dan teks |
 | Gerak | Menghormati `prefers-reduced-motion`; tidak ada kedipan |
 | Ukuran teks | `rem`; tata letak tetap utuh sampai pembesaran teks 200% |
@@ -604,25 +605,28 @@ Urutan, tata letak, gerak, dan teks setiap bagian ditetapkan di **[`design-brief
 
 | No | Bagian | Isi |
 |---|---|---|
-| 1 | **Hero** | Judul di tengah dengan latar samar Jalan Cilin; tombol **Coba BANTUIN** dan **Lihat cara kerja** |
-| 2 | **Demo: coba Cilin** | Jendela aplikasi interaktif dengan tab 4 modul; contoh kalimat → konfirmasi → laporan; tanpa AI |
+| 1 | **Hero** | Pesan utama "Teman cerdik untuk usaha kecilmu." dengan warung Bu Rina dalam 3D dan Cilin di kasirnya; tombol **Coba BANTUIN** dan **Lihat cara kerja** |
+| 2 | **Demo: coba Cilin** | Jendela aplikasi interaktif dengan tab 4 modul; cerita Bu Rina → konfirmasi → untungnya terjawab; tanpa AI. Diikuti daftar **Empat modul** |
 | 3 | **Masalah** | Angka besar 70,2% + 3 poin masalah + angka pendukung, semuanya dengan sumber dan tahun |
-| 4 | **Cara kerja (buku catatan)** | Buku catatan yang barisnya tertulis dan dicentang saat digulir, satu baris per modul, Cilin ikut turun |
+| 4 | **Cara kerja (jalan Bu Rina)** | Gerobak melaju mengikuti gulir melewati empat langkah, satu langkah per modul; nomornya terisi saat dilewati |
 | 5 | **Ngobrol jadi hasil** | Percakapan contoh di kiri → Kartu Kondisi / Laporan / Caption di kanan |
 | 6 | **Janji Cilin** | 4 janji (konfirmasi dulu, angka dihitung kode, jujur kalau tidak yakin, data di HP) + penafian |
 | 7 | **Kartu fitur** | 4 kartu berilustrasi: ngobrol atau ketuk, bahasa sehari-hari, tanpa sinyal, pasang di HP |
 | 8 | **Tanya jawab** | 6 pertanyaan dalam akordeon |
-| 9 | **CTA akhir + panorama** | "Mulai dari satu catatan." + panorama Jalan Cilin dengan 4 gelembung; tautan video demo |
-| 10 | **Footer** | Modul, tentang, karya (GitHub, video), tim dan sekolah, lisensi aset, penafian |
+| 9 | **CTA akhir + panorama** | "Mulai dari satu catatan." + panorama Jalan Cilin dengan 4 gelembung |
+| 10 | **Footer** | Modul, tentang, karya (GitHub, video bila sudah ada), tim dan sekolah, lisensi aset, penafian |
 
-"Kenalan dengan Cilin" dibagi ke demo (ekspresi Cilin), buku catatan, dan Janji Cilin. "Tentang tim" dan "AI, privasi, dan batasan" berada di Janji Cilin, Tanya jawab, dan footer.
+"Kenalan dengan Cilin" dibagi ke kalimat hero, demo (ekspresi Cilin), dan Janji Cilin. "Tentang tim" dan "AI, privasi, dan batasan" berada di Janji Cilin, Tanya jawab, dan footer.
 
 ### 12.2 Draf teks
 
-**Hero**
+**Hero** (pesan utama; cerita es teh hanya untuk gambar dan demo, keputusan owner 24 Desember 2026)
+- Eyebrow: *Untuk UMKM mikro di Indonesia*
 - Judul: **Teman cerdik untuk usaha kecilmu.**
-- Subjudul: *BANTUIN membantu UMKM mengenali masalah, memasarkan produk, mencatat untung-rugi, dan menyiapkan berkas. Cukup ngobrol dengan Cilin.*
+- Subjudul: *Ceritakan usahamu ke Cilin. Cilin bantu catat untung-rugi, bikin konten promosi, dan siapkan berkas.*
 - Tombol: **Coba BANTUIN** · Lihat cara kerja
+- Catatan kecil: *Tanpa daftar akun. Data tersimpan di HP-mu.*
+- Deskripsi halaman (meta): *BANTUIN membantu UMKM mengenali masalah, memasarkan produk, mencatat untung-rugi, dan menyiapkan berkas. Cukup ngobrol dengan Cilin.*
 
 **Masalah** (ganti angka bila ada sumber yang lebih baru; selalu tulis tahun dan sumber)
 
@@ -651,16 +655,16 @@ Kalimat akar masalah: *"Masalah UMKM sering berakar dari minimnya pembeli. Karen
 
 ### 12.3 Tata letak
 
-- Hero: teks rata tengah, ilustrasi selebar layar di bawahnya. Ponsel: ilustrasi bisa digeser menyamping, ubin modul 2 × 2; desktop: ubin modul 4 kolom. Detail di design-brief.
+- Hero: teks dan tombol lebih dulu, warung 3D di bawahnya. Mulai 900 px teks di kiri dan warung di kanan. Panorama yang bisa digeser menyamping ada di penutup. Detail di design-brief 4.7, 5.1, dan 5.9.
 - Latar bergantian krem dan putih; satu bagian berlatar hijau tua (Cilin dan janji) dengan teks putih.
 - Tombol utama selalu terlihat tanpa menggulir pada layar pertama.
 - Tautan Coba BANTUIN membuka `/app` dalam satu klik, tanpa masuk akun.
 - Gambar: WebP/AVIF; maskot SVG; cuplikan layar dengan `width` dan `height` eksplisit untuk menghindari pergeseran tata letak.
-- Video demo dibenamkan dengan pemuat malas (*facade*) agar tidak membebani muatan awal.
+- Demonstrasi utama adalah demo Catetin interaktif. Tombol dan tautan video tidak ditampilkan selama videonya belum ada (keputusan owner, 24 Desember 2026); keduanya muncul begitu tautannya diisi di `components/landing/identitas.ts`.
 
 ### 12.4 Kinerja dan aksesibilitas
 
-Sasaran: Performance ≥ 90, Accessibility ≥ 95 (Lighthouse mobile), LCP ≤ 2,5 detik, JavaScript awal ≤ 100 KB gzip (lihat SDD).
+Sasaran: Performance ≥ 90, Accessibility ≥ 95 (Lighthouse mobile), LCP ≤ 2,5 detik, JavaScript awal ≤ 170 KB gzip (SDD 5.5).
 
 ---
 
@@ -753,7 +757,7 @@ Tips rekam: gunakan **data contoh** yang sudah disiapkan; rekam saat koneksi sta
 | Logo BANTUIN | SVG | Logotype + garis oranye |
 | Ikon PWA | PNG 192 dan 512 px, versi *maskable* | Cilin senang di atas latar krem |
 | Cuplikan layar | WebP | Dari data contoh; tanpa data pribadi nyata |
-| Font | WOFF2 | Plus Jakarta Sans, subset Latin |
+| Font | WOFF2 | Plus Jakarta Sans *variable* dan JetBrains Mono 500, subset Latin |
 | Logo UII dan logo sekolah | Sesuai berkas panitia/sekolah | Hanya untuk poster dan pembuka video |
 | Foto anggota | JPG/WebP | Izin dari tiap anggota |
 

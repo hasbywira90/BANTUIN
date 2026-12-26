@@ -1,0 +1,91 @@
+/* Galeri: dua panggung berdampingan, panel di kanan bila muat. */
+.galeri {
+  max-width: 1600px;
+}
+
+.galeri-ket {
+  margin-bottom: var(--s-3);
+}
+
+.galeri-pilih {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s-2);
+  margin-bottom: var(--s-3);
+}
+
+.galeri-isi {
+  display: grid;
+  gap: var(--s-4);
+
+  & > * {
+    min-width: 0;
+  }
+
+  @media (min-width: 760px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+
+    & > .galeri-deret,
+    & > .isi-samping {
+      grid-column: 1 / 3;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) var(--panel-lebar);
+    grid-template-rows: auto 1fr;
+    gap: var(--s-4) var(--s-6);
+
+    & > .isi-samping {
+      grid-column: 3;
+      grid-row: 1 / 3;
+    }
+  }
+}
+
+.galeri-judul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  margin-bottom: var(--s-3);
+}
+
+.galeri-hasil {
+  margin-top: var(--s-10);
+
+  & h2 {
+    margin-bottom: var(--s-3);
+  }
+}
+
+.galeri-tabel {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+
+  & table {
+    width: 100%;
+    min-width: 40rem;
+    border-collapse: collapse;
+  }
+
+  & th,
+  & td {
+    padding: var(--s-3) var(--s-4);
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  & thead th {
+    background: var(--sand);
+  }
+
+  & tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+}

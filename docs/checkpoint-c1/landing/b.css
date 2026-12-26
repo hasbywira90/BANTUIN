@@ -1,0 +1,43 @@
+.c1-cerita {
+  padding-block: var(--s-5) var(--s-8);
+  & .c1-panggung {
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    position: relative;
+    height: clamp(8rem, 14vw, 12rem);
+    margin-bottom: var(--s-4);
+    isolation: isolate;
+  }
+  & .c1-deret {
+    position: absolute;
+    z-index: -1;
+    inset: -25% 0 -8%;
+    opacity: 0.34;
+    mask-image: linear-gradient(transparent 20%, var(--ink) 52%, var(--ink) 75%, transparent 96%);
+  }
+  & .c1-gerobak {
+    height: 100%;
+    width: auto;
+    background: radial-gradient(ellipse closest-side, var(--cream) 75%, transparent);
+  }
+  & .c1-lede {
+    text-wrap: balance;
+  }
+}
+@media (width >= 900px) {
+  .c1-cerita .c1-deret {
+    inset: -42% 0 -24%;
+  }
+  .c1-cerita .c1-deret svg {
+    height: 100%;
+  }
+}
+@media (width < 600px) {
+  .c1-cerita {
+    padding-block: var(--s-3) var(--s-6);
+  }
+  .c1-cerita .c1-panggung {
+    height: clamp(6rem, 16svh, 9rem);
+  }
+}

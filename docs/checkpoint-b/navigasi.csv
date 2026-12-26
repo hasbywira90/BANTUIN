@@ -1,0 +1,15 @@
+browser,versi,lebar_px,gerak_dikurangi,lebar_target_min_px,tinggi_target_min_px,awal_px,saat_interaksi_px,akhir_px,tujuan_px,durasi,wadah_dan_posisi_tetap,shift_terkait_nav,mundur,maju,urutan_cepat,reload,durasi_klik_ms
+chromium,sebelum,320,false,64,56,,,,224,0s,true,0,Beranda,Siapin,Catetin,Catetin,32 32 48 48
+chromium,sebelum,390,false,78,56,,,,273,0s,true,0,Beranda,Siapin,Catetin,Catetin,32 32 48 48
+chromium,sebelum,768,false,154,56,,,,538,0s,true,0,Beranda,Siapin,Catetin,Catetin,32 32 48 48
+chromium,sesudah,320,false,64,56,32,163.023,224,224,0.25s,true,0,Beranda,Siapin,Catetin,Catetin,32 32 32 32
+chromium,sesudah,360,false,72,56,36,183.35,252,252,0.25s,true,0,Beranda,Siapin,Catetin,Catetin,32 32 32 32
+chromium,sesudah,390,false,78,56,39,198.633,273,273,0.25s,true,0,Beranda,Siapin,Catetin,Catetin,32 32 32 32
+chromium,sesudah,430,false,86,56,43,174.604,301,301,0.25s,true,0,Beranda,Siapin,Catetin,Catetin,32 32 32 32
+chromium,sesudah,768,false,154,56,76.797,391.21,537.597,538,0.25s,true,0,Beranda,Siapin,Catetin,Catetin,24 32 32 32
+chromium,sesudah,1024,false,95,64,,,,,0s,true,0,Beranda,Siapin,Catetin,Catetin,32 32 48 48
+chromium,sesudah,1280,false,95,64,,,,,0s,true,0,Beranda,Siapin,Catetin,Catetin,16 16 32 32
+chromium,sesudah,1440,false,95,64,,,,,0s,true,0,Beranda,Siapin,Catetin,Catetin,16 16 32 32
+chromium,sesudah,1920,false,95,64,,,,,0s,true,0,Beranda,Siapin,Catetin,Catetin,16 16 32 32
+chromium,sesudah,390,true,78,56,39,273,273,273,0s,true,0,Beranda,Siapin,Catetin,Catetin,32 32 32 32
+webkit,sesudah,390,false,78,56,39,210.611,273,273,0.25s,true,,Beranda,Siapin,Catetin,Catetin,

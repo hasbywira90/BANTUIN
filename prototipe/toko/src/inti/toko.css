@@ -1,0 +1,314 @@
+/* Kerangka kedua prototype. Semua warna, jarak, dan gerak dari token aplikasi (tokens.css). */
+.halaman {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding: 0 var(--s-4) var(--s-8);
+}
+
+.kepala {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1) var(--s-2);
+  padding-block: var(--s-2);
+
+  & h1 {
+    flex: 1 1 auto;
+    font-size: var(--fs-h2);
+    line-height: var(--lh-h2);
+  }
+}
+
+.sumber {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s-2);
+}
+
+.isi {
+  display: grid;
+  gap: var(--s-4);
+
+  @media (min-width: 960px) {
+    grid-template-columns: minmax(0, 1fr) var(--panel-lebar);
+    align-items: start;
+    gap: var(--s-6);
+  }
+}
+
+.isi-toko,
+.isi-samping {
+  display: grid;
+  gap: var(--s-3);
+  min-width: 0;
+}
+
+/* ---------- Panggung ---------- */
+
+.panggung {
+  position: relative;
+  /* Posisi Cilin mendatar; adegan 3D mengubahnya saat kamera bergeser. */
+  --cilin-x: 50%;
+}
+
+.balon-ruang {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  /* Dua baris selalu disediakan supaya toko tidak naik turun saat kalimat berganti. */
+  min-height: calc(var(--lh-badan) * 2 + var(--s-8));
+  padding-bottom: var(--s-3);
+}
+
+.balon {
+  max-width: min(36ch, 100%);
+  padding: var(--s-2) var(--s-4);
+  border: 2px solid var(--art-line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  font-weight: 600;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  animation: balon var(--dur-2) var(--ease-keluar);
+}
+
+.balon-ruang::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: var(--cilin-x);
+  width: var(--s-4);
+  height: var(--s-4);
+  margin: 0 0 calc(var(--s-2) * -1) calc(var(--s-2) * -1);
+  border: solid var(--art-line);
+  border-width: 0 2px 2px 0;
+  background: var(--surface);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  transform: rotate(45deg);
+}
+
+.panggung[data-cilin-jauh] .balon-ruang::after {
+  display: none;
+}
+
+@keyframes balon {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.label-contoh {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: var(--s-1) var(--s-3);
+  border: 1px dashed var(--art-line);
+  border-radius: var(--r-sm);
+  background: var(--cream);
+  color: var(--ink-muted);
+  font-size: var(--fs-catatan);
+  line-height: var(--lh-catatan);
+  font-weight: 700;
+}
+
+.penanda-lapis {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: inline-size;
+}
+
+/* Penanda berbentuk balon chat, bukan pin peta (ADR-012). */
+.penanda {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: var(--sentuh);
+  height: var(--sentuh);
+  padding: 0;
+  border: 2px solid var(--art-line);
+  border-radius: var(--r-lg) var(--r-lg) var(--r-lg) var(--s-1);
+  background: var(--surface);
+  cursor: pointer;
+  pointer-events: auto;
+  transform: translate(-10%, -100%);
+  transform-origin: 0 100%;
+  transition:
+    transform var(--dur-1) var(--ease-keluar),
+    border-color var(--dur-1);
+
+  &[data-aktif] {
+    border-color: var(--green-700);
+    background: var(--green-50);
+    transform: translate(-10%, -100%) scale(1.14);
+  }
+
+  /* Panggung sempit: penanda mengecil supaya papan nama terbaca, area sentuhnya tetap 44 px. */
+  @container (max-width: 520px) {
+    width: 34px;
+    height: 34px;
+
+    & .ikon-modul {
+      width: 20px;
+      height: 20px;
+    }
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -7px;
+    }
+  }
+}
+
+/* ---------- Kendali ---------- */
+
+.deret {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(3.5rem, var(--sentuh)), 1fr));
+  gap: var(--s-1);
+  padding: var(--s-1);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+.deret-tombol {
+  display: grid;
+  grid-template-rows: var(--cilin-avatar) auto;
+  place-items: center;
+  gap: var(--s-1);
+  min-height: var(--sentuh);
+  padding: var(--s-1) 0 var(--s-2);
+  border: 0;
+  border-radius: var(--r-md);
+  background: transparent;
+  font-size: var(--fs-catatan);
+  line-height: var(--lh-catatan);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--dur-1);
+
+  &:hover {
+    background: var(--sand);
+  }
+  &:active {
+    transform: translateY(1px);
+  }
+  &[aria-pressed='true'] {
+    background: var(--green-50);
+    box-shadow: inset 0 0 0 2px var(--green-700);
+    color: var(--green-700);
+  }
+
+  & .cilin {
+    width: 32px;
+    height: 32px;
+  }
+
+  @media (min-width: 600px) {
+    font-size: var(--fs-kecil);
+    line-height: var(--lh-kecil);
+  }
+}
+
+.panel {
+  display: grid;
+  gap: var(--s-3);
+  overflow-wrap: anywhere;
+}
+
+.panel-kepala {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+
+.panel-aksi,
+.panel-cerita {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.panel-aksi .tombol {
+  flex: 1 1 auto;
+}
+
+.panel-cerita {
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--line);
+}
+
+.ringkas,
+.rinci {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ringkas {
+  gap: var(--s-3);
+
+  & strong {
+    display: block;
+  }
+}
+
+.rinci > * {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--s-3);
+  padding-block: var(--s-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.rinci dd,
+.rinci .uang {
+  margin: 0 0 0 auto;
+  font-weight: 700;
+}
+
+.rinci > :last-child {
+  border-bottom: 0;
+}
+
+.rinci-total > :last-child {
+  font-size: var(--fs-h3);
+  font-weight: 700;
+}
+
+.rinci-area > li {
+  flex-wrap: wrap;
+  align-items: center;
+
+  & p {
+    flex-basis: 100%;
+  }
+}
+
+.tombol-gerak {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--s-2);
+  min-height: var(--sentuh);
+  padding: 0 var(--s-2);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: var(--fs-kecil);
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--ink);
+    background: var(--sand);
+  }
+}

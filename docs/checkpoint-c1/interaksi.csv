@@ -1,0 +1,5 @@
+versi,lebar_px,axe_beranda,axe_hero,ringkasan_di_atas_nav,langkah_dibuka,tautan_saran,kembali,transisi_nav,overflow_teks_200_beranda,overflow_teks_200_hero,lenis_beranda,lenis_landing,garis_hero,y_cara_kerja,tab_demo,fokus_demo,untung_demo,permintaan_ai,tujuan_mulai
+a,320,0,0,true,3,/app/ramein,Beranda,0s,0,0,false,false,none,72.2,,,70000,0,/app
+a,390,0,0,true,3,/app/ramein,Beranda,0.25s,0,0,false,true,tandai,144.8,,,70000,0,/app
+b,320,0,0,true,3,/app/ramein,Beranda,0s,0,0,false,false,none,,Catetin,Catetin,70000,0,/app
+b,390,0,0,true,3,/app/ramein,Beranda,0.25s,0,0,false,true,tandai,,Catetin,Catetin,70000,0,/app

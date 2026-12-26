@@ -1,0 +1,25 @@
+versi,kondisi,putaran,performa,aksesibilitas,lcp_simulasi_ms,lcp_teramati_ms,cls,tbt_ms,fcp_teramati_ms,total_transfer_bita,js_css_gzip_bita,elemen_lcp
+awal,baru,1,93,100,1062,1288,0.000848,295,1288,767712,206162,main#konten > section.sapaan > p.catatan-privasi > span
+awal,baru,2,96,100,1065,1290,0.000000,217,1290,741846,206162,main#konten > section.sapaan > p.catatan-privasi > span
+awal,baru,3,93,100,1065,1198,0.000964,300,1198,793714,206162,main#konten > section.sapaan > p.catatan-privasi > span
+akhir,baru,1,96,100,1066,980,0.000000,214,980,803314,208926,main#konten > section.sapaan > p.catatan-privasi > span
+akhir,baru,2,97,100,1065,1039,0.000964,184,1039,790487,208926,main#konten > section.sapaan > p.catatan-privasi > span
+akhir,baru,3,97,100,1062,921,0.000964,194,921,803314,208926,main#konten > section.sapaan > p.catatan-privasi > span
+awal,kosong,1,73,100,5847,951,0.000000,282,534,793714,206162,section.beranda-hero > div.beranda-hero-atas > div.kepala-modul-teks > p.kepala-modul-lede
+awal,kosong,2,94,100,1064,961,0.000000,269,961,767712,206162,div.beranda-kisi > div.beranda-kolom > div.kartu > p.teks-kecil
+awal,kosong,3,93,100,1063,1237,0.000000,301,1237,741846,206162,div.beranda-kisi > div.beranda-kolom > div.kartu > p.teks-kecil
+akhir,kosong,1,99,100,1059,924,0.000044,107,924,767600,205532,div.beranda-kolom > aside.saran-beranda > div > p
+akhir,kosong,2,77,100,5671,984,0.000044,153,968,767600,205532,div.beranda-kolom > aside.saran-beranda > div > p
+akhir,kosong,3,97,100,1064,1034,0.000052,192,1034,767600,205532,div.beranda-kolom > aside.saran-beranda > div > p
+awal,isi,1,72,96,5990,1073,0.000000,282,507,793714,206162,div.beranda-kolom > div.kartu > div.saran-isi > p.saran-gelembung
+awal,isi,2,78,96,5955,718,0.000000,98,335,793714,206162,div.beranda-kolom > div.kartu > div.saran-isi > p.saran-gelembung
+awal,isi,3,73,96,5991,1291,0.000000,269,541,780539,206162,div.beranda-kolom > div.kartu > div.saran-isi > p.saran-gelembung
+akhir,isi,1,96,100,1064,1165,0.000037,230,1165,767600,205532,div.beranda > div.beranda-kolom > section.statistik-minggu > p.nominal-buku
+akhir,isi,2,96,100,1064,980,0.000037,225,980,767600,205532,div.beranda > div.beranda-kolom > section.statistik-minggu > p.nominal-buku
+akhir,isi,3,98,100,1063,1057,0.000034,166,1057,767600,205532,div.beranda > div.beranda-kolom > section.statistik-minggu > p.nominal-buku
+awal,besar,1,70,96,5990,1157,0.000000,360,490,780539,206162,div.beranda-kolom > div.kartu > div.saran-isi > p.saran-gelembung
+awal,besar,2,77,96,5944,749,0.000227,129,333,793714,206162,div.beranda-kolom > div.kartu > div.saran-isi > p.saran-gelembung
+awal,besar,3,89,96,1065,1286,0.000227,424,1286,741846,206162,div.beranda-kolom > div.kartu > div.saran-isi > p.saran-gelembung
+akhir,besar,1,97,100,1067,890,0.000117,195,890,767600,205532,div.beranda > div.beranda-kolom > section.statistik-minggu > p.nominal-buku
+akhir,besar,2,94,100,1065,976,0.000286,295,976,767600,205532,div.beranda > div.beranda-kolom > section.statistik-minggu > p.nominal-buku
+akhir,besar,3,97,100,1068,923,0.000117,196,923,767600,205532,div.beranda > div.beranda-kolom > section.statistik-minggu > p.nominal-buku

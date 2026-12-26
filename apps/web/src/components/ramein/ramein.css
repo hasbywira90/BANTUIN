@@ -1,0 +1,137 @@
+/* Ramein: hasil bertab dan kalender (DESIGN 8.6). */
+.teks-konten {
+  white-space: pre-wrap;
+}
+
+.kalender-konten {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: 0;
+  list-style: none;
+}
+
+.jenis-hari {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  color: var(--ink-muted);
+}
+
+.daftar-klaim {
+  padding: 0;
+  list-style: none;
+
+  & .chip {
+    gap: var(--s-1);
+    padding-right: 0;
+  }
+}
+
+/* Promo Aman (RAM-09). */
+.promo-aman {
+  padding: var(--s-3);
+  border: 1px dashed var(--line);
+  border-radius: var(--r-md);
+  background: var(--green-50);
+
+  & .peringatan {
+    background: var(--warn-bg);
+  }
+}
+
+.status-promo {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+  margin: 0;
+  color: var(--green-700);
+
+  & svg {
+    flex: none;
+  }
+}
+
+/* Kolom samping Ramein: daftar hasil yang dibikinkan. */
+.yang-dibikin {
+  border-top: var(--garis-modul) solid var(--warna-modul);
+
+  & ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  & .label-mono {
+    color: var(--orange-700);
+  }
+}
+.isian-produk {
+  margin: 0;
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+  & .judul-detail {
+    border-top: 1px solid var(--line);
+    padding-top: var(--s-4);
+    color: var(--green-700);
+  }
+  & .baris-isi {
+    flex-wrap: wrap;
+  }
+  & .baris-isi input {
+    flex-basis: 7rem;
+  }
+  & .daftar-klaim {
+    margin: 0;
+  }
+  & .daftar-klaim .tombol-ikon {
+    color: inherit;
+  }
+  & .daftar-klaim .tombol-ikon:hover {
+    color: var(--ink);
+  }
+}
+.hasil-ramein .kepala-halaman {
+  & .label {
+    color: var(--green-700);
+  }
+  & h1 {
+    font-size: var(--fs-judul-app);
+    line-height: 1.2;
+    outline: none;
+  }
+}
+.blok-teks {
+  gap: var(--s-3);
+  & h3 {
+    color: var(--green-700);
+  }
+  & .baris {
+    padding-top: var(--s-2);
+    border-top: 1px solid var(--sand);
+  }
+  & textarea {
+    font: inherit;
+    padding: var(--s-3);
+    border-radius: var(--r-md);
+    border: 1px solid var(--line);
+  }
+}
+.kalender-konten {
+  margin: 0;
+  & h3 {
+    font-size: var(--fs-badan);
+  }
+  & .jenis-hari {
+    align-items: flex-start;
+  }
+  & svg {
+    flex: none;
+  }
+}
+.tab-modul[role='tablist'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  @container layar (width >= 27em) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

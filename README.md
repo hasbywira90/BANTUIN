@@ -87,10 +87,10 @@ Satu layanan Node yang menyajikan API dan berkas statis hasil build (SDD 14.1, o
 |---|---|
 | Plus Jakarta Sans, JetBrains Mono | SIL Open Font License |
 | Phosphor Icons | MIT |
-| Lenis | MIT |
-| Maskot Cilin, ilustrasi Jalan Cilin, ikon modul | Dibuat oleh tim BANTUIN |
+| Lenis, three.js | MIT |
+| Maskot Cilin, ilustrasi Jalan Cilin, toko 3D di landing, ikon modul | Dibuat oleh tim BANTUIN |
 
-Suasana hero landing page (teks di tengah dengan panorama line-art) terinspirasi [Lokerin](https://github.com/al-dioooo/lokerin-web); isi ilustrasi dan komponennya berbeda. Tidak ada kode, gambar, atau ikon dari proyek itu yang dipakai.
+Suasana landing page (ritme bagian dan panorama line-art) terinspirasi [Lokerin](https://github.com/al-dioooo/lokerin-web); isi ilustrasi dan komponennya berbeda, dan hero-nya toko 3D buatan sendiri. Tidak ada kode, gambar, atau ikon dari proyek itu yang dipakai.
 
 ## Batasan
 

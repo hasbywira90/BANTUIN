@@ -1,0 +1,119 @@
+.c1-hero {
+  text-align: center;
+  position: relative;
+  isolation: isolate;
+  & .kontainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--s-5);
+    position: relative;
+    z-index: 1;
+  }
+  & .eyebrow {
+    align-self: center;
+  }
+  & h1 {
+    font-size: clamp(2.25rem, 1.5rem + 3.2vw, 3.75rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    padding-bottom: var(--s-2);
+    overflow-wrap: anywhere;
+    & span {
+      display: block;
+      color: var(--green-700);
+    }
+    & em {
+      display: inline-block;
+      max-width: 100%;
+      font-style: normal;
+      position: relative;
+    }
+  }
+  & .c1-coret {
+    position: absolute;
+    left: 0;
+    bottom: -0.19em;
+    height: 0.24em;
+    width: 100%;
+    pointer-events: none;
+  }
+  & .c1-lede {
+    text-wrap: pretty;
+    max-width: 31rem;
+  }
+  & .c1-catatan {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-2);
+    color: var(--ink-muted);
+    font-size: var(--fs-kecil);
+    line-height: var(--lh-kecil);
+    text-wrap: balance;
+  }
+  & .c1-aksi {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--s-3);
+    flex-wrap: wrap;
+    & .tombol {
+      font-size: var(--fs-badan);
+    }
+    & .c1-cara {
+      padding-inline: var(--s-3);
+    }
+  }
+  & .c1-deret {
+    pointer-events: none;
+  }
+}
+.c1-hero + .demo-bagian {
+  margin-top: 0;
+}
+@media (width < 600px) {
+  .c1-hero {
+    & .kontainer {
+      gap: var(--s-4);
+    }
+    & .c1-aksi {
+      gap: var(--s-2);
+      width: 100%;
+      & .tombol {
+        padding-inline: var(--s-3);
+        font-size: var(--fs-kecil);
+        flex: 1 1 auto;
+        gap: var(--s-2);
+      }
+    }
+    & .c1-lede {
+      line-height: 1.5;
+    }
+    & .c1-catatan {
+      font-size: var(--fs-catatan);
+    }
+  }
+}
+@media (width < 355px) {
+  .c1-hero .c1-aksi .tombol {
+    padding-inline: var(--s-2);
+    gap: var(--s-1);
+  }
+  .c1-hero .eyebrow {
+    letter-spacing: 0.08em;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .c1-hero .c1-coret {
+    transform-origin: left;
+    animation: tandai var(--dur-3) var(--ease-keluar) both;
+  }
+}
+@keyframes tandai {
+  from {
+    transform: scaleX(0);
+  }
+}

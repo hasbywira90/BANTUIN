@@ -1,0 +1,299 @@
+/* Maskot Cilin dan chat (DESIGN 2.2, 5; design-brief 3.2). */
+.cilin {
+  position: relative;
+  display: inline-block;
+  flex: none;
+
+  & img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity var(--t-fast);
+  }
+
+  & img.cilin-aktif {
+    opacity: 1;
+  }
+}
+
+.cilin-avatar {
+  width: var(--cilin-avatar);
+  height: var(--cilin-avatar);
+}
+
+.cilin-kosong {
+  width: var(--cilin-kosong);
+  height: var(--cilin-kosong);
+}
+
+.daftar-pesan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-4);
+}
+
+.gelembung-baris {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s-2);
+  max-width: 85%;
+}
+
+.gelembung-baris-pengguna {
+  align-self: flex-end;
+  justify-content: flex-end;
+}
+
+.gelembung {
+  padding: var(--s-3) var(--s-4);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.gelembung-cilin {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg) var(--r-lg) var(--r-lg) var(--s-1);
+}
+
+.gelembung-pengguna {
+  background: var(--green-700);
+  color: var(--white);
+  border-radius: var(--r-lg) var(--r-lg) var(--s-1) var(--r-lg);
+}
+
+.bilah-input {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding: var(--s-2) var(--s-4) var(--s-3);
+  background: var(--cream);
+  border-top: 1px solid var(--line);
+}
+
+.bilah-chip {
+  display: flex;
+  gap: var(--s-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.bilah-baris {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s-2);
+
+  & textarea {
+    flex: 1;
+    min-height: var(--sentuh);
+    max-height: calc(var(--lh-badan) * 4 + var(--s-5));
+    padding: var(--s-2) var(--s-3);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--sand);
+    font-size: var(--fs-badan);
+    resize: none;
+    field-sizing: content;
+  }
+}
+
+.tombol-kirim {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--sentuh);
+  height: var(--sentuh);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--btn-utama);
+  color: var(--white);
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+/* Tombol mikrofon (CAT-13): garis saat diam, merah muda saat mendengarkan. Ikon gelap, bukan putih. */
+.tombol-mik {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--sentuh);
+  height: var(--sentuh);
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--green-700);
+  cursor: pointer;
+
+  &[aria-pressed='true'] {
+    border-color: var(--danger);
+    background: var(--danger-bg);
+    color: var(--danger-fg);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.status-suara {
+  margin: 0;
+}
+
+.aksi-balasan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  padding-left: calc(var(--cilin-avatar) + var(--s-2));
+}
+
+/* Panel chat Cilin di kanan untuk desktop (DESIGN 11). */
+.panel-cilin {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  width: var(--panel-lebar);
+  padding: var(--s-4);
+  overflow-y: auto;
+  border-left: 1px solid var(--line);
+  background: var(--cream);
+
+  & .halaman-chat {
+    flex: 1;
+    min-height: 0;
+  }
+
+  & .halaman-chat .bilah-input {
+    bottom: 0;
+  }
+}
+
+.panel-cilin-kepala {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--s-2);
+}
+
+.panel-cilin-buka {
+  position: fixed;
+  right: var(--s-4);
+  bottom: var(--s-4);
+  z-index: 10;
+  box-shadow: var(--shadow-2);
+}
+/* Ujung chat tepat di atas navigasi atau papan ketik; jarak dari shell.css dikurangi lagi. */
+.ujung-chat {
+  scroll-margin-bottom: calc(var(--nav-tinggi) + var(--inset-nav) - var(--gulir-bawah));
+  @media (min-width: 1024px) {
+    scroll-margin-bottom: 0;
+  }
+}
+/* Tombol di percakapan yang difokus berhenti di atas bilah ketik, yang tingginya sampai empat sentuhan. */
+.halaman-chat .daftar-pesan :is(a, button) {
+  scroll-margin-bottom: calc(4 * var(--sentuh));
+}
+.shell .bilah-baris textarea {
+  min-width: 0;
+  background: var(--surface);
+}
+.shell .bilah-chip {
+  padding: var(--s-1);
+  scroll-snap-type: x proximity;
+  & .chip {
+    max-width: 100%;
+    padding-block: var(--s-1);
+    scroll-snap-align: start;
+    font-size: var(--fs-kecil);
+    line-height: var(--lh-kecil);
+  }
+}
+.panel-cilin .bilah-chip,
+.halaman-cilin .bilah-chip {
+  flex-wrap: wrap;
+  overflow: visible;
+  gap: var(--s-1);
+  justify-content: center;
+}
+@media (max-height: 36rem) {
+  .halaman-cilin .bilah-chip,
+  .panel-cilin .bilah-chip {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: start;
+  }
+}
+@container layar (width < 19em) {
+  .shell .bilah-chip {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+}
+.shell .tombol-kirim {
+  transition:
+    transform var(--t-fast),
+    opacity var(--t-fast);
+  &:active:not(:disabled) {
+    transform: scale(var(--nav-tekan));
+  }
+}
+.shell .gelembung {
+  min-width: 0;
+}
+.shell .gelembung-baris {
+  max-width: min(92%, var(--gelembung-maks));
+}
+.shell .gelembung-baris:has([data-ekspresi='berhasil']) .gelembung-cilin {
+  background: var(--green-50);
+  border-color: var(--green-700);
+}
+.halaman-cilin {
+  width: 100%;
+  max-width: var(--konten-maks);
+  margin-inline: auto;
+}
+.pintasan-cilin {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: var(--s-2);
+  & a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    gap: var(--s-1);
+    padding: var(--s-3) var(--s-2);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    text-decoration: none;
+    color: var(--ink);
+    font-size: var(--fs-kecil);
+    font-weight: 700;
+    background: var(--surface);
+    transition: transform var(--t-fast);
+  }
+  & a:active {
+    transform: scale(var(--nav-tekan));
+  }
+}
+@container layar (width < 22em) {
+  .shell .gelembung {
+    padding: var(--s-2) var(--s-3);
+  }
+  .shell .gelembung-baris {
+    max-width: 100%;
+  }
+}

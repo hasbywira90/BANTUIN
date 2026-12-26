@@ -1,0 +1,137 @@
+/* Prototype A. Semua gerak hanya transform dan opacity (kompositor). */
+.adegan25d {
+  position: relative;
+  max-width: calc((100dvh - 260px) * 806 / 704);
+  min-width: min(100%, 420px);
+  margin-inline: auto;
+
+  & svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  & .tulisan {
+    font-family: var(--font);
+    font-weight: 800;
+    text-anchor: middle;
+    stroke: none;
+  }
+  & .tulisan-kiri {
+    text-anchor: start;
+  }
+}
+
+.benda {
+  cursor: pointer;
+  transition: transform var(--dur-2) var(--ease-keluar);
+
+  &[data-aktif] {
+    stroke: var(--ink);
+    stroke-width: 2.1;
+    transform: translateY(-5px);
+  }
+}
+
+.wajah {
+  opacity: 0;
+  transition: opacity var(--dur-1);
+}
+.wajah-aktif {
+  opacity: 1;
+}
+
+/* ---------- Reaksi: sekali jalan setiap ada aktivitas baru ---------- */
+
+.benda[data-reaksi] {
+  & .laci {
+    animation: laci 1.6s var(--ease-keluar);
+  }
+  & .baris-buku.baru {
+    transform-box: fill-box;
+    transform-origin: 0 50%;
+    animation: tulis var(--dur-4) var(--ease-keluar) backwards;
+  }
+  & .kartu-area {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: kartu var(--dur-3) var(--ease-keluar) backwards;
+  }
+  & .poster.baru {
+    animation: poster var(--dur-4) var(--ease-keluar) backwards;
+  }
+  & .map.baru {
+    animation: map var(--dur-4) var(--ease-keluar) backwards;
+  }
+}
+
+@keyframes tulis {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes laci {
+  20%,
+  70% {
+    transform: translate(-17.3px, 10px);
+  }
+}
+@keyframes kartu {
+  from {
+    opacity: 0;
+    transform: scaleY(0.1);
+  }
+}
+@keyframes poster {
+  from {
+    opacity: 0;
+    transform: translateY(-36px);
+  }
+}
+@keyframes map {
+  from {
+    opacity: 0;
+    transform: translate(16px, 26px);
+  }
+}
+
+/* ---------- Gerak sekitar: pelan, dan hanya saat `data-hidup` ---------- */
+
+.ekor,
+.tajuk,
+.daun {
+  transform-box: fill-box;
+}
+.ekor {
+  transform-origin: 0 100%;
+}
+.tajuk {
+  transform-origin: 50% 100%;
+}
+
+.adegan25d[data-hidup] {
+  & .ekor {
+    animation: ekor 3.6s ease-in-out infinite alternate;
+  }
+  & .tajuk {
+    animation: tajuk 5s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes ekor {
+  to {
+    transform: rotate(-16deg);
+  }
+}
+@keyframes tajuk {
+  to {
+    transform: rotate(1.6deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adegan25d * {
+    animation: none !important;
+  }
+}

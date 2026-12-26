@@ -1,0 +1,18 @@
+[
+  {
+    "id": "pirt-dasar",
+    "tujuan": "pirt",
+    "judul": "Mengurus PIRT",
+    "ringkasan": "[ISI dari sumber resmi]",
+    "langkah": ["[ISI dari sumber resmi]"],
+    "dokumen": [{ "id": "[ISI id dokumen]", "nama": "[ISI dari sumber resmi]" }],
+    "sumber": [
+      {
+        "judul": "[nama halaman resmi]",
+        "url": "[URL resmi, diverifikasi]",
+        "diverifikasiPada": "2026-12-DD"
+      }
+    ],
+    "catatan": "Persyaratan dapat berubah. Periksa ulang di situs resmi."
+  }
+]

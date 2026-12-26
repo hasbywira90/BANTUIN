@@ -18,7 +18,7 @@ Memastikan BANTUIN aman, teruji, dan bisa dibuka juri dari tautan publik sebelum
 ### Bagian A: CI (dipasang awal)
 
 1. `.github/workflows/ci.yml`: install → `lint` → `typecheck` → `test` → `build` → `gitleaks` → `npm audit --audit-level=high`.
-2. Uji rilis: gagal bila masih ada penanda `[ISI` di `apps/api/src/kb/` (hanya pada job rilis/`main`, agar pengembangan tidak terblokir).
+2. Uji rilis: gagal bila masih ada penanda `[ISI` di `packages/shared/src/kb/siapin/` (hanya pada job rilis/`main`, agar pengembangan tidak terblokir).
 
 ### Bagian B: kualitas dan rilis (di akhir)
 

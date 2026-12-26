@@ -1,0 +1,23 @@
+# Dependensi
+node_modules/
+
+# Hasil build
+dist/
+*.tsbuildinfo
+.vite/
+coverage/
+
+# Rahasia: semua .env kecuali contoh tanpa nilai
+.env
+.env.*
+!.env.example
+
+# Log dan sistem
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Playwright
+test-results/
+playwright-report/

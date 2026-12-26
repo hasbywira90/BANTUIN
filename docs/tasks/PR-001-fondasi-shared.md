@@ -18,8 +18,8 @@ Menyiapkan kerangka repo dan seluruh **logika angka** yang dipakai aplikasi, ser
 1. **Monorepo npm workspaces:** `apps/web`, `apps/api`, `packages/shared`. TypeScript strict, ESLint, Prettier, Vitest. Skrip root: `dev`, `build`, `lint`, `typecheck`, `test`.
 2. **Kerangka kosong** `apps/web` (Vite + React + TS) dan `apps/api` (Express + TS) yang bisa di-build, belum berisi fitur.
 3. **Berkas repo:** `.gitignore` (termasuk `.env*` kecuali `.env.example`), `.env.example` tanpa nilai (SDD 14.2), `.nvmrc`/`engines` Node LTS.
-4. **`packages/shared/src/schemas/`:** semua skema zod dari API.md bagian 3 (`Tanggal`, `Rupiah`, enum bersama, `Parse*`, `Explain*`, `Content*`, `CekinInterpret*`, `CekinPlan*`, `SiapinAsk*`, `SiapinSummary*`, `Chat*`, `Health*`) dan tipe data SDD 6.1 (`Transaksi`, `Produk`, `PerhitunganHPP`, `HasilCekin`, `JawabanCekin`, `LangkahRencana`, dst.).
-5. **`packages/shared/src/logic/`:**
+4. **`packages/shared/src/schemas/`** (per modul: `umum/`, `catetin/`, `cekin/`, `ramein/`, `siapin/`): semua skema zod dari API.md bagian 3 (`Tanggal`, `Rupiah`, enum bersama, `Parse*`, `Explain*`, `Content*`, `CekinInterpret*`, `CekinPlan*`, `SiapinAsk*`, `SiapinSummary*`, `Chat*`, `Health*`) dan tipe data SDD 6.1 (`Transaksi`, `Produk`, `PerhitunganHPP`, `HasilCekin`, `JawabanCekin`, `LangkahRencana`, dst.).
+5. **`packages/shared/src/logic/`** (dikelompokkan per modul: `catetin/`, `cekin/`, `umum/`):
    - `rupiah.ts`: `parseRupiah(teks): number | null` (SDD 7.1) dan `formatRupiah(n)`.
    - `transaksi.ts`: hitung `total` dari `jumlah`, `hargaSatuan`, atau total langsung (SDD 7.2).
    - `laporan.ts`: ringkasan harian/mingguan (Senin–Minggu)/bulanan, abaikan `pribadi`, 5 pengeluaran terbesar per item.
@@ -52,7 +52,7 @@ UI, Dexie, server Express yang berfungsi, panggilan AI, landing.
 
 ## Uji wajib
 
-Vitest di `packages/shared/src/__tests__/`: `rupiah.test.ts`, `transaksi.test.ts`, `laporan.test.ts`, `hpp.test.ts`, `cekin.test.ts`, `aksi.test.ts` (termasuk uji semua 3⁴ kombinasi status), `schemas.test.ts`, `ekspor.test.ts`.
+Vitest di `packages/shared/src/__tests__/`, dikelompokkan per modul (sama dengan `src/logic/` dan `src/schemas/`): `catetin/` (`rupiah`, `transaksi`, `laporan`, `hpp`, `schemas`), `cekin/` (`cekin`, `aksi` termasuk uji semua 3⁴ kombinasi status, `schemas`), `ramein/` (`schemas`), `siapin/` (`schemas`), `umum/` (`ekspor`, `schemas`). Semua berakhiran `.test.ts`.
 
 ## Catatan
 

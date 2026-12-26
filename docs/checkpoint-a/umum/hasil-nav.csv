@@ -1,0 +1,15 @@
+uji,awal_px,bergerak_px,tujuan_px,durasi,lebar_min,tinggi_min,balik,maju,cepat,muat_ulang,baris_tetap,posisi_tab_tetap,shift_nav,durasi_click_ms,overflow_px,axe_pelanggaran
+chromium-awal-320,,,,0s,64,56,Beranda,Siapin,Catetin,Catetin,true,true,0,32 32 48 48,0,
+chromium-awal-390,,,,0s,78,56,Beranda,Siapin,Catetin,Catetin,true,true,0,32 32 48 48,0,
+chromium-awal-768,,,,0s,154,56,Beranda,Siapin,Catetin,Catetin,true,true,0,32 32 48 48,0,
+chromium-usulan-1024,,,,0s,95,64,Beranda,Siapin,Catetin,Catetin,true,true,0,32 32 48 48,0,
+chromium-usulan-1280,,,,0s,95,64,Beranda,Siapin,Catetin,Catetin,true,true,0,16 16 32 32,0,0
+chromium-usulan-1440,,,,0s,95,64,Beranda,Siapin,Catetin,Catetin,true,true,0,16 16 32 32,0,
+chromium-usulan-1920,,,,0s,95,64,Beranda,Siapin,Catetin,Catetin,true,true,0,16 16 32 32,0,
+chromium-usulan-320,32,163,224,0.25s,64,56,Beranda,Siapin,Catetin,Catetin,true,true,0,32 32 32 32,0,0
+chromium-usulan-360,36,146.5,252,0.25s,72,56,Beranda,Siapin,Catetin,Catetin,true,true,0,32 32 32 32,0,
+chromium-usulan-390-diam,39,273,273,0s,78,56,Beranda,Siapin,Catetin,Catetin,true,true,0,32 32 32 32,0,
+chromium-usulan-390,39,198.5,273,0.25s,78,56,Beranda,Siapin,Catetin,Catetin,true,true,0,32 32 32 32,0,0
+chromium-usulan-430,43,174.7,301,0.25s,86,56,Beranda,Siapin,Catetin,Catetin,true,true,0,32 32 32 32,0,
+chromium-usulan-768,76.8,312.3,537.6,0.25s,154,56,Beranda,Siapin,Catetin,Catetin,true,true,0,32 32 32 32,0,
+webkit-usulan-390,39,205.7,273,0.25s,78,56,Beranda,Siapin,Catetin,Catetin,true,true,,,0,0
