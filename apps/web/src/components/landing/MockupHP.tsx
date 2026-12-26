@@ -1,7 +1,7 @@
 import { LencanaStatus } from '../umum/LencanaStatus.js';
 import { AREA_CONTOH } from './data.js';
 
-/** Bingkai HP CSS berisi Kartu Kondisi Usaha contoh. Disembunyikan di ponsel (design-brief 7.1). */
+/** Bingkai HP CSS berisi Kartu Kondisi Usaha contoh. Hiasan (design-brief 5.3). */
 export function MockupHP() {
   return (
     <div className="mockup-hp" aria-hidden="true">
