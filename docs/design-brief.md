@@ -225,7 +225,7 @@ Jendela aplikasi selebar konten (maks 1120 px) yang menimpa bagian bawah hero.
 │         hari ini, Kak.                       │ Hari ini · 21 Des            │
 │                 ┌──────────────────────────┐ │ Masuk     Rp100.000          │
 │                 │jual 20 es teh 5 ribuan,  │ │ Keluar    Rp30.000           │
-│                 │beli gula 30 ribu         │ │ Untung    Rp70.000           │
+│                 │beli gula 30 ribu         │ │ Sisa uang Rp70.000           │
 │                 └──────────────────────────┘ │ [batang ▂▅]                  │
 │ [Cilin berpikir → berhasil]                  │                              │
 │ ┌ Aku catat begini, benar Kak? ───────────┐  │ Angka dihitung kode,         │

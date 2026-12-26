@@ -26,7 +26,7 @@ Aplikasi `/app` bisa dipasang, menyimpan data di perangkat, dan modul inti **Cat
    - Pertanyaan balik bila `perluKlarifikasi` (chip jawaban cepat, tanpa sheet).
    - Form manual (tanpa AI).
    - Riwayat: cari, edit, hapus (Urungkan 5 detik).
-   - Laporan hari/minggu/bulan: untung bersih, masuk, keluar, grafik batang SVG + tabel alternatif, 5 pengeluaran terbesar, "Uang pribadi tidak dihitung", penjelasan Cilin (`explain`, Should).
+   - Laporan hari/minggu/bulan: perkiraan untung (HPP), masuk, keluar, sisa uang, grafik batang SVG + tabel alternatif, 5 pengeluaran terbesar, "Uang pribadi tidak dihitung", penjelasan Cilin (`explain`, Should).
    - Kalkulator HPP 4 langkah, harga saran, status rugi/tipis/cukup, "Pakai harga ini", simpan per produk.
 8. **Peringatan data sensitif:** pola angka panjang di teks sebelum dikirim → peringatan (SDD 11).
 

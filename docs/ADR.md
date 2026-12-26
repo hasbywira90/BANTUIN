@@ -164,7 +164,7 @@ Format: **Konteks** (masalahnya), **Keputusan** (yang dipilih), **Alternatif** (
 
 **Konteks.** Klien Siapin butuh isi basis pengetahuan untuk checklist dokumen, panduan langkah, tautan sumber, dan tanggal verifikasi, termasuk saat offline. Sebelumnya KB hanya ada di `apps/api/src/kb/` dan tidak ada endpoint untuk mengambilnya.
 
-**Keputusan.** Berkas JSON KB dipindah ke `packages/shared/src/kb/siapin/`, dengan skema `EntriKb` dan fungsi `muatKb`, `entriTerverifikasi`, `entriTampil`, `persenKesiapan` di `packages/shared`. Server memakainya untuk `siapin/ask` (pencari tetap di `apps/api/src/kb/cari.ts`); klien memakainya untuk checklist dan panduan. Entri yang masih memuat penanda `[...]` hanya tampil di mode pengembangan dengan label "Contoh, belum diverifikasi".
+**Keputusan.** Berkas JSON KB dipindah ke `packages/shared/src/kb/siapin/`, dengan skema `EntriKb` dan fungsi `muatKb`, `entriTerverifikasi`, `entriTampil`, `persenKesiapan` di `packages/shared`. Server memakainya untuk `siapin/ask` (pencari tetap di `apps/api/src/kb/cari.ts`); klien memakainya untuk checklist dan panduan. Entri yang masih memuat penanda `[...]` hanya tampil di mode pengembangan dengan label "Contoh, belum diverifikasi". Hal yang sama berlaku untuk draf yang `diverifikasiPada`-nya belum berupa tanggal lengkap (mis. `2026-12-DD`). Di produksi, server juga menyaring entri itu sehingga tidak menjadi bahan jawaban `siapin/ask`.
 
 **Alternatif.** (1) Endpoint `GET /api/siapin/kb`: menambah kontrak dan bergantung pada cache service worker untuk offline. (2) Klien mengimpor JSON dari `apps/api` lewat alias: impor lintas workspace yang rapuh.
 

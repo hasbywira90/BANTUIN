@@ -352,14 +352,15 @@ Pilihan jawaban berupa tombol radio besar (area sentuh ≥ 48 px). Kolom cerita 
 │ Rencana 30 hari  Minggu 1 dari 4 │
 │  ☐ Catat semua penjualan 7 hari  │
 │  ☐ Buat 3 caption produk andalan │
-│ Minggu ini: Untung Rp 320.000    │
+│ Minggu ini: Perkiraan untung     │
+│ jualan Rp 320.000                │
 ├──────────────────────────────────┤
 │ 🏠   📝    📣    📁    💬        │
 │Beranda Catetin Ramein Siapin Cilin│
 └──────────────────────────────────┘
 ```
 
-Tiap kartu area memuat lencana status (ikon + teks), satu kalimat alasan, dan dapat diketuk menuju modul terkait. Langkah rencana yang selesai ditandai otomatis bila aksinya terdeteksi (misalnya transaksi pertama tercatat).
+Tiap kartu area memuat lencana status (ikon + teks), satu kalimat alasan, dan dapat diketuk menuju modul terkait. Langkah rencana yang selesai ditandai otomatis bila aksinya terdeteksi (misalnya penjualan sudah tercatat di 7 hari berbeda).
 
 ### 8.3 Catetin: catat lewat chat
 
@@ -414,11 +415,14 @@ Bila AI mengajukan pertanyaan balik, bilah chip menampilkan jawaban cepat dan **
 │ ← Laporan     [Hari|Minggu|Bulan]│
 │ Minggu ini, 15 - 21 Des          │
 │                                  │
-│ Untung bersih      Rp 320.000    │
-│ ┌──────────────┐ ┌─────────────┐ │
-│ │ Masuk        │ │ Keluar      │ │
-│ │ Rp 1.250.000 │ │ Rp 930.000  │ │
-│ └──────────────┘ └─────────────┘ │
+│ Perkiraan untung jualan          │
+│ Rp 410.000                       │
+│ Belum termasuk keripik karena    │
+│ modalnya belum dihitung. [Hitung]│
+│                                  │
+│ Masuk      Keluar     Sisa uang  │
+│ 1.250.000  930.000    320.000    │
+│ Belanja stok ikut terhitung...   │
 │ [Grafik batang per hari  ▂▅▃▇▂]  │
 │ Pengeluaran terbesar             │
 │  1. Tepung   Rp 400.000          │
@@ -537,7 +541,8 @@ Bagian: **Data saya** (Ekspor, Impor, Hapus semua data), **Privasi** (penjelasan
 |---|---|
 | Input transaksi | Catat penjualan |
 | Terjadi kesalahan sistem | Wah, ada yang tidak beres. Coba lagi ya, Kak. |
-| Laba bersih | Untung bersih |
+| Laba bersih | Perkiraan untung jualan (dari HPP) |
+| Selisih kas | Sisa uang (jangan disebut untung) |
 | Harga pokok produksi | Modal per produk (HPP) |
 | Validasi gagal | Ada yang perlu dicek dulu |
 | Skor kelayakan kredit | *(tidak dipakai)* |

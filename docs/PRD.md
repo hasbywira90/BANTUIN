@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Produk** | BANTUIN, asisten AI untuk UMKM (modul Cekin, Ramein, Catetin, Siapin; maskot Cilin) |
-| **Versi / status** | 0.2, draf kerja (disesuaikan dengan dokumen konsep) |
+| **Versi / status** | 0.4, draf kerja (disesuaikan dengan dokumen konsep) |
 | **Tanggal** | 21 Desember 2026 |
 | **Konteks** | Kompetisi VibeIT 2026 (Vibe Coding Landing Page UMKM), Informatics Expo UII 2026 |
 | **Batas pengumpulan karya** | 31 Desember 2026, pukul 23.00 WIB |
@@ -157,6 +157,7 @@ Format: **ID**, kebutuhan, prioritas (M = Must, S = Should, C = Could), dan krit
 | UMU-08 | Setiap hasil yang dibuat AI diberi penanda "Dibuat dengan bantuan AI" pada layar hasilnya | M | Penanda terlihat pada hasil Ramein, rencana Cekin, dan jawaban Siapin |
 | UMU-09 | Aplikasi dapat dipasang ke layar utama (PWA) dan membuka halaman dasar saat luring | S | Halaman shell dan data lokal terbuka tanpa jaringan; fitur AI menampilkan pesan "perlu internet" |
 | UMU-10 | Semua teks antarmuka berbahasa Indonesia sehari-hari | M | Tidak ada teks bahasa Inggris pada alur utama kecuali nama merek |
+| UMU-11 | **Temuan Cilin**: saran di Beranda membaca catatan pengguna dan mendahulukan masalah yang terlihat, yaitu harga di bawah modal, penjualan turun, untung tipis, dan produk terlaris tanpa HPP | S | Temuan dan urutannya dihitung aturan di kode (SDD 7.2), bukan AI; penurunan hanya disebut bila datanya cukup; tiap temuan punya tombol ke tindakan yang sesuai |
 
 ### 8.2 Cekin (CEK)
 
@@ -193,12 +194,12 @@ Format: **ID**, kebutuhan, prioritas (M = Must, S = Should, C = Could), dan krit
 | CAT-04 | Bila kalimat ambigu (jumlah atau harga tidak jelas), Cilin **bertanya balik** satu pertanyaan, tidak menebak | M | Pada set uji kalimat ambigu, Cilin bertanya, bukan mengisi nilai karangan |
 | CAT-05 | Input manual (formulir) sebagai alternatif chat | M | Transaksi dapat dicatat tanpa AI |
 | CAT-06 | Kategori **usaha vs pribadi** pada setiap transaksi; transaksi pribadi tidak dihitung dalam laporan usaha | M | Laporan usaha mengabaikan transaksi bertanda pribadi |
-| CAT-07 | Laporan **harian, mingguan, bulanan**: total pemasukan, pengeluaran, laba bersih, grafik, dan 5 pengeluaran terbesar | M | Angka laporan sama persis dengan hitungan manual pada data uji |
+| CAT-07 | Laporan **harian, mingguan, bulanan**: total pemasukan, pengeluaran, sisa uang, perkiraan untung jualan dari HPP, grafik, dan 5 pengeluaran terbesar | M | Angka laporan sama persis dengan hitungan manual pada data uji; sisa uang tidak pernah disebut untung; produk tanpa HPP disebut, tidak ditebak |
 | CAT-08 | **Kalkulator HPP**: bahan (harga beli, jumlah beli, jumlah pakai), tenaga kerja, gas atau listrik, kemasan, penyusutan alat, jumlah hasil per batch | M | HPP per unit sesuai rumus di SDD; contoh hitung lolos uji unit |
 | CAT-09 | **Saran harga jual** dari HPP dan persen untung pilihan pengguna, dibulatkan ke atas ke Rp500 terdekat, serta perbandingan dengan harga yang dipakai sekarang | M | Peringatan bila harga sekarang di bawah HPP |
 | CAT-10 | Cilin menjelaskan hasil laporan atau HPP dengan kalimat sederhana (penjelasan oleh AI, angka dari kode) | S | Penjelasan hanya memuat angka yang diberikan kode; tidak ada angka baru |
 | CAT-11 | Riwayat transaksi dapat dicari, diedit, dan dihapus | M | Perubahan langsung terlihat di laporan |
-| CAT-12 | **Tutup Toko**: satu halaman berisi (1) rekap penjualan hari ini per produk + untung bersih, dengan kolom tambah transaksi lewat sheet konfirmasi; (2) produk andalan (untung terbesar bila ada HPP, selain itu paling laku) dan teks promo WhatsApp untuk besok yang bisa diedit dan disalin; (3) tombol selesai. Kartu di Beranda | S | Angka rekap sama dengan `susunLaporan` harian; pemilihan andalan deterministik; teks promo tidak tersimpan tanpa tindakan pengguna; dapat diperagakan di mode demo |
+| CAT-12 | **Tutup Toko**: satu halaman berisi (1) rekap penjualan hari ini per produk + perkiraan untung dan sisa uang, dengan kolom tambah transaksi lewat sheet konfirmasi; (2) produk andalan (untung terbesar bila ada HPP, selain itu paling laku) dan teks promo WhatsApp untuk besok yang bisa diedit dan disalin; (3) tombol selesai. Kartu di Beranda | S | Angka rekap sama dengan `susunLaporan` harian; pemilihan andalan deterministik; teks promo tidak tersimpan tanpa tindakan pengguna; dapat diperagakan di mode demo |
 | CAT-13 | **Input suara** di bilah chat Catetin dan Tutup Toko lewat pengenal suara bawaan browser (`id-ID`) | S | Ucapan hanya mengisi kolom, tidak terkirim otomatis; tombol tidak tampil bila browser tidak mendukung; pesan jelas bila izin mikrofon ditolak; catatan privasi saat mendengarkan (ADR-018) |
 
 ### 8.5 Siapin (SIA)
@@ -371,4 +372,5 @@ Daftar sumber lengkap dan bernomor ada pada bagian 7 dokumen `BANTUIN_Dokumen_Ko
 |---|---|---|
 | 0.1 | 21 Des 2026 | Draf awal |
 | 0.3 | 22 Des 2026 | Tambah Tutup Toko (CAT-12), Promo Aman (RAM-09), dan input suara (CAT-13) sebagai Should untuk menyatukan alur antarmodul; alur pengguna langkah 6 |
+| 0.4 | 26 Des 2026 | "Laba bersih" dipisah menjadi sisa uang (kas) dan perkiraan untung jualan (HPP) karena belanja stok membuat untung tampak minus (CAT-07, CAT-12); tambah Temuan Cilin (UMU-11, Should) |
 | 0.2 | 21 Des 2026 | Cekin jadi 7 pertanyaan (sesuai konsep, "lama usaha" pindah ke Siapin); rencana aksi 4 × 3 langkah; cakupan Siapin dikunci ke NIB, KUR, PIRT; RAM-01 memakai istilah *nada* dan kolom klaim; tautan dokumen dipindah ke `docs/`; risiko orisinalitas desain ditambahkan |

@@ -25,7 +25,7 @@ Melengkapi tiga modul lainnya dan menyatukan alur: Cekin mengarahkan, Catetin me
    - Status dari `packages/shared`, Kartu Kondisi Usaha dengan alasan singkat.
    - Rencana 30 hari dari `susunRencana` + `cekin/plan` untuk ringkasan dan alasan (fallback alasan bawaan bila AI gagal); tombol tiap langkah ke rute modul.
    - Simpan `HasilCekin`; simpan profil usaha (jenis, kanal).
-3. **Beranda:** saran Cilin, Kartu Kondisi 4 area, rencana minggu berjalan dengan centang otomatis (mis. transaksi pertama → CAT-A1 tercatat), ringkasan untung minggu ini, pengingat ekspor setelah 7 hari.
+3. **Beranda:** saran Cilin, Kartu Kondisi 4 area, rencana minggu berjalan dengan centang otomatis (mis. penjualan tercatat di 7 hari berbeda → CAT-A1), ringkasan untung minggu ini, pengingat ekspor setelah 7 hari.
 4. **Siapin:**
    - Pilih tujuan NIB / KUR / PIRT (halal hanya bila entri KB terverifikasi); checklist status belum/diurus/siap + persentase.
    - Panduan langkah dari KB dengan tautan sumber dan tanggal verifikasi; peringatan "Syarat bisa berubah" di semua halaman.
