@@ -1,8 +1,13 @@
 /** Persiapan uji komponen: matcher jest-dom, IndexedDB tiruan, dan polyfill `<dialog>` untuk jsdom. */
-import '@testing-library/jest-dom/vitest';
+import type {} from '@testing-library/jest-dom/vitest';
+import * as matcher from '@testing-library/jest-dom/matchers';
 import 'fake-indexeddb/auto';
 import { cleanup } from '@testing-library/react';
-import { afterEach } from 'vitest';
+import { afterEach, expect } from 'vitest';
+
+// Didaftarkan ke `expect` milik berkas ini. `jest-dom/vitest` mengimpor vitest sendiri, dan di
+// Windows itu menjadi salinan kedua bila terminal dibuka dari `c:\` alih-alih `C:\`.
+expect.extend(matcher);
 
 afterEach(() => {
   cleanup();
