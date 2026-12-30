@@ -113,7 +113,7 @@ describe('Landing', () => {
   it('identitas tim tampil, GitHub jadi tautan aman, video belum ada jadi tidak ditampilkan (LAN-04)', () => {
     tiruMatchMedia(true);
     renderLanding();
-    expect(screen.getByText(/Tim PastiMenang · SMKN 4 Bandung/)).toBeInTheDocument();
+    expect(screen.getByText(/Tim KamiJuara · SMKN 4 Bandung/)).toBeInTheDocument();
     const github = screen.getByRole('link', { name: 'GitHub' });
     expect(github).toHaveAttribute('href', 'https://github.com/hasbywira90/BANTUIN');
     expect(github).toHaveAttribute('rel', 'noopener noreferrer');

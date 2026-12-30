@@ -3,7 +3,7 @@
  * Tautan yang belum terisi (null atau penanda `[ISI`) tidak dirender sebagai tautan.
  */
 export const IDENTITAS = {
-  tim: 'PastiMenang',
+  tim: 'KamiJuara',
   sekolah: 'SMKN 4 Bandung',
   github: 'https://github.com/hasbywira90/BANTUIN',
   /** URL video YouTube demo; `null` = belum ada, tombol dan tautannya tidak ditampilkan. */

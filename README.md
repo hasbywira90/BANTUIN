@@ -137,4 +137,4 @@ Suasana landing page (ritme bagian dan panorama line-art) terinspirasi [Lokerin]
 | Ketua | _(isi)_ |
 | Anggota | _(isi)_ |
 
-Tim: PastiMenang · Sekolah: SMKN 4 Bandung · Video demo: _(tautan YouTube)_ · Landing page: _(tautan)_
+Tim: KamiJuara · Sekolah: SMKN 4 Bandung · Video demo: _(tautan YouTube)_ · Landing page: _(tautan)_
